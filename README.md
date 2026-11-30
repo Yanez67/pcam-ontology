@@ -19,7 +19,8 @@ OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns
 | `docs/` | CQ coverage, eXtreme Design iterations, verification of reused terms, validation notes. |
 | `vocabularies/` | Controlled vocabularies (placeholder). |
 | `ontology/latest/imports/` | Unchanged local copies of the imported ArCo and OntoPiA release files, used through `catalog-v001.xml`. |
-| `scripts/` | Validation, build and import-refresh tooling. |
+| `scripts/` | Validation, build, site and import-refresh tooling. |
+| `w3id/` | Redirect rules for `https://w3id.org/pcam`, ready for a pull request to perma-id/w3id.org. |
 
 ## What the profile adds
 
@@ -47,6 +48,10 @@ See [docs/cq-coverage.md](docs/cq-coverage.md) for the full mapping and [docs/te
 Open `ontology/latest/pcam.ttl` from a local clone (or `instance-data/vmvs/vmvs.ttl`). The `catalog-v001.xml` next to the file maps every import IRI, including older version IRIs that some ArCo and OntoPiA modules still declare (e.g. `https://w3id.org/italia/onto/CLV/1.0`), to the unchanged local copies in `ontology/latest/imports/`, so the import closure loads offline and without prompts. The validation script uses the same catalog.
 
 For a quick review without any import, `python3 scripts/build.py <dir> --merged` writes `pcam-merged.owl` (pcam plus its whole import closure in one file).
+
+## Documentation
+
+The HTML documentation is generated with WIDOCO 1.4.26 by `.github/workflows/pages.yml` and published on GitHub Pages (https://a-viani.github.io/pcam-ontology/) on every push to `main`, with the serialisations of the latest version at the root and of each version in a subfolder (e.g. `1.0/`). On other branches the site is built but not published.
 
 ## Validation
 
