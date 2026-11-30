@@ -38,10 +38,9 @@ From a path to its stages the profile follows AoP: `aop:Path` `route:hasRoute` `
 
 **F — Unverified terms.** Only `schema:Audience` (external, not reachable from the validation environment).
 
-## Open questions for the author
+## Decisions taken with the author (2026-11-30)
 
-1. **Number of CQs.** The CQ document lists 17 CQs (CQp1.1–CQp6.4), not 19. The scope table mentions "trasmissione e ricorrenza" of practices, and `decisioni-naming-pcam.md` still lists `pcam:hasRecurrencePattern` and `pcam:continuityStatus` as "da confermare". Are two CQs on recurrence and continuity missing?
-2. **Intangible practices.** The naming decisions record `pcam:IntangiblePractice`, `pcam:IntangiblePracticeType` and its individuals `pcam:CraftPractice`, `pcam:RitualPractice`, `pcam:PerformativePractice`. The CQ document anchors CQp5.1 on `arco:IntangibleCulturalProperty` instead. Version 1.0 follows the CQ document and does not create those terms.
-3. **Mediation as event.** Should `pcam:MediationDevice` also cover event-like mediation (guided walks, festivals)? If so, `⊑ l0:Object` is too strong.
-4. **Relationship types.** `pcam:PhysicalProximity`, `pcam:HistoricalContinuity`, `pcam:DevotionalFunction`, `pcam:CommunityMemory` (individuals of `a-cd:RelationshipType`) are not used by any CQ, and `a-cd:hasRelationshipType` has domain `a-cd:RelatedWorkSituation`, which does not fit the stage–entity link. Left out of 1.0.
-5. **`pcam:ProducerRole`.** New individual, not in the thesis, needed to tell producers apart in CQp3.2.
+1. **Number of CQs.** The CQ document lists 17 CQs (CQp1.1–CQp6.4). The two CQs on recurrence and continuity of intangible practices (`pcam:hasRecurrencePattern`, `pcam:continuityStatus`, still "da confermare") are deferred to a later version. Profile 1.0 covers 17 CQp.
+2. **Intangible practices.** CQp5.1 is anchored on `arco:IntangibleCulturalProperty`, as in the CQ document. `pcam:IntangiblePractice`, `pcam:IntangiblePracticeType`, `pcam:CraftPractice`, `pcam:RitualPractice` and `pcam:PerformativePractice` are not created.
+3. **Mediation devices.** `pcam:MediationDevice ⊑ l0:Object` is kept: event-like mediation (e.g. guided walks) is out of scope.
+4. **Roles and relationship types.** `pcam:ProducerRole` (individual of `ro:Role`) is added for CQp3.2. The `a-cd:RelationshipType` individuals (`pcam:PhysicalProximity`, `pcam:HistoricalContinuity`, `pcam:DevotionalFunction`, `pcam:CommunityMemory`) are left out of 1.0, since no CQ uses them.

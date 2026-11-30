@@ -29,8 +29,8 @@
                 <https://w3id.org/italia/onto/TI> ;
     rdfs:label "pcam: application profile for the cultural heritage of walking routes"@en ,
                "pcam: profilo applicativo per il patrimonio culturale dei cammini"@it ;
-    rdfs:comment "Application profile that extends the Atlas of Paths ontology (OntoPiA) with patterns reused from ArCo, so that a walking route can be described as a cultural entity: its designations, the cultural entities and intangible practices met at its stages, its mediation devices, its attestation documents and its institutional recognition. Version 1.0 answers the 19 competency questions CQp1.1-CQp6.4."@en ,
-                 "Profilo applicativo che estende l'ontologia Atlas of Paths (OntoPiA) con pattern riusati da ArCo, così che un cammino possa essere descritto come entità culturale: denominazioni, entità culturali e pratiche immateriali incontrate nelle tappe, dispositivi di mediazione, documenti di attestazione e riconoscimento istituzionale. La versione 1.0 risponde alle 19 competency question CQp1.1-CQp6.4."@it ;
+    rdfs:comment "Application profile that extends the Atlas of Paths ontology (OntoPiA) with patterns reused from ArCo, so that a walking route can be described as a cultural entity: its designations, the cultural entities and intangible practices met at its stages, its mediation devices, its attestation documents and its institutional recognition. Version 1.0 answers the 17 competency questions CQp1.1-CQp6.4."@en ,
+                 "Profilo applicativo che estende l'ontologia Atlas of Paths (OntoPiA) con pattern riusati da ArCo, così che un cammino possa essere descritto come entità culturale: denominazioni, entità culturali e pratiche immateriali incontrate nelle tappe, dispositivi di mediazione, documenti di attestazione e riconoscimento istituzionale. La versione 1.0 risponde alle 17 competency question CQp1.1-CQp6.4."@it ;
     dcterms:creator "Andrea Viani" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:modified "2026-11-30"^^xsd:date ;
