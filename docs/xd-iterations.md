@@ -142,7 +142,7 @@ pcam:ProducerRole a owl:NamedIndividual , ro:Role ; l0:name "Producer"@en , "Pro
 
 **Choice.** AoP leaves uncovered the type of document issued to the walker and the relation between that document and the path as a whole. Hence a new class and property. Discarded: `pcam:isAttestedBy` (withdrawn in thesis §3.6.3) and the earlier class names `pcam:CredenzialeDelPellegrino` and `pcam:DocumentoDiAttestazione`.
 
-Following the CQ document, the issuer role hangs on the path, not on each document. With several documents and several issuers, the profile cannot yet say which body issues which document: this is a known limitation.
+Following the CQ document, the issuer role hangs on the path, not on each document. With several documents and several issuers, the profile cannot yet say which body issues which document: this is a known limitation, deferred to version 1.1 (author's decision, 2026-11-30).
 
 P10 (OOPS!) suggested making the classes disjoint. Disjointness with `pcam:MediationDevice` is not asserted, because a credential with maps and stage notes also mediates (checklist D).
 

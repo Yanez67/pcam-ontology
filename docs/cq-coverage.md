@@ -44,3 +44,8 @@ From a path to its stages the profile follows AoP: `aop:Path` `route:hasRoute` `
 2. **Intangible practices.** CQp5.1 is anchored on `arco:IntangibleCulturalProperty`, as in the CQ document. `pcam:IntangiblePractice`, `pcam:IntangiblePracticeType`, `pcam:CraftPractice`, `pcam:RitualPractice` and `pcam:PerformativePractice` are not created.
 3. **Mediation devices.** `pcam:MediationDevice ⊑ l0:Object` is kept: event-like mediation (e.g. guided walks) is out of scope.
 4. **Roles and relationship types.** `pcam:ProducerRole` (individual of `ro:Role`) is added for CQp3.2. The `a-cd:RelationshipType` individuals (`pcam:PhysicalProximity`, `pcam:HistoricalContinuity`, `pcam:DevotionalFunction`, `pcam:CommunityMemory`) are left out of 1.0, since no CQ uses them.
+
+## Known limitations and backlog for 1.1
+
+- **Issuer per document (CQp4.2).** The issuer role (`core:hasAgentRole` with `pcam:IssuerRole`) is attached to the path, as in the CQ document, not to each `pcam:AttestationDocument`. When a path has several documents issued by different bodies, the profile cannot say which body issues which document. Deferred to version 1.1 (author's decision, 2026-11-30).
+- **Recurrence and continuity of intangible practices.** Two CQs deferred to a later version (author's decision, 2026-11-30).
