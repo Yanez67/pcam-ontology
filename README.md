@@ -55,4 +55,4 @@ pip install rdflib pyshacl owlready2   # owlready2 provides the HermiT jar; Java
 python3 scripts/validate.py
 ```
 
-The script checks Turtle well-formedness, the annotation and namespace policies, consistency with HermiT on the full import closure, SHACL conformance of the VMVS data and of the test fixture, and runs the CQ SPARQL tests. The same script runs in GitHub Actions on every push and pull request.
+The script checks Turtle well-formedness, the annotation and namespace policies, consistency with HermiT on the full import closure, SHACL conformance of the VMVS data and of the test fixture, and runs the CQ SPARQL tests. The same script runs in GitHub Actions on every push and pull request. Seven ArCo classes are unsatisfiable upstream; see [docs/validation-notes.md](docs/validation-notes.md).
