@@ -9,7 +9,7 @@ The comparison covers the logical signature of each term: `rdf:type`, `rdfs:subC
 
 LodView (dati.beniculturali.it) and w3id.org were not reachable from the validation environment (network policy); the GitHub release files are the files those IRIs resolve to.
 
-Not verified: `schema:Audience` (schema.org, external to the reference frameworks; schema.org was not reachable). It is flagged as external reuse in `pcam:hasTargetAudience`.
+`schema:Audience` (schema.org, external to the reference frameworks): existence of https://schema.org/Audience verified manually by the author on 2026-11-30 (schema.org is not reachable from the validation environment). It remains flagged as external reuse in `pcam:hasTargetAudience`; `pcam.ttl` only declares it as `owl:Class` for OWL 2 DL typing.
 
 | Term | Local file | Status | Signature (online) |
 |---|---|---|---|

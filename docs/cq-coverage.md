@@ -36,7 +36,7 @@ From a path to its stages the profile follows AoP: `aop:Path` `route:hasRoute` `
 
 **E — Consistency across occurrences.** The same domains and ranges are used in `pcam.ttl`, the SHACL shapes, the SPARQL tests, the README and this document.
 
-**F — Unverified terms.** Only `schema:Audience` (external, not reachable from the validation environment).
+**F — Unverified terms.** None. `schema:Audience` (external) was verified manually by the author on schema.org on 2026-11-30; all other reused terms in local files and online releases.
 
 ## Decisions taken with the author (2026-11-30)
 
