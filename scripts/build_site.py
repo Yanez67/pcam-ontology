@@ -36,6 +36,8 @@ def fill(target, widoco):
 
 def main():
     widoco, site = map(pathlib.Path, sys.argv[1:3])
+    if (widoco / "doc").is_dir():  # WIDOCO writes the documentation into <outFolder>/doc
+        widoco = widoco / "doc"
     g = rdflib.Graph().parse(SOURCE, format="turtle")
     version_iri = str(next(g.objects(rdflib.URIRef("https://w3id.org/pcam"), OWL.versionIRI)))
     version = version_iri.rstrip("/").rsplit("/", 1)[-1]
