@@ -140,7 +140,7 @@ pcam:ProducerRole a owl:NamedIndividual , ro:Role ; l0:name "Producer"@en , "Pro
 - CQp4.2: AgentRole, as in iteration 3.
 - CQp4.3: the AoP support-service structure: `aop:PathStage` `aop:hasSupportService` `aop:SupportService` `aop:hasServiceType` `aop:ServiceType`. AoP declares no individuals of `aop:ServiceType`.
 
-**Choice.** AoP leaves uncovered the type of document issued to the walker and the relation between that document and the path as a whole. Hence a new class and property. Discarded: `pcam:isAttestedBy` (withdrawn in thesis §3.6.3) and the earlier class names `pcam:CredenzialeDelPellegrino` and `pcam:DocumentoDiAttestazione`.
+**Choice.** AoP leaves uncovered the type of document issued to the walker and the relation between that document and the path as a whole. Hence a new class and property. Discarded: the ArCo documentation classes `a-cd:Documentation` (⊑ `l0:Object`), `a-cd:Certification` and `a-cd:SourceOrDocument` (both ⊑ `a-cd:Documentation`). Reached through `a-cd:hasDocumentation`, they describe materials that document an entity ("documentation related to the cultural entity described in a catalogue record"), while an attestation document certifies a walker's participation and does not document the path; `pcam:isAttestedBy` (withdrawn in thesis §3.6.3) and the earlier class names `pcam:CredenzialeDelPellegrino` and `pcam:DocumentoDiAttestazione`.
 
 Following the CQ document, the issuer role hangs on the path, not on each document. With several documents and several issuers, the profile cannot yet say which body issues which document: this is a known limitation, deferred to version 1.1 (author's decision, 2026-11-30).
 
