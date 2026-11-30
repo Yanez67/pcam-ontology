@@ -17,10 +17,5 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Cache imported ontologies
-        uses: actions/cache@v4
-        with:
-          path: .cache/imports
-          key: imports-${{ hashFiles('scripts/validate.py') }}
       - run: pip install rdflib pyshacl owlready2
       - run: python3 scripts/validate.py

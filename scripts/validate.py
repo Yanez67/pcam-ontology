@@ -11,14 +11,13 @@ Steps
   6. SPARQL: one query per competency question, compared with expected rows.
 
 Imports are resolved through ontology/latest/catalog-v001.xml to the official release files on
-GitHub (ICCD-MiBACT/ArCo and italia/daf-ontologie-vocabolari-controllati) and
-cached in .cache/imports. Exit code is non-zero if any step fails.
+GitHub (ICCD-MiBACT/ArCo and italia/daf-ontologie-vocabolari-controllati), kept
+as local copies in ontology/latest/imports/ (refresh with scripts/update_imports.py). Exit code is non-zero if any step fails.
 """
 import json
 import re
 import pathlib
 import sys
-import urllib.request
 
 import rdflib
 from rdflib import OWL, RDF, RDFS, Namespace
@@ -79,10 +78,9 @@ def fetch(iri):
     url = IMPORT_CATALOG.get(iri)
     if url is None:
         raise KeyError(f"no catalog entry for import {iri}")
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / (url.split("/")[-1].replace("-AP_IT", "").rsplit(".", 1)[0] + ".rdf")
+    path = (CATALOG.parent / url).resolve()
     if not path.exists():
-        urllib.request.urlretrieve(url, path)
+        raise FileNotFoundError(f"catalog maps {iri} to missing file {path}")
     return path
 
 

@@ -18,7 +18,8 @@ OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns
 | `tests/fixtures/` | Synthetic test fixtures (example.org IRIs, not case-study data): one that must conform and one that must be rejected. |
 | `docs/` | CQ coverage, verification of reused terms, documentation. |
 | `vocabularies/` | Controlled vocabularies (placeholder). |
-| `scripts/` | Validation and build tooling. |
+| `ontology/latest/imports/` | Unchanged local copies of the imported ArCo and OntoPiA release files, used through `catalog-v001.xml`. |
+| `scripts/` | Validation, build and import-refresh tooling. |
 
 ## What the profile adds
 
@@ -43,7 +44,9 @@ See [docs/cq-coverage.md](docs/cq-coverage.md) for the full mapping and [docs/te
 
 ## Opening in Protégé
 
-Open `ontology/latest/pcam.ttl` (or `instance-data/vmvs/vmvs.ttl`). The `catalog-v001.xml` next to each file maps every import IRI, including older version IRIs that some ArCo and OntoPiA modules still declare (e.g. `https://w3id.org/italia/onto/CLV/1.0`), to the official release files on GitHub, so the import closure loads without w3id.org and without prompts. The validation script uses the same catalog.
+Open `ontology/latest/pcam.ttl` from a local clone (or `instance-data/vmvs/vmvs.ttl`). The `catalog-v001.xml` next to the file maps every import IRI, including older version IRIs that some ArCo and OntoPiA modules still declare (e.g. `https://w3id.org/italia/onto/CLV/1.0`), to the unchanged local copies in `ontology/latest/imports/`, so the import closure loads offline and without prompts. The validation script uses the same catalog.
+
+For a quick review without any import, `python3 scripts/build.py <dir> --merged` writes `pcam-merged.owl` (pcam plus its whole import closure in one file).
 
 ## Validation
 
