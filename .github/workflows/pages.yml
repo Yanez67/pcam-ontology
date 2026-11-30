@@ -33,16 +33,18 @@ jobs:
           distribution: temurin
           java-version: "17"
       - run: pip install rdflib
-      - name: Download WIDOCO (latest release, JDK 17 build)
-        run: |
-          gh release view -R dgarijo/Widoco --json tagName --jq .tagName | tee widoco-version.txt
-          gh release download -R dgarijo/Widoco --pattern '*JDK-17*.jar' --output widoco.jar
+      - name: Download WIDOCO
+        run: gh release download v1.4.26 -R dgarijo/Widoco --pattern '*JDK-17*.jar' --output widoco.jar
       - name: Generate documentation
         run: |
           java -jar widoco.jar -ontFile ontology/latest/pcam.ttl -outFolder build/widoco \
             -getOntologyMetadata -lang en-it -uniteSections -noPlaceHolderText -webVowl
       - name: Assemble site
         run: python3 scripts/build_site.py build/widoco site
+      - name: List site files and term anchors
+        run: |
+          find site -maxdepth 2 -not -path '*/webvowl/*' -not -path '*/resources/*' | sort
+          grep -ho 'id="[^"]*"' site/index-en.html | grep -iE 'attestation|mediation|acronym|issuer' | sort -u
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
