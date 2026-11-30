@@ -33,3 +33,27 @@ No critical pitfalls.
 **P04 and P08.** The seven cases are the same for both pitfalls: `aop:Path`, `aop:Pathway`, `aop:PathStage`, `aop:SupportService`, `a-cd:DesignationInTime`, `cis:CulturalEntity`, `pcam:AttestationDocument`. They coincide exactly with the seven classes used as `rdf:type` in `instance-data/vmvs/vmvs.ttl`, and three of them (`aop:Pathway`, `aop:SupportService`, `a-cd:DesignationInTime`) do not occur in `pcam.ttl` at all. The scanned file was therefore the VMVS data, exported without its import of `pcam.ttl`. In that file every class is only referenced, never defined, so OOPS! finds no annotations or axioms for them. `pcam:AttestationDocument` is flagged for the same reason: its labels, comments and `rdfs:subClassOf l0:Object` are in `pcam.ttl`. `pcam:MediationDevice` is not flagged because the VMVS data do not use it. No duplicate or misspelt IRI exists: `pcam:AttestationDocument` is spelled identically in the class declaration and in the range of `pcam:hasAttestationDocument` (checked with rdflib). Every `pcam:` term has `rdfs:label` and `rdfs:comment` in English and Italian and `rdfs:isDefinedBy` (step 2 of `scripts/validate.py`). A scan of `ontology/latest/pcam.ttl` itself is still to be run.
 
 **P10, disjointness of `pcam:AttestationDocument` and `pcam:MediationDevice`.** The axiom is not added. A disjointness axiom is universal (checklist D): no individual could ever be both. That is not defensible: a credential can carry a map, stage descriptions and notes on the cultural sites, so it also interprets the route for the walker, and a guidebook can include a credential section. Being an attestation document and being a mediation device are two functions that one artefact can hold together. No disjointness is asserted between `pcam:` classes and external classes either, since that would add axioms about terms that `pcam:` does not own.
+
+## OOPS! scan of the full import closure (2026-11-30)
+
+Second run by the author on the web service, this time with the import closure included. It is kept separate from the scan above, which covered the VMVS data only. Pitfall lists were checked against the reused terms (every prefixed term in `pcam.ttl`, `vmvs.ttl`, the shapes, the test fixture and the CQ queries, plus `schema:Audience`) and against the local copies of the official release files in `ontology/latest/imports/`.
+
+| Pitfall | Cases | Level | `pcam:` terms | Reused terms flagged |
+| --- | --- | --- | --- | --- |
+| P04 Creating unconnected ontology elements | 21 | Minor | none | none (CLV, l0, MU, CPEV, TI, cis, bibframe, ArCo classes) |
+| P05 Defining wrong inverse relationships | 9 | Critical | none | none (all ArCo inverse pairs, e.g. `core:hasCategory`/`core:isCategoryOf`, `a-cd:involvesCollection`/`a-cd:isCollectionIn`) |
+| P07 Merging different concepts in the same class | 18 | Minor | none | none (classes named "…Or…", e.g. `l0:EventOrSituation`, `a-cd:SourceOrDocument`; a naming heuristic) |
+| P08 Missing annotations | 192 | Minor | none | `schema:Audience`, `l0:Object`, `ro:Role`, `ti:TimeInterval`, `ti:atTime`, `l0:hasMember`, `l0:name`, `ti:date` |
+| P11 Missing domain or range in properties | 125 | Important | none | `ti:atTime`, `l0:hasMember`, `l0:name`, `ti:date` |
+| P12 Equivalent properties not explicitly declared | 67 | Important | none | `a-cd:hasDesignationInTime` (paired with `a-dd:hasDesignationInTime`) |
+
+**No `pcam:` term is flagged.** No IRI under `https://w3id.org/pcam/` appears in any list. **P10 (missing disjointness) does not appear in this run.**
+
+**Reused terms, compared with the source files.**
+
+- `schema:Audience`: `pcam.ttl` declares it as `owl:Class` with no annotations, by design (no axioms or annotations on external terms). Its definition is on schema.org.
+- `l0:Object`, `ro:Role`, `ti:TimeInterval`, `ti:atTime`, `l0:hasMember`, `ti:date`: the local OntoPiA files give each of them `rdfs:label` and `rdfs:comment` in Italian and English, and give the properties a domain and range (`ti:atTime` owl:Thing → `ti:TimeInterval`; `l0:hasMember` `l0:Collection` → `l0:Entity`; `ti:date` owl:Thing → a datatype union). The P08 and P11 flags therefore do not match the release files. A likely reading, not verified, is that OOPS! did not load the l0, TI and RO modules themselves and saw these terms only as references from other modules.
+- `l0:name`: true upstream. In `imports/l0.rdf` it has domain owl:Thing and range rdfs:Literal but no `rdfs:label` or `rdfs:comment`.
+- `a-cd:hasDesignationInTime` / `a-dd:hasDesignationInTime`: two properties with the same labels and different ranges (`a-cd:DesignationInTime`, `a-dd:DesignationInTime`). In `imports/arco-denotative-description.owl` the `a-dd` one is marked `owl:deprecated true`. The profile uses the non-deprecated `a-cd` property, so the pair confirms the choice; declaring them equivalent would be an axiom on external terms and is not done.
+
+**Impact on the profile.** None. No `pcam:` axiom depends on the annotations of external terms, and HermiT, SHACL and the CQ tests run on the local release files, where the domains and ranges listed above are present. The missing annotations on `l0:name` and the remaining P05, P11 and P12 cases are upstream issues of ArCo and OntoPiA; `pcam:` adds nothing to fix them.
