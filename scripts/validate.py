@@ -10,11 +10,12 @@ Steps
   5. SHACL: the profile shapes against VMVS data and the test fixture.
   6. SPARQL: one query per competency question, compared with expected rows.
 
-Imports are resolved through IMPORT_CATALOG to the official release files on
+Imports are resolved through ontology/latest/catalog-v001.xml to the official release files on
 GitHub (ICCD-MiBACT/ArCo and italia/daf-ontologie-vocabolari-controllati) and
 cached in .cache/imports. Exit code is non-zero if any step fails.
 """
 import json
+import re
 import pathlib
 import sys
 import urllib.request
@@ -35,21 +36,18 @@ PCAM = Namespace("https://w3id.org/pcam/")
 PCAM_ONTOLOGY = rdflib.URIRef("https://w3id.org/pcam")
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
 
-ARCO = "https://raw.githubusercontent.com/ICCD-MiBACT/ArCo/master/ArCo-release/ontologie/{0}/{0}.owl"
-ONTOPIA = ("https://raw.githubusercontent.com/italia/daf-ontologie-vocabolari-controllati/"
-           "master/Ontologie/{0}/latest/{0}-AP_IT.rdf")
-IMPORT_CATALOG = {
-    **{f"https://w3id.org/arco/ontology/{m}": ARCO.format(m) for m in (
-        "arco", "core", "catalogue", "context-description", "denotative-description", "location",
-        "cultural-event", "clothing-description", "construction-description",
-        "musical-instrument", "natural-specimen-description")},
-    **{f"https://w3id.org/italia/onto/{m}": ONTOPIA.format(m) for m in (
-        "AtlasOfPaths", "Route", "l0", "RO", "TI", "CLV", "POI", "SM", "MU", "AccessCondition")},
-}
-# Versioned imports that ArCo modules declare (e.g. .../context-description/1.3) are
-# mapped to the current module, which is the one pcam: reuses.
-VERSIONED = {"https://w3id.org/arco/ontology/context-description/1.3": "https://w3id.org/arco/ontology/context-description",
-             "https://w3id.org/arco/ontology/denotative-description/1.3": "https://w3id.org/arco/ontology/denotative-description"}
+# The Protégé catalog is the single mapping from import IRIs to files, so CI also tests
+# that the catalog shipped with the ontology resolves the whole import closure.
+CATALOG = ROOT / "ontology" / "latest" / "catalog-v001.xml"
+
+
+def read_catalog(path):
+    import xml.etree.ElementTree as ET
+    ns = {"c": "urn:oasis:names:tc:entity:xmlns:1.0:catalog"}
+    return {u.get("name"): u.get("uri") for u in ET.parse(path).getroot().iterfind(".//c:uri", ns)}
+
+
+IMPORT_CATALOG = read_catalog(CATALOG)
 
 # Namespaces where pcam: must not create terms (project instructions, section 5).
 FORBIDDEN = ["https://w3id.org/italia/onto/", "https://w3id.org/arco/ontology/", "http://dati.beniculturali.it/cis/"]
@@ -68,13 +66,21 @@ def fail(msg):
     print(f"  FAIL {msg}")
 
 
+def canonical(iri):
+    """Fold version IRIs (e.g. .../CLV/1.0) onto the module IRI they map to in the catalog."""
+    url = IMPORT_CATALOG.get(iri)
+    for name, u in IMPORT_CATALOG.items():
+        if u == url and not re.search(r"/\d+(\.\d+)*$", name):
+            return name
+    return iri
+
+
 def fetch(iri):
-    iri = VERSIONED.get(iri, iri)
     url = IMPORT_CATALOG.get(iri)
     if url is None:
         raise KeyError(f"no catalog entry for import {iri}")
     CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / (iri.split("/")[-1] + ".rdf")
+    path = CACHE / (url.split("/")[-1].replace("-AP_IT", "").rsplit(".", 1)[0] + ".rdf")
     if not path.exists():
         urllib.request.urlretrieve(url, path)
     return path
@@ -84,7 +90,7 @@ def closure_files(graph):
     seen, todo, files = set(), [str(o) for o in graph.objects(None, OWL.imports)], []
     while todo:
         iri = todo.pop()
-        iri = VERSIONED.get(iri, iri)
+        iri = canonical(iri)
         if iri in seen or iri.startswith("https://w3id.org/pcam"):
             continue
         seen.add(iri)

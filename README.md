@@ -41,6 +41,10 @@ The profile reuses AoP, ArCo and OntoPiA terms by IRI and import. It creates in 
 
 See [docs/cq-coverage.md](docs/cq-coverage.md) for the full mapping and [docs/term-verification.md](docs/term-verification.md) for the verification of every reused term.
 
+## Opening in Protégé
+
+Open `ontology/latest/pcam.ttl` (or `instance-data/vmvs/vmvs.ttl`). The `catalog-v001.xml` next to each file maps every import IRI, including older version IRIs that some ArCo and OntoPiA modules still declare (e.g. `https://w3id.org/italia/onto/CLV/1.0`), to the official release files on GitHub, so the import closure loads without w3id.org and without prompts. The validation script uses the same catalog.
+
 ## Validation
 
 ```bash
