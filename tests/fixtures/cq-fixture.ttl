@@ -1,0 +1,90 @@
+@prefix ex:      <https://example.org/pcam-test/> .
+@prefix pcam:    <https://w3id.org/pcam/> .
+@prefix aop:     <https://w3id.org/italia/onto/AtlasOfPaths/> .
+@prefix route:   <https://w3id.org/italia/onto/Route/> .
+@prefix l0:      <https://w3id.org/italia/onto/l0/> .
+@prefix ro:      <https://w3id.org/italia/onto/RO/> .
+@prefix ti:      <https://w3id.org/italia/onto/TI/> .
+@prefix cis:     <http://dati.beniculturali.it/cis/> .
+@prefix core:    <https://w3id.org/arco/ontology/core/> .
+@prefix arco:    <https://w3id.org/arco/ontology/arco/> .
+@prefix a-cd:    <https://w3id.org/arco/ontology/context-description/> .
+@prefix a-dd:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix schema:  <https://schema.org/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# =====================================================================
+#  SYNTHETIC TEST FIXTURE. Not case-study data.
+#  Every resource here is fictitious and lives under example.org. It
+#  exists only to exercise the SHACL shapes and the CQ SPARQL tests for
+#  the parts of the profile that the verified VMVS data do not cover yet.
+# =====================================================================
+
+ex:testPath
+    a aop:Path , cis:CulturalEntity ;
+    l0:name "Test path"@en ;
+    a-dd:hasCulturalPropertyType pcam:CulturalRoute ;
+    a-cd:hasDesignationInTime ex:testAssignedDesignation , ex:testCustomaryDesignation , ex:testAcronym ;
+    route:hasRoute ex:testPathway ;
+    pcam:hasMediationDevice ex:testGuidebook ;
+    pcam:hasAttestationDocument ex:testCredential ;
+    core:hasAgentRole ex:testIssuerAgentRole ;
+    core:hasClassificationInTime ex:testRecognition .
+
+# CQp1.1 / CQp1.2
+ex:testAssignedDesignation a a-cd:DesignationInTime ;
+    l0:name "Test path" ; core:hasType a-cd:AssignedDesignation ; core:current true .
+ex:testCustomaryDesignation a a-cd:DesignationInTime ;
+    l0:name "Old test path" ; core:hasType a-cd:CustomaryDesignation ; core:current false .
+ex:testAcronym a a-cd:DesignationInTime ;
+    l0:name "TP" ; core:hasType pcam:Acronym .
+
+# Logistic structure
+ex:testPathway a aop:Pathway ;
+    l0:hasFirstMember ex:testStageA ; l0:hasLastMember ex:testStageB ;
+    l0:hasMember ex:testStageA , ex:testStageB .
+ex:testStageA a aop:PathStage ; l0:name "Test stage A" ;
+    pcam:hasRelatedCulturalEntity ex:testChurch ;
+    pcam:hasIntangiblePractice ex:testFestival .
+ex:testStageB a aop:PathStage ; l0:name "Test stage B" ;
+    aop:hasSupportService ex:testIssuanceService .
+
+# CQp2.1 / CQp2.2
+ex:testChurch a cis:CulturalEntity ; rdfs:label "Test church" ;
+    a-cd:hasProtectiveMeasure ex:testProtectiveMeasure .
+ex:testProtectiveMeasure a a-cd:ProtectiveMeasure ; rdfs:label "Test protective measure" .
+
+# CQp3.1 / CQp3.2 / CQp3.3
+ex:testGuidebook a pcam:MediationDevice ; rdfs:label "Test guidebook" ;
+    core:hasAgentRole ex:testProducerAgentRole ;
+    pcam:hasTargetAudience ex:testFamilies .
+ex:testProducerAgentRole a core:AgentRole ;
+    core:hasRole pcam:ProducerRole ; core:hasAgent ex:testPublisher .
+ex:testPublisher a core:Agent ; rdfs:label "Test publisher" .
+ex:testFamilies a schema:Audience ; rdfs:label "Test audience: families" .
+
+# CQp4.1 / CQp4.2 / CQp4.3
+ex:testCredential a pcam:AttestationDocument ; l0:name "Test credential" .
+ex:testIssuerAgentRole a core:AgentRole ;
+    core:hasRole pcam:IssuerRole ; core:hasAgent ex:testAssociation .
+ex:testAssociation a core:Agent ; rdfs:label "Test association" .
+ex:testIssuanceService a aop:SupportService ; aop:hasServiceType pcam:DocumentIssuanceService .
+
+# CQp5.1 / CQp5.2 / CQp5.3
+ex:testFestival a arco:IntangibleCulturalProperty ; rdfs:label "Test festival" ;
+    a-dd:hasCommunicationMedium ex:testFestivalMedium ;
+    a-cd:hasCircumstance ex:testFestivalOccasion .
+ex:testFestivalMedium a a-dd:CommunicationMedium ; core:hasType a-dd:SingingCommunication .
+ex:testFestivalOccasion a a-cd:YearCycleCircumstance ; core:hasType a-cd:ReligiousCircumstance .
+
+# CQp6.1 - CQp6.4
+ex:testRecognition a core:ClassificationInTime ;
+    core:involvesAgent ex:testRegion ;
+    ti:atTime ex:testRecognitionTime ;
+    core:hasConcept ex:testQualification ;
+    core:hasClassificationSystem ex:testFramework .
+ex:testRegion a core:Agent ; rdfs:label "Test region" .
+ex:testRecognitionTime a ti:TimeInterval ; ti:date "2020-01-01"^^xsd:date .
+ex:testQualification a core:Concept ; rdfs:label "Test qualification" .
+ex:testFramework a core:ClassificationSystem ; rdfs:label "Test regulatory framework" .

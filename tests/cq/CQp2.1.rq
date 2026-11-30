@@ -1,0 +1,21 @@
+# CQp2.1
+# IT: Quali entità di interesse culturale sono associate alle tappe del cammino?
+# EN: Which cultural entities are associated with the stages of the path?
+PREFIX pcam:  <https://w3id.org/pcam/>
+PREFIX aop:   <https://w3id.org/italia/onto/AtlasOfPaths/>
+PREFIX route: <https://w3id.org/italia/onto/Route/>
+PREFIX l0:    <https://w3id.org/italia/onto/l0/>
+PREFIX ti:    <https://w3id.org/italia/onto/TI/>
+PREFIX cis:   <http://dati.beniculturali.it/cis/>
+PREFIX core:  <https://w3id.org/arco/ontology/core/>
+PREFIX arco:  <https://w3id.org/arco/ontology/arco/>
+PREFIX a-cd:  <https://w3id.org/arco/ontology/context-description/>
+PREFIX a-dd:  <https://w3id.org/arco/ontology/denotative-description/>
+PREFIX schema: <https://schema.org/>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?path ?stage ?entity WHERE {
+  ?path a aop:Path .
+  ?path route:hasRoute/l0:hasMember ?stage .
+  ?stage pcam:hasRelatedCulturalEntity ?entity .
+}

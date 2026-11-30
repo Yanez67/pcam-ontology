@@ -1,0 +1,217 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix pcam:    <https://w3id.org/pcam/> .
+@prefix pcsh:    <https://w3id.org/pcam/shapes/> .
+@prefix aop:     <https://w3id.org/italia/onto/AtlasOfPaths/> .
+@prefix route:   <https://w3id.org/italia/onto/Route/> .
+@prefix l0:      <https://w3id.org/italia/onto/l0/> .
+@prefix ro:      <https://w3id.org/italia/onto/RO/> .
+@prefix ti:      <https://w3id.org/italia/onto/TI/> .
+@prefix cis:     <http://dati.beniculturali.it/cis/> .
+@prefix core:    <https://w3id.org/arco/ontology/core/> .
+@prefix arco:    <https://w3id.org/arco/ontology/arco/> .
+@prefix a-cd:    <https://w3id.org/arco/ontology/context-description/> .
+@prefix a-dd:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix schema:  <https://schema.org/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# =====================================================================
+#  SHACL shapes for the pcam: application profile, version 1.0.
+#  OWL axioms state what is true of every individual; these shapes state
+#  what a description must contain to conform to the profile.
+#  Violation = required by the profile; Warning = recommended.
+# =====================================================================
+
+# --- Path (CQp1.1, CQp1.2, CQp3.1, CQp4.1, CQp4.2, CQp6.1-6.4) --------
+pcsh:PathShape
+    a sh:NodeShape ;
+    sh:targetClass aop:Path ;
+    rdfs:comment "A path described with the profile is a cultural entity, has a designation of type AssignedDesignation (CQp1.1) and at least one pathway."@en ;
+    sh:class cis:CulturalEntity ;
+    sh:property [
+        sh:path a-dd:hasCulturalPropertyType ;
+        sh:hasValue pcam:CulturalRoute ;
+        sh:severity sh:Warning ;
+        sh:message "A profiled path should be typed with pcam:CulturalRoute."@en
+    ] , [
+        sh:path a-cd:hasDesignationInTime ;
+        sh:class a-cd:DesignationInTime ;
+        sh:node pcsh:DesignationShape
+    ] , [
+        sh:path a-cd:hasDesignationInTime ;
+        sh:qualifiedValueShape [ sh:path core:hasType ; sh:hasValue a-cd:AssignedDesignation ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "CQp1.1: a path needs at least one designation of type a-cd:AssignedDesignation."@en
+    ] , [
+        sh:path route:hasRoute ;
+        sh:minCount 1 ;
+        sh:class aop:Pathway
+    ] , [
+        sh:path pcam:hasMediationDevice ;
+        sh:class pcam:MediationDevice
+    ] , [
+        sh:path pcam:hasAttestationDocument ;
+        sh:class pcam:AttestationDocument
+    ] , [
+        sh:path core:hasAgentRole ;
+        sh:class core:AgentRole ;
+        sh:node pcsh:AgentRoleShape
+    ] , [
+        sh:path core:hasClassificationInTime ;
+        sh:class core:ClassificationInTime ;
+        sh:node pcsh:RecognitionShape
+    ] .
+
+pcsh:DesignationShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path l0:name ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:Literal
+    ] , [
+        sh:path core:hasType ;
+        sh:minCount 1 ;
+        sh:class a-cd:DesignationType
+    ] , [
+        sh:path core:current ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] .
+
+# --- Pathway and stages (CQp2.1, CQp4.3, CQp5.1) ----------------------
+pcsh:PathwayShape
+    a sh:NodeShape ;
+    sh:targetClass aop:Pathway ;
+    sh:property [
+        sh:path l0:hasMember ;
+        sh:minCount 1 ;
+        sh:class aop:PathStage
+    ] .
+
+pcsh:PathStageShape
+    a sh:NodeShape ;
+    sh:targetClass aop:PathStage ;
+    sh:property [
+        sh:path pcam:hasRelatedCulturalEntity ;
+        sh:class cis:CulturalEntity
+    ] , [
+        sh:path pcam:hasIntangiblePractice ;
+        sh:class arco:IntangibleCulturalProperty ;
+        sh:node pcsh:IntangiblePracticeShape
+    ] , [
+        sh:path aop:hasSupportService ;
+        sh:class aop:SupportService
+    ] .
+
+pcsh:SupportServiceShape
+    a sh:NodeShape ;
+    sh:targetClass aop:SupportService ;
+    sh:property [
+        sh:path aop:hasServiceType ;
+        sh:minCount 1 ;
+        sh:class aop:ServiceType ;
+        sh:message "CQp4.3: a support service needs a service type."@en
+    ] .
+
+# --- Cultural entities and protection (CQp2.2) ------------------------
+pcsh:RelatedCulturalEntityShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf pcam:hasRelatedCulturalEntity ;
+    sh:property [
+        sh:path a-cd:hasProtectiveMeasure ;
+        sh:class a-cd:ProtectiveMeasure
+    ] , [
+        sh:path [ sh:alternativePath ( rdfs:label l0:name ) ] ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning
+    ] .
+
+# --- Intangible practices (CQp5.2, CQp5.3) ----------------------------
+pcsh:IntangiblePracticeShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path a-dd:hasCommunicationMedium ;
+        sh:class a-dd:CommunicationMedium ;
+        sh:node pcsh:CommunicationMediumShape
+    ] , [
+        sh:path a-cd:hasCircumstance ;
+        sh:class a-cd:Circumstance
+    ] .
+
+pcsh:CommunicationMediumShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path core:hasType ;
+        sh:minCount 1 ;
+        sh:class a-dd:CommunicationMediumType
+    ] .
+
+# --- Mediation (CQp3.1, CQp3.2, CQp3.3) -------------------------------
+pcsh:MediationDeviceShape
+    a sh:NodeShape ;
+    sh:targetClass pcam:MediationDevice ;
+    sh:property [
+        sh:path core:hasAgentRole ;
+        sh:class core:AgentRole ;
+        sh:node pcsh:AgentRoleShape
+    ] , [
+        sh:path pcam:hasTargetAudience ;
+        sh:class schema:Audience
+    ] .
+
+# --- Agent roles (CQp3.2, CQp4.2) -------------------------------------
+pcsh:AgentRoleShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path core:hasRole ;
+        sh:minCount 1 ;
+        sh:class ro:Role
+    ] , [
+        sh:path core:hasAgent ;
+        sh:minCount 1 ;
+        sh:class core:Agent
+    ] .
+
+# --- Attestation documents (CQp4.1) -----------------------------------
+pcsh:AttestationDocumentShape
+    a sh:NodeShape ;
+    sh:targetClass pcam:AttestationDocument ;
+    sh:property [
+        sh:path l0:name ;
+        sh:minCount 1
+    ] .
+
+# --- Institutional recognition (CQp6.1-6.4) ---------------------------
+pcsh:RecognitionShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path core:involvesAgent ;
+        sh:minCount 1 ;
+        sh:class core:Agent ;
+        sh:message "CQp6.1: a recognition needs the recognising agent."@en
+    ] , [
+        sh:path ti:atTime ;
+        sh:minCount 1 ;
+        sh:class ti:TimeInterval ;
+        sh:node pcsh:DateShape ;
+        sh:message "CQp6.2: a recognition needs a time interval."@en
+    ] , [
+        sh:path core:hasConcept ;
+        sh:minCount 1 ;
+        sh:class core:Concept ;
+        sh:message "CQp6.3: a recognition needs the qualification attributed."@en
+    ] , [
+        sh:path core:hasClassificationSystem ;
+        sh:minCount 1 ;
+        sh:class core:ClassificationSystem ;
+        sh:severity sh:Warning ;
+        sh:message "CQp6.4: a recognition should state its framework."@en
+    ] .
+
+pcsh:DateShape
+    a sh:NodeShape ;
+    sh:property [
+        sh:path ti:date ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date
+    ] .

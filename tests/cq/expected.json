@@ -1,0 +1,139 @@
+{
+ "CQp1.1": [
+  [
+   "ex:testPath",
+   "Test path"
+  ],
+  [
+   "pcam:ViaMatildicaDelVoltoSanto",
+   "Via Matildica del Volto Santo"
+  ]
+ ],
+ "CQp1.2": [
+  [
+   "ex:testPath",
+   "Old test path",
+   "a-cd:CustomaryDesignation"
+  ],
+  [
+   "ex:testPath",
+   "TP",
+   "pcam:Acronym"
+  ]
+ ],
+ "CQp2.1": [
+  [
+   "ex:testPath",
+   "ex:testStageA",
+   "ex:testChurch"
+  ],
+  [
+   "pcam:ViaMatildicaDelVoltoSanto",
+   "pcam:luccaStage",
+   "pcam:voltoSanto"
+  ]
+ ],
+ "CQp2.2": [
+  [
+   "ex:testPath",
+   "ex:testChurch",
+   "ex:testProtectiveMeasure"
+  ]
+ ],
+ "CQp3.1": [
+  [
+   "ex:testPath",
+   "ex:testGuidebook"
+  ]
+ ],
+ "CQp3.2": [
+  [
+   "ex:testPath",
+   "ex:testGuidebook",
+   "ex:testPublisher"
+  ]
+ ],
+ "CQp3.3": [
+  [
+   "ex:testPath",
+   "ex:testGuidebook",
+   "ex:testFamilies"
+  ]
+ ],
+ "CQp4.1": [
+  [
+   "ex:testPath",
+   "ex:testCredential"
+  ],
+  [
+   "pcam:ViaMatildicaDelVoltoSanto",
+   "pcam:credenzialeVMVS"
+  ],
+  [
+   "pcam:ViaMatildicaDelVoltoSanto",
+   "pcam:testimoniumVMVS"
+  ]
+ ],
+ "CQp4.2": [
+  [
+   "ex:testPath",
+   "ex:testAssociation"
+  ]
+ ],
+ "CQp4.3": [
+  [
+   "ex:testPath",
+   "ex:testStageB"
+  ],
+  [
+   "pcam:ViaMatildicaDelVoltoSanto",
+   "pcam:luccaStage"
+  ]
+ ],
+ "CQp5.1": [
+  [
+   "ex:testPath",
+   "ex:testStageA",
+   "ex:testFestival"
+  ]
+ ],
+ "CQp5.2": [
+  [
+   "ex:testPath",
+   "ex:testFestival",
+   "a-dd:SingingCommunication"
+  ]
+ ],
+ "CQp5.3": [
+  [
+   "ex:testPath",
+   "ex:testFestival",
+   "a-cd:YearCycleCircumstance",
+   "a-cd:ReligiousCircumstance"
+  ]
+ ],
+ "CQp6.1": [
+  [
+   "ex:testPath",
+   "ex:testRegion"
+  ]
+ ],
+ "CQp6.2": [
+  [
+   "ex:testPath",
+   "2020-01-01"
+  ]
+ ],
+ "CQp6.3": [
+  [
+   "ex:testPath",
+   "ex:testQualification"
+  ]
+ ],
+ "CQp6.4": [
+  [
+   "ex:testPath",
+   "ex:testFramework"
+  ]
+ ]
+}

@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Validation pipeline for the pcam: application profile.
+
+Steps
+  1. Well-formedness of every Turtle file in the repository.
+  2. Annotation policy for pcam: terms (labels, comments, isDefinedBy, CQ links).
+  3. Namespace policy: no term is created outside pcam:.
+  4. Reasoner: HermiT consistency and unsatisfiable classes on the import
+     closure plus the case-study data and the test fixture.
+  5. SHACL: the profile shapes against VMVS data and the test fixture.
+  6. SPARQL: one query per competency question, compared with expected rows.
+
+Imports are resolved through IMPORT_CATALOG to the official release files on
+GitHub (ICCD-MiBACT/ArCo and italia/daf-ontologie-vocabolari-controllati) and
+cached in .cache/imports. Exit code is non-zero if any step fails.
+"""
+import json
+import pathlib
+import sys
+import urllib.request
+
+import rdflib
+from rdflib import OWL, RDF, RDFS, Namespace
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CACHE = ROOT / ".cache" / "imports"
+ONTOLOGY = ROOT / "ontology" / "latest" / "pcam.ttl"
+SHAPES = ROOT / "shapes" / "pcam-shapes.ttl"
+DATA = [ROOT / "instance-data" / "vmvs" / "vmvs.ttl", ROOT / "tests" / "fixtures" / "cq-fixture.ttl"]
+CQ_DIR = ROOT / "tests" / "cq"
+INVALID = ROOT / "tests" / "fixtures" / "invalid-fixture.ttl"
+EXPECTED_INVALID_VIOLATIONS = 4
+
+PCAM = Namespace("https://w3id.org/pcam/")
+PCAM_ONTOLOGY = rdflib.URIRef("https://w3id.org/pcam")
+SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
+
+ARCO = "https://raw.githubusercontent.com/ICCD-MiBACT/ArCo/master/ArCo-release/ontologie/{0}/{0}.owl"
+ONTOPIA = ("https://raw.githubusercontent.com/italia/daf-ontologie-vocabolari-controllati/"
+           "master/Ontologie/{0}/latest/{0}-AP_IT.rdf")
+IMPORT_CATALOG = {
+    **{f"https://w3id.org/arco/ontology/{m}": ARCO.format(m) for m in (
+        "arco", "core", "catalogue", "context-description", "denotative-description", "location",
+        "cultural-event", "clothing-description", "construction-description",
+        "musical-instrument", "natural-specimen-description")},
+    **{f"https://w3id.org/italia/onto/{m}": ONTOPIA.format(m) for m in (
+        "AtlasOfPaths", "Route", "l0", "RO", "TI", "CLV", "POI", "SM", "MU", "AccessCondition")},
+}
+# Versioned imports that ArCo modules declare (e.g. .../context-description/1.3) are
+# mapped to the current module, which is the one pcam: reuses.
+VERSIONED = {"https://w3id.org/arco/ontology/context-description/1.3": "https://w3id.org/arco/ontology/context-description",
+             "https://w3id.org/arco/ontology/denotative-description/1.3": "https://w3id.org/arco/ontology/denotative-description"}
+
+# Namespaces where pcam: must not create terms (project instructions, section 5).
+FORBIDDEN = ["https://w3id.org/italia/onto/", "https://w3id.org/arco/ontology/", "http://dati.beniculturali.it/cis/"]
+# External terms that pcam.ttl may declare (typing only) because they are used as range.
+ALLOWED_EXTERNAL_DECLARATIONS = {rdflib.URIRef("https://schema.org/Audience")}
+
+failures = []
+
+
+def step(name):
+    print(f"\n== {name}")
+
+
+def fail(msg):
+    failures.append(msg)
+    print(f"  FAIL {msg}")
+
+
+def fetch(iri):
+    iri = VERSIONED.get(iri, iri)
+    url = IMPORT_CATALOG.get(iri)
+    if url is None:
+        raise KeyError(f"no catalog entry for import {iri}")
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / (iri.split("/")[-1] + ".rdf")
+    if not path.exists():
+        urllib.request.urlretrieve(url, path)
+    return path
+
+
+def closure_files(graph):
+    seen, todo, files = set(), [str(o) for o in graph.objects(None, OWL.imports)], []
+    while todo:
+        iri = todo.pop()
+        iri = VERSIONED.get(iri, iri)
+        if iri in seen or iri.startswith("https://w3id.org/pcam"):
+            continue
+        seen.add(iri)
+        path = fetch(iri)
+        g = rdflib.Graph().parse(path, format="xml")
+        files.append((iri, path))
+        todo.extend(str(o) for o in g.objects(None, OWL.imports))
+    return files
+
+
+def main():
+    # 1. Well-formedness ------------------------------------------------
+    step("1. Well-formedness (Turtle)")
+    graphs = {}
+    for ttl in sorted(ROOT.rglob("*.ttl")):
+        if ".cache" in ttl.parts:
+            continue
+        try:
+            graphs[ttl] = rdflib.Graph().parse(ttl, format="turtle")
+            print(f"  ok   {ttl.relative_to(ROOT)} ({len(graphs[ttl])} triples)")
+        except Exception as exc:  # noqa: BLE001
+            fail(f"{ttl.relative_to(ROOT)}: {exc}")
+    if failures:
+        return
+    onto = graphs[ONTOLOGY]
+
+    # 2. Annotation policy ---------------------------------------------
+    step("2. Annotation policy for pcam: terms")
+    kinds = (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty, OWL.NamedIndividual)
+    terms = sorted({s for k in kinds for s in onto.subjects(RDF.type, k) if str(s).startswith(str(PCAM))})
+    for t in terms:
+        for prop in (RDFS.label, RDFS.comment):
+            langs = {o.language for o in onto.objects(t, prop)}
+            for lang in ("en", "it"):
+                if lang not in langs:
+                    fail(f"{t.n3(onto.namespace_manager)} lacks {prop.n3(onto.namespace_manager)}@{lang}")
+        if (t, RDFS.isDefinedBy, PCAM_ONTOLOGY) not in onto:
+            fail(f"{t.n3(onto.namespace_manager)} lacks rdfs:isDefinedBy")
+    for k in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty):
+        for t in onto.subjects(RDF.type, k):
+            if str(t).startswith(str(PCAM)) and not list(onto.objects(t, PCAM.competencyQuestion)):
+                fail(f"{t.n3(onto.namespace_manager)} is not linked to a competency question")
+    for p in (OWL.versionInfo, OWL.versionIRI, OWL.imports):
+        if not list(onto.objects(PCAM_ONTOLOGY, p)):
+            fail(f"ontology header lacks {p}")
+    for p in ("creator", "license", "modified"):
+        if not list(onto.objects(PCAM_ONTOLOGY, rdflib.URIRef("http://purl.org/dc/terms/" + p))):
+            fail(f"ontology header lacks dcterms:{p}")
+    print(f"  checked {len(terms)} pcam: terms")
+
+    # 3. Namespace policy ----------------------------------------------
+    step("3. Namespace policy")
+    decl = (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty, RDFS.Class, RDF.Property)
+    for path, g in graphs.items():
+        for k in decl:
+            for s in g.subjects(RDF.type, k):
+                if any(str(s).startswith(ns) for ns in FORBIDDEN) or (
+                        not str(s).startswith(str(PCAM)) and s not in ALLOWED_EXTERNAL_DECLARATIONS
+                        and path in (ONTOLOGY, *DATA, INVALID)):
+                    fail(f"{path.relative_to(ROOT)} declares external term {s}")
+        for s, p, o in g.triples((None, RDFS.subClassOf, None)):
+            if not str(s).startswith(str(PCAM)):
+                fail(f"{path.relative_to(ROOT)} adds an axiom to external class {s}")
+        for p in (RDFS.domain, RDFS.range, RDFS.subPropertyOf, OWL.inverseOf):
+            for s in g.subjects(p, None):
+                if not str(s).startswith(str(PCAM)):
+                    fail(f"{path.relative_to(ROOT)} adds {p} to external property {s}")
+    print("  ok" if not failures else "")
+
+    # Import closure ---------------------------------------------------
+    step("Import closure")
+    files = closure_files(onto)
+    for iri, path in files:
+        print(f"  {iri}")
+    tbox = rdflib.Graph()
+    for _, path in files:
+        tbox.parse(path, format="xml")
+    tbox += onto
+
+    # 4. Reasoner ------------------------------------------------------
+    step("4. Reasoner (HermiT via owlready2)")
+    run_hermit(tbox, graphs)
+
+    # 5. SHACL -----------------------------------------------------------
+    step("5. SHACL")
+    from pyshacl import validate
+    shapes = graphs[SHAPES]
+    # sh:class needs the class hierarchy only; passing the whole closure makes pyshacl very slow.
+    hierarchy = rdflib.Graph()
+    for t in tbox.triples((None, RDFS.subClassOf, None)):
+        if isinstance(t[2], rdflib.URIRef):
+            hierarchy.add(t)
+    for t in tbox.triples((None, RDF.type, None)):
+        if not isinstance(t[0], rdflib.BNode):
+            hierarchy.add(t)
+    for d in DATA:
+        conforms, _, text = validate(graphs[d], shacl_graph=shapes, ont_graph=hierarchy,
+                                     inference="none", allow_warnings=True)
+        print(f"  {d.relative_to(ROOT)}: {'conforms' if conforms else 'DOES NOT CONFORM'}")
+        if not conforms:
+            fail(f"SHACL: {d.relative_to(ROOT)}")
+            print(text)
+        elif "Severity: sh:Warning" in text:
+            print("    warnings:\n" + "\n".join("    " + l for l in text.splitlines() if "Message" in l))
+    conforms, _, text = validate(graphs[INVALID], shacl_graph=shapes, ont_graph=hierarchy,
+                                 inference="none", allow_warnings=True)
+    n = text.count("Severity: sh:Violation")
+    print(f"  {INVALID.relative_to(ROOT)}: {'conforms (WRONG)' if conforms else f'rejected as expected, {n} violations'}")
+    if conforms or n < EXPECTED_INVALID_VIOLATIONS:
+        fail(f"SHACL negative test: expected at least {EXPECTED_INVALID_VIOLATIONS} violations, got {n}")
+
+    # 6. SPARQL competency-question tests ------------------------------
+    step("6. SPARQL competency-question tests")
+    kb = rdflib.Graph()
+    kb += tbox
+    for d in DATA:
+        kb += graphs[d]
+    expected = json.loads((CQ_DIR / "expected.json").read_text())
+    for rq in sorted(CQ_DIR.glob("*.rq")):
+        cq = rq.stem
+        rows = kb.query(rq.read_text())
+        got = sorted([[shorten(kb, v) for v in r] for r in rows])
+        exp = sorted(expected.get(cq, []))
+        if got == exp:
+            print(f"  ok   {cq} ({len(got)} rows)")
+        else:
+            fail(f"{cq}: expected {exp}, got {got}")
+    missing = set(expected) - {p.stem for p in CQ_DIR.glob("*.rq")}
+    if missing:
+        fail(f"expected results without a query: {sorted(missing)}")
+
+
+def shorten(g, v):
+    if v is None:
+        return None
+    if isinstance(v, rdflib.Literal):
+        return str(v)
+    return str(v).replace("https://w3id.org/pcam/", "pcam:").replace(
+        "https://example.org/pcam-test/", "ex:").replace(
+        "https://w3id.org/arco/ontology/context-description/", "a-cd:").replace(
+        "https://w3id.org/arco/ontology/denotative-description/", "a-dd:")
+
+
+def run_hermit(tbox, graphs):
+    """Run the HermiT command line bundled with owlready2.
+
+    --ignoreUnsupportedDatatypes is needed because imported OntoPiA/ArCo modules
+    use xsd:date, which is outside the OWL 2 datatype map; HermiT then ignores
+    axioms on that datatype only.
+    """
+    import subprocess
+    import owlready2
+    hermit = pathlib.Path(owlready2.__file__).parent / "hermit"
+    cp = f"{hermit}:{hermit / 'HermiT.jar'}"
+    tmp = ROOT / ".cache" / "reasoner"
+    tmp.mkdir(parents=True, exist_ok=True)
+    for label, extra in (("ontology + imports + VMVS data + fixture", DATA),):
+        g = rdflib.Graph()
+        g += tbox
+        for d in extra:
+            g += graphs[d]
+        g.remove((None, OWL.imports, None))
+        f = tmp / "merged.owl"
+        g.serialize(f, format="xml")
+        cmd = ["java", "-Xmx4g", "-cp", cp, "org.semanticweb.HermiT.cli.CommandLine",
+               "--ignoreUnsupportedDatatypes", "-k", "-U", f.as_uri()]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        out = res.stdout + res.stderr
+        if res.returncode != 0 or "owl#Thing is satisfiable" not in res.stdout:
+            fail(f"HermiT ({label}): exit {res.returncode}\n{out[-2000:]}")
+            continue
+        unsat = sorted({l.strip().strip("<>") for l in res.stdout.splitlines()
+                        if l.startswith("\t") and l.strip() != "owl:Nothing"})
+        own = [c for c in unsat if c.startswith(str(PCAM))]
+        print(f"  {label}: consistent (owl:Thing is satisfiable)")
+        print(f"    unsatisfiable classes: {len(unsat)}, of which pcam: {len(own)}")
+        for c in unsat:
+            print(f"      {c}  (pre-existing in the imported modules)" if c not in own else f"      {c}")
+        if own:
+            fail(f"HermiT: unsatisfiable pcam: classes {own}")
+
+
+if __name__ == "__main__":
+    main()
+    print("\n" + ("FAILED: %d problem(s)" % len(failures) if failures else "ALL CHECKS PASSED"))
+    sys.exit(1 if failures else 0)

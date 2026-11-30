@@ -1,0 +1,19 @@
+@prefix ex:    <https://example.org/pcam-test/> .
+@prefix pcam:  <https://w3id.org/pcam/> .
+@prefix aop:   <https://w3id.org/italia/onto/AtlasOfPaths/> .
+@prefix route: <https://w3id.org/italia/onto/Route/> .
+@prefix l0:    <https://w3id.org/italia/onto/l0/> .
+@prefix cis:   <http://dati.beniculturali.it/cis/> .
+@prefix core:  <https://w3id.org/arco/ontology/core/> .
+@prefix a-cd:  <https://w3id.org/arco/ontology/context-description/> .
+
+# SYNTHETIC NEGATIVE FIXTURE: must NOT conform to the shapes.
+# Expected violations: no AssignedDesignation (CQp1.1), no pathway,
+# support service without service type (CQp4.3), document without name.
+ex:badPath a aop:Path , cis:CulturalEntity ;
+    a-cd:hasDesignationInTime ex:badDesignation ;
+    pcam:hasAttestationDocument ex:badDocument .
+ex:badDesignation a a-cd:DesignationInTime ; l0:name "Bad" ; core:hasType a-cd:CustomaryDesignation .
+ex:badDocument a pcam:AttestationDocument .
+ex:badStage a aop:PathStage ; aop:hasSupportService ex:badService .
+ex:badService a aop:SupportService .
