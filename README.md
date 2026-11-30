@@ -16,7 +16,7 @@ OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns
 | `instance-data/vmvs/` | Case-study data for the Via Matildica del Volto Santo (verified facts only). |
 | `tests/cq/` | One SPARQL query per competency question and the expected results. |
 | `tests/fixtures/` | Synthetic test fixtures (example.org IRIs, not case-study data): one that must conform and one that must be rejected. |
-| `docs/` | CQ coverage, verification of reused terms, documentation. |
+| `docs/` | CQ coverage, eXtreme Design iterations, verification of reused terms, validation notes. |
 | `vocabularies/` | Controlled vocabularies (placeholder). |
 | `ontology/latest/imports/` | Unchanged local copies of the imported ArCo and OntoPiA release files, used through `catalog-v001.xml`. |
 | `scripts/` | Validation, build and import-refresh tooling. |
