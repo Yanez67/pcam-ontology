@@ -4,7 +4,7 @@ OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns
 
 - Namespace: `https://w3id.org/pcam/` (prefix `pcam:`)
 - Ontology IRI: `https://w3id.org/pcam` — version IRI `https://w3id.org/pcam/1.0`
-- Status: 1.0 draft, not released. Covers 17 competency questions (CQp1.1–CQp6.4)
+- Status: 1.0 (released 2026-12-01). Covers 17 competency questions (CQp1.1–CQp6.4)
 - License: [CC BY 4.0](License)
 
 ## Repository layout

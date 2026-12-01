@@ -22,7 +22,7 @@
 <https://w3id.org/pcam>
     a owl:Ontology ;
     owl:versionIRI <https://w3id.org/pcam/1.0> ;
-    owl:versionInfo "1.0-draft" ;
+    owl:versionInfo "1.0" ;
     owl:imports <https://w3id.org/italia/onto/AtlasOfPaths> ,
                 <https://w3id.org/arco/ontology/arco> ,
                 <https://w3id.org/italia/onto/RO> ,
@@ -33,7 +33,7 @@
                  "Profilo applicativo che estende l'ontologia Atlas of Paths (OntoPiA) con pattern riusati da ArCo, così che un cammino possa essere descritto come entità culturale: denominazioni, entità culturali e pratiche immateriali incontrate nelle tappe, dispositivi di mediazione, documenti di attestazione e riconoscimento istituzionale. La versione 1.0 risponde alle 17 competency question CQp1.1-CQp6.4."@it ;
     dcterms:creator "Andrea Viani" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:modified "2026-12-01"^^xsd:date ;
     vann:preferredNamespacePrefix "pcam" ;
     vann:preferredNamespaceUri "https://w3id.org/pcam/" .
 
