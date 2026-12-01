@@ -12,6 +12,7 @@
 @prefix a-cd:    <https://w3id.org/arco/ontology/context-description/> .
 @prefix a-dd:    <https://w3id.org/arco/ontology/denotative-description/> .
 @prefix schema:  <https://schema.org/> .
+@prefix cpsv:    <https://w3id.org/italia/onto/CPSV/> .
 @prefix poi:     <https://w3id.org/italia/onto/POI/> .
 @prefix clv:     <https://w3id.org/italia/onto/CLV/> .
 @prefix geo:     <http://www.opengis.net/ont/geosparql#> .
@@ -19,13 +20,13 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 # =====================================================================
-#  SHACL shapes for the pcam: application profile, version 1.0.
+#  SHACL shapes for the pcam: application profile, version 1.1.
 #  OWL axioms state what is true of every individual; these shapes state
 #  what a description must contain to conform to the profile.
 #  Violation = required by the profile; Warning = recommended.
 # =====================================================================
 
-# --- Path (CQp1.1, CQp1.2, CQp3.1, CQp4.1, CQp4.2, CQp6.1-6.4) --------
+# --- Path (CQp1.1, CQp1.2, CQp3.1, CQp4.1, CQp6.1-6.4) ----------------
 pcsh:PathShape
     a sh:NodeShape ;
     sh:targetClass aop:Path ;
@@ -59,6 +60,18 @@ pcsh:PathShape
         sh:path core:hasAgentRole ;
         sh:class core:AgentRole ;
         sh:node pcsh:AgentRoleShape
+    ] , [
+        sh:path core:hasAgentRole ;
+        sh:qualifiedValueShape [
+            sh:property [
+                sh:path core:hasRole ;
+                sh:minCount 1 ;
+                sh:in ( pcam:IssuerRole pcam:DistributorRole )
+            ]
+        ] ;
+        sh:qualifiedMaxCount 0 ;
+        sh:severity sh:Warning ;
+        sh:message "CQp4.2 (1.1): issuers and distributors are stated on each pcam:AttestationDocument, not on the path."@en
     ] , [
         sh:path core:hasClassificationInTime ;
         sh:class core:ClassificationInTime ;
@@ -173,20 +186,58 @@ pcsh:AgentRoleShape
     sh:property [
         sh:path core:hasRole ;
         sh:minCount 1 ;
-        sh:class ro:Role
+        sh:maxCount 1 ;
+        sh:class ro:Role ;
+        sh:message "An agent role holds exactly one role: state one core:AgentRole per agent-role pair."@en
     ] , [
         sh:path core:hasAgent ;
         sh:minCount 1 ;
         sh:class core:Agent
     ] .
 
-# --- Attestation documents (CQp4.1) -----------------------------------
+# --- Attestation documents (CQp4.1, CQp4.2) --------------------------
+#  Any number of issuers and distributors per document: no cardinality
+#  on core:hasAgentRole, so that reusers on other routes are not bound
+#  to the single-issuer case.
 pcsh:AttestationDocumentShape
     a sh:NodeShape ;
     sh:targetClass pcam:AttestationDocument ;
     sh:property [
         sh:path l0:name ;
         sh:minCount 1
+    ] , [
+        sh:path core:hasAgentRole ;
+        sh:class core:AgentRole ;
+        sh:node pcsh:AgentRoleShape
+    ] .
+
+# --- Channels through which a document is obtained (CQp4.4) ----------
+#  A service that produces an attestation document has at least one
+#  channel; each channel has exactly one type from the OntoPiA channel
+#  vocabulary. The vocabulary is referenced by IRI, not imported (its
+#  concepts are typed cpsv:Channel upstream, not cpsv:ChannelType), so
+#  the type is checked by namespace.
+pcsh:DocumentServiceShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf cpsv:producesOutput ;
+    sh:property [
+        sh:path cpsv:hasChannel ;
+        sh:minCount 1 ;
+        sh:class cpsv:Channel ;
+        sh:node pcsh:ChannelShape ;
+        sh:message "CQp4.4: a service that produces an attestation document needs at least one channel."@en
+    ] .
+
+pcsh:ChannelShape
+    a sh:NodeShape ;
+    sh:targetClass cpsv:Channel ;
+    sh:property [
+        sh:path cpsv:hasChannelType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://w3id\\.org/italia/controlled-vocabulary/classifications-for-public-services/channel/" ;
+        sh:message "CQp4.4: a channel needs exactly one type from the OntoPiA channel vocabulary."@en
     ] .
 
 # --- Institutional recognition (CQp6.1-6.4) ---------------------------

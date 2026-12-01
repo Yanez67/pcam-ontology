@@ -1,6 +1,7 @@
 # CQp4.2
-# IT: Da quale ente sono emessi i documenti che attestano la partecipazione progressiva al cammino?
-# EN: Which body issues the documents attesting progressive participation in the path?
+# IT: Quali enti emettono, e quali distribuiscono, ciascun documento che attesta la partecipazione al cammino?
+# EN: Which agents issue, and which distribute, each document attesting participation in the path?
+# 1.1: the agent roles are stated on each pcam:AttestationDocument (any number per document).
 PREFIX pcam:  <https://w3id.org/pcam/>
 PREFIX aop:   <https://w3id.org/italia/onto/AtlasOfPaths/>
 PREFIX route: <https://w3id.org/italia/onto/Route/>
@@ -14,9 +15,11 @@ PREFIX a-dd:  <https://w3id.org/arco/ontology/denotative-description/>
 PREFIX schema: <https://schema.org/>
 PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?path ?agent WHERE {
+SELECT ?path ?document ?role ?agent WHERE {
+  VALUES ?role { pcam:IssuerRole pcam:DistributorRole }
   ?path a aop:Path ;
-        core:hasAgentRole ?ar .
-  ?ar core:hasRole pcam:IssuerRole ;
+        pcam:hasAttestationDocument ?document .
+  ?document core:hasAgentRole ?ar .
+  ?ar core:hasRole ?role ;
       core:hasAgent ?agent .
 }

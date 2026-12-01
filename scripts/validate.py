@@ -32,7 +32,7 @@ DATA = [ROOT / "instance-data" / "vmvs" / "vmvs.ttl", ROOT / "instance-data" / "
         ROOT / "tests" / "fixtures" / "cq-fixture.ttl"]
 CQ_DIR = ROOT / "tests" / "cq"
 INVALID = ROOT / "tests" / "fixtures" / "invalid-fixture.ttl"
-EXPECTED_INVALID_VIOLATIONS = 7
+EXPECTED_INVALID_VIOLATIONS = 12
 GEO_DIR = ROOT / "tests" / "geosparql"
 GEO_LIB = ROOT / ".cache" / "geosparql-lib"
 
@@ -276,6 +276,7 @@ def shorten(g, v):
         "https://example.org/pcam-test/", "ex:").replace(
         "https://w3id.org/arco/ontology/context-description/", "a-cd:").replace(
         "https://w3id.org/arco/ontology/denotative-description/", "a-dd:").replace(
+        "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/", "channel:").replace(
         "https://w3id.org/italia/onto/AtlasOfPaths/", "aop:")
 
 

@@ -1,3 +1,5 @@
+@prefix cpsv:  <https://w3id.org/italia/onto/CPSV/> .
+@prefix channel: <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/> .
 @prefix ex:      <https://example.org/pcam-test/> .
 @prefix pcam:    <https://w3id.org/pcam/> .
 @prefix aop:     <https://w3id.org/italia/onto/AtlasOfPaths/> .
@@ -32,8 +34,7 @@ ex:testPath
     a-cd:hasDesignationInTime ex:testAssignedDesignation , ex:testCustomaryDesignation , ex:testAcronym ;
     route:hasRoute ex:testPathway ;
     pcam:hasMediationDevice ex:testGuidebook ;
-    pcam:hasAttestationDocument ex:testCredential ;
-    core:hasAgentRole ex:testIssuerAgentRole ;
+    pcam:hasAttestationDocument ex:testCredential , ex:testCertificate ;
     core:hasClassificationInTime ex:testRecognition ;
     route:hasTripPlan ex:testWalkingPlan , ex:testCyclingPlan .
 
@@ -70,10 +71,24 @@ ex:testPublisher a core:Agent ; rdfs:label "Test publisher" .
 ex:testFamilies a schema:Audience ; rdfs:label "Test audience: families" .
 
 # CQp4.1 / CQp4.2 / CQp4.3
-ex:testCredential a pcam:AttestationDocument ; l0:name "Test credential" .
-ex:testIssuerAgentRole a core:AgentRole ;
+#  One issuer and two distributors for the credential; the same agent
+#  issues and distributes it (two agent roles). The final certificate
+#  has its own issuer.
+ex:testCredential a pcam:AttestationDocument ; l0:name "Test credential" ;
+    core:hasAgentRole ex:testCredentialIssuer , ex:testCredentialDistributor1 , ex:testCredentialDistributor2 .
+ex:testCredentialIssuer a core:AgentRole ;
     core:hasRole pcam:IssuerRole ; core:hasAgent ex:testAssociation .
+ex:testCredentialDistributor1 a core:AgentRole ;
+    core:hasRole pcam:DistributorRole ; core:hasAgent ex:testAssociation .
+ex:testCredentialDistributor2 a core:AgentRole ;
+    core:hasRole pcam:DistributorRole ; core:hasAgent ex:testHostel .
+ex:testCertificate a pcam:AttestationDocument ; l0:name "Test final certificate" ;
+    core:hasAgentRole ex:testCertificateIssuer .
+ex:testCertificateIssuer a core:AgentRole ;
+    core:hasRole pcam:IssuerRole ; core:hasAgent ex:testDiocese .
 ex:testAssociation a core:Agent ; rdfs:label "Test association" .
+ex:testHostel a core:Agent ; rdfs:label "Test hostel" .
+ex:testDiocese a core:Agent ; rdfs:label "Test diocese" .
 ex:testIssuanceService a aop:SupportService ; aop:hasServiceType pcam:DocumentIssuanceService .
 
 # CQp5.1 / CQp5.2 / CQp5.3
@@ -94,6 +109,14 @@ ex:testRecognitionTime a ti:TimeInterval ; ti:date "2020-01-01"^^xsd:date .
 ex:testQualification a core:Concept ; rdfs:label "Test qualification" .
 ex:testFramework a core:ClassificationSystem ; rdfs:label "Test regulatory framework" .
 
+# CQp4.4: one service, two channels (mobile app and post)
+ex:testCredential a cpsv:Output .
+ex:testCredentialService a cpsv:Service ;
+    l0:name "Test credential service" ;
+    cpsv:producesOutput ex:testCredential ;
+    cpsv:hasChannel ex:testAppChannel , ex:testPostChannel .
+ex:testAppChannel a cpsv:Channel ; cpsv:hasChannelType channel:025 .
+ex:testPostChannel a cpsv:Channel ; cpsv:hasChannelType channel:0121 .
 # CQp7.1 / CQp7.2 / CQp7.3 (GeoSPARQL, run with Apache Jena: tests/geosparql)
 # Points are clv:Geometry nodes serialised with geo:asWKT, not clv:lat/clv:long:
 # in CLV both are sub-properties of clv:coordinate, which clv:Geometry limits to

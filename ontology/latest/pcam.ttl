@@ -24,19 +24,20 @@
 
 <https://w3id.org/pcam>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/pcam/1.0.1> ;
-    owl:versionInfo "1.0.1" ;
-    owl:priorVersion <https://w3id.org/pcam/1.0> ;
+    owl:versionIRI <https://w3id.org/pcam/1.1.0> ;
+    owl:versionInfo "1.1.0-draft" ;
+    owl:priorVersion <https://w3id.org/pcam/1.0.1> ;
     owl:imports <https://w3id.org/italia/onto/AtlasOfPaths> ,
                 <https://w3id.org/arco/ontology/arco> ,
                 <https://w3id.org/italia/onto/RO> ,
-                <https://w3id.org/italia/onto/TI> ;
+                <https://w3id.org/italia/onto/TI> ,
+                <https://w3id.org/italia/onto/CPSV> ;
     dcterms:title "pcam: application profile for the cultural heritage of walking routes"@en ,
                   "pcam: profilo applicativo per il patrimonio culturale dei cammini"@it ;
     rdfs:label "pcam: application profile for the cultural heritage of walking routes"@en ,
                "pcam: profilo applicativo per il patrimonio culturale dei cammini"@it ;
-    rdfs:comment "Application profile that extends the Atlas of Paths ontology (OntoPiA) with patterns reused from ArCo, so that a walking route can be described as a cultural entity: its designations, the cultural entities and intangible practices met at its stages, its mediation devices, its attestation documents and its institutional recognition. Version 1.0 answers the 17 competency questions CQp1.1-CQp6.4."@en ,
-                 "Profilo applicativo che estende l'ontologia Atlas of Paths (OntoPiA) con pattern riusati da ArCo, così che un cammino possa essere descritto come entità culturale: denominazioni, entità culturali e pratiche immateriali incontrate nelle tappe, dispositivi di mediazione, documenti di attestazione e riconoscimento istituzionale. La versione 1.0 risponde alle 17 competency question CQp1.1-CQp6.4."@it ;
+    rdfs:comment "Application profile that extends the Atlas of Paths ontology (OntoPiA) with patterns reused from ArCo, so that a walking route can be described as a cultural entity: its designations, the cultural entities and intangible practices met at its stages, its mediation devices, its attestation documents and its institutional recognition. Version 1.1 answers 18 competency questions (CQp1.1-CQp6.4 and CQp4.4): CQp4.2 relates issuing and distributing agents to each attestation document; CQp4.4 describes the channels through which a document is obtained, reusing the public-service ontology CPSV-AP_IT."@en ,
+                 "Profilo applicativo che estende l'ontologia Atlas of Paths (OntoPiA) con pattern riusati da ArCo, così che un cammino possa essere descritto come entità culturale: denominazioni, entità culturali e pratiche immateriali incontrate nelle tappe, dispositivi di mediazione, documenti di attestazione e riconoscimento istituzionale. La versione 1.1 risponde a 18 competency question (CQp1.1-CQp6.4 e CQp4.4): CQp4.2 collega gli enti emittenti e distributori a ciascun documento di attestazione; CQp4.4 descrive i canali attraverso cui si ottiene un documento, riusando l'ontologia dei servizi pubblici CPSV-AP_IT."@it ;
     dcterms:creator "Andrea Viani" ;
     dcterms:publisher "Andrea Viani" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -44,7 +45,8 @@
     dcterms:issued "2026-12-01"^^xsd:date ;
     dcterms:modified "2026-12-01"^^xsd:date ;
     dcterms:source <https://w3id.org/italia/onto/AtlasOfPaths> ,
-                   <https://w3id.org/arco/ontology/arco> ;
+                   <https://w3id.org/arco/ontology/arco> ,
+                   <https://w3id.org/italia/onto/CPSV> ;
     dcterms:bibliographicCitation "Viani, A. (2026). pcam: application profile for the cultural heritage of walking routes. Zenodo. https://doi.org/10.5281/zenodo.24713629" ;
     bibo:doi "10.5281/zenodo.24713629" ;
     bibo:status <http://purl.org/ontology/bibo/status/published> ;
@@ -80,7 +82,7 @@ pcam:AttestationDocument
     rdfs:label "Attestation document"@en , "Documento di attestazione"@it ;
     rdfs:comment "A document issued to a walker that attests their progressive or completed participation in a walking route, such as a pilgrim credential stamped along the stages or a final certificate of completion."@en ,
                  "Documento rilasciato al camminatore che attesta la sua partecipazione progressiva o completa a un cammino, come una credenziale timbrata lungo le tappe o un attestato finale di percorrenza."@it ;
-    pcam:competencyQuestion "CQp4.1" , "CQp4.2" ;
+    pcam:competencyQuestion "CQp4.1" , "CQp4.2" , "CQp4.4" ;
     rdfs:isDefinedBy <https://w3id.org/pcam> .
 
 pcam:MediationDevice
@@ -169,8 +171,17 @@ pcam:IssuerRole
     a owl:NamedIndividual , ro:Role ;
     l0:name "Issuer"@en , "Ente emittente"@it ;
     rdfs:label "Issuer"@en , "Ente emittente"@it ;
-    rdfs:comment "Role held by an agent that issues the attestation documents of a walking route."@en ,
-                 "Ruolo dell'agente che emette i documenti di attestazione di un cammino."@it ;
+    rdfs:comment "Role held by an agent that issues an attestation document, that is, the agent under whose responsibility the document is created and made valid. Stated on the document through core:hasAgentRole; a document may have any number of issuers."@en ,
+                 "Ruolo dell'agente che emette un documento di attestazione, cioè l'agente sotto la cui responsabilità il documento è prodotto e reso valido. Si dichiara sul documento tramite core:hasAgentRole; un documento può avere un numero qualsiasi di emittenti."@it ;
+    pcam:competencyQuestion "CQp4.2" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:DistributorRole
+    a owl:NamedIndividual , ro:Role ;
+    l0:name "Distributor"@en , "Ente distributore"@it ;
+    rdfs:label "Distributor"@en , "Ente distributore"@it ;
+    rdfs:comment "Role held by an agent that hands out an attestation document to walkers, such as a hostel, a shop or a stage information point, without necessarily being its issuer. Stated on the document through core:hasAgentRole; a document may have any number of distributors."@en ,
+                 "Ruolo dell'agente che consegna un documento di attestazione ai camminatori, come un ostello, un esercizio commerciale o un punto informativo di tappa, senza esserne necessariamente l'emittente. Si dichiara sul documento tramite core:hasAgentRole; un documento può avere un numero qualsiasi di distributori."@it ;
     pcam:competencyQuestion "CQp4.2" ;
     rdfs:isDefinedBy <https://w3id.org/pcam> .
 

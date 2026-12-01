@@ -49,5 +49,11 @@
         <uri id="pcam import" name="https://w3id.org/italia/onto/MU/0.4" uri="imports/MU.rdf"/>
         <uri id="pcam import" name="https://w3id.org/italia/onto/AccessCondition" uri="imports/AccessCondition.rdf"/>
         <uri id="pcam import" name="https://w3id.org/italia/onto/AccessCondition/0.1" uri="imports/AccessCondition.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/CPSV" uri="imports/CPSV.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/CPSV/1.1" uri="imports/CPSV.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/COV" uri="imports/COV.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/COV/0.12" uri="imports/COV.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/Language" uri="imports/Language.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/Language/0.1" uri="imports/Language.rdf"/>
     </group>
 </catalog>

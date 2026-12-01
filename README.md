@@ -41,13 +41,15 @@ The profile reuses AoP, ArCo and OntoPiA terms by IRI and import. It creates in 
 | `pcam:hasIntangiblePractice` | object property, `aop:PathStage` → `arco:IntangibleCulturalProperty` | CQp5.1–CQp5.3 |
 | `pcam:Acronym` | individual of `a-cd:DesignationType` | CQp1.2 |
 | `pcam:CulturalRoute` | individual of `a-dd:CulturalPropertyType` | — |
-| `pcam:IssuerRole`, `pcam:ProducerRole` | individuals of `ro:Role` | CQp4.2, CQp3.2 |
+| `pcam:IssuerRole`, `pcam:DistributorRole`, `pcam:ProducerRole` | individuals of `ro:Role` | CQp4.2, CQp3.2 |
 | `pcam:DocumentIssuanceService` | individual of `aop:ServiceType` | CQp4.3 |
 | `pcam:maxDetourDistance` | datatype property, `aop:PathPlan` → `xsd:decimal` (metres) | CQp7.1, CQp7.2 |
 | `pcam:hasMobileCoverage` | object property, `aop:PathStage` → `l0:Characteristic` | CQp7.3 |
 | `pcam:FirstAidPost` | individual of `poi:PointOfInterestCategory` | CQp7.2, CQp7.3 |
 | `pcam:FullMobileCoverage`, `pcam:PartialMobileCoverage`, `pcam:NoMobileCoverage` | individuals of `l0:Characteristic` | CQp7.3 |
 | `pcam:competencyQuestion` | annotation property linking terms to CQs | — |
+
+CQp4.4 (1.1) adds no `pcam:` term: it reuses CPSV-AP_IT (`cpsv:Service`, `cpsv:hasChannel`, `cpsv:Channel`) with the OntoPiA channel vocabulary.
 
 See [docs/cq-coverage.md](docs/cq-coverage.md) for the full mapping and [docs/term-verification.md](docs/term-verification.md) for the verification of every reused term.
 
