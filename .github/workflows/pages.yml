@@ -37,9 +37,9 @@ jobs:
       - run: pip install rdflib
       - name: Download WIDOCO
         run: gh release download v1.4.26 -R dgarijo/Widoco --pattern '*JDK-17*.jar' --output widoco.jar
-      - name: Earlier released versions (from the v* tags)
+      - name: Earlier released versions (from the release tags, v1.0.0 or 1.0.1)
         run: |
-          for tag in $(git tag -l 'v*'); do
+          for tag in $(git tag -l 'v*' '[0-9]*'); do
             git worktree add -q "build/src-$tag" "$tag"
             java -jar widoco.jar -ontFile "build/src-$tag/ontology/latest/pcam.ttl" -outFolder "build/widoco-$tag" \
               -getOntologyMetadata -lang en-it -uniteSections -noPlaceHolderText -webVowl
