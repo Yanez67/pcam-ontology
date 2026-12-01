@@ -4,7 +4,7 @@ Permanent identifiers for **pcam**, an OWL application profile that extends Atla
 
 - Ontology IRI: `https://w3id.org/pcam`
 - Namespace: `https://w3id.org/pcam/`
-- Version IRIs: `https://w3id.org/pcam/<major>.<minor>` (first: `https://w3id.org/pcam/1.0`)
+- Version IRIs: `https://w3id.org/pcam/<major>.<minor>` or `<major>.<minor>.<patch>` (e.g. `https://w3id.org/pcam/1.0`, `https://w3id.org/pcam/1.0.1`)
 - Source: https://github.com/a-viani/pcam-ontology
 - Documentation: https://a-viani.github.io/pcam-ontology/
 

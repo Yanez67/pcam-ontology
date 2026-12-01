@@ -57,3 +57,20 @@ Second run by the author on the web service, this time with the import closure i
 - `a-cd:hasDesignationInTime` / `a-dd:hasDesignationInTime`: two properties with the same labels and different ranges (`a-cd:DesignationInTime`, `a-dd:DesignationInTime`). In `imports/arco-denotative-description.owl` the `a-dd` one is marked `owl:deprecated true`. The profile uses the non-deprecated `a-cd` property, so the pair confirms the choice; declaring them equivalent would be an axiom on external terms and is not done.
 
 **Impact on the profile.** None. No `pcam:` axiom depends on the annotations of external terms, and HermiT, SHACL and the CQ tests run on the local release files, where the domains and ranges listed above are present. The missing annotations on `l0:name` and the remaining P05, P11 and P12 cases are upstream issues of ArCo and OntoPiA; `pcam:` adds nothing to fix them.
+
+## FOOPS! assessment (2026-12-01)
+
+Run by the author on `https://w3id.org/pcam` (release 1.0), overall score 74%. Persistent IRI, resolution, content negotiation (HTML and RDF), version IRI, license, labels and definitions of all terms passed. The failing checks and what 1.0.1 does about them:
+
+| Check | Missing in 1.0 | 1.0.1 |
+| --- | --- | --- |
+| OM1 minimum metadata | title (`rdfs:label` is not accepted) | `dcterms:title` en, it |
+| OM2 recommended metadata | creation date, citation | `dcterms:created`, `dcterms:bibliographicCitation` |
+| OM3 detailed metadata | DOI, publisher, logo, status, source, issued | `bibo:doi`, `dcterms:publisher`, `bibo:status`, `dcterms:source`, `dcterms:issued`; no logo |
+| OM5.1 / OM5.2 provenance | creation date; issued, publisher | as above; `owl:priorVersion` for the previous version |
+| FIND2 prefix in prefix.cc or LOV | not registered | registration by the author (outside the ontology) |
+| FIND3, FIND_3_BIS registry | not in LOV | submission to LOV by the author |
+
+`dcterms:issued` was not in the 1.0 header at all: it was left out when the header was written, not misread by FOOPS!. The `bibo:` terms were checked in the BIBO release file (`bibo.owl`, structureddynamics/Bibliographic-Ontology-BIBO): `bibo:doi` is a datatype property, `bibo:status` an object property with range `bibo:DocumentStatus`, and `bibo:status/published` an individual of that class. In pcam they are used only as ontology annotations; no axiom about them is added.
+
+The version IRI is `https://w3id.org/pcam/1.0.1`, not 1.1, because the change is a metadata-only patch and 1.1 is reserved for the backlog in `docs/cq-coverage.md`. The w3id.org rules of release 1.0 accepted only major.minor version IRIs, so `w3id/pcam/.htaccess` now also accepts major.minor.patch; until that update is merged on perma-id/w3id.org, `https://w3id.org/pcam/1.0.1` does not resolve.

@@ -1,13 +1,11 @@
-# pcam 1.0
+# pcam 1.0.1
 
-First release of the pcam application profile: Atlas of Paths (OntoPiA) extended with patterns reused from ArCo, to describe the cultural heritage of Italian walking routes. Case study: Via Matildica del Volto Santo.
+Patch release: ontology metadata only. No class, property, individual or axiom changes from 1.0, so data and queries written for 1.0 are unaffected.
 
-- Ontology IRI `https://w3id.org/pcam`, version IRI `https://w3id.org/pcam/1.0`, namespace `https://w3id.org/pcam/`. License CC BY 4.0.
-- Covers the 17 competency questions CQp1.1–CQp6.4 (`docs/cq-coverage.md`), each with a SPARQL test.
-- New terms: 2 classes, 5 object properties, 1 annotation property, 5 individuals (see README). Every reused term verified in the local release files and online (`docs/term-verification.md`).
-- Validation: HermiT consistent on the full import closure (7 classes unsatisfiable upstream in ArCo, none in pcam), SHACL conformance of the case-study data and of the test fixture, 17/17 CQ tests (`docs/validation-notes.md`).
-- Documentation: https://a-viani.github.io/pcam-ontology/
+- Version IRI `https://w3id.org/pcam/1.0.1`, with `owl:priorVersion` `https://w3id.org/pcam/1.0`.
+- Added to the ontology header, after a FOOPS! assessment (`docs/validation-notes.md`): `dcterms:title` (en, it), `dcterms:created`, `dcterms:issued`, `dcterms:publisher`, `dcterms:source` (Atlas of Paths and ArCo), `dcterms:bibliographicCitation`, `bibo:doi`, `bibo:status` (published).
+- The documentation site now keeps every released version: `https://w3id.org/pcam/1.0` and `https://w3id.org/pcam/1.0.1` resolve to their own files and documentation. The w3id.org rules accept major.minor.patch version IRIs.
 
 Files: `pcam.ttl` (source), `pcam.owl` (RDF/XML), `pcam.jsonld`, `pcam-merged.owl` (pcam with its whole import closure, no imports), `pcam-shapes.ttl`, `vmvs.ttl` (case-study data), and a zip with all of them.
 
-Deferred to 1.1: issuer per attestation document (CQp4.2), recurrence and continuity of intangible practices.
+Release 1.0: DOI 10.5281/zenodo.24713629. Deferred to 1.1: issuer per attestation document (CQp4.2), recurrence and continuity of intangible practices.
