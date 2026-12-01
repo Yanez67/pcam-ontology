@@ -138,6 +138,50 @@
    "pcam:luccaStage"
   ]
  ],
+ "CQp4.4": [
+  [
+   "ex:testPath",
+   "ex:testCredential",
+   "ex:testCredentialService",
+   "ex:testAppChannel",
+   "channel:025"
+  ],
+  [
+   "ex:testPath",
+   "ex:testCredential",
+   "ex:testCredentialService",
+   "ex:testPostChannel",
+   "channel:0121"
+  ],
+  [
+   "pcam:ViaMatildicaDelVoltoSanto",
+   "pcam:credenzialeVMVS",
+   "pcam:credenzialeVMVSService",
+   "pcam:credenzialeVMVSWebFormChannel",
+   "channel:023"
+  ],
+  [
+   "pcam:ViaMatildicaDelVoltoSanto",
+   "pcam:credenzialeVMVS",
+   "pcam:credenzialeVMVSService",
+   "pcam:credenzialeVMVSPostChannel",
+   "channel:0121"
+  ],
+  [
+   "pcam:ViaMatildicaDelVoltoSanto",
+   "pcam:credenzialeVMVS",
+   "pcam:credenzialeVMVSService",
+   "pcam:credenzialeVMVSInPersonChannel",
+   "channel:011"
+  ],
+  [
+   "pcam:ViaMatildicaDelVoltoSanto",
+   "pcam:testimoniumVMVS",
+   "pcam:luccaTestimoniumService",
+   "pcam:testimoniumVMVSInPersonChannel",
+   "channel:011"
+  ]
+ ],
  "CQp5.1": [
   [
    "ex:testPath",

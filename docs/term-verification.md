@@ -66,3 +66,18 @@ LodView (dati.beniculturali.it) and w3id.org were not reachable from the validat
 | `ti:TimeInterval` | OntoPA_TI.txt | AGREE | owl:Class; rdfs:subClassOf l0:Characteristic; rdfs:subClassOf ti:TemporalEntity |
 | `ti:atTime` | OntoPA_TI.txt | AGREE | owl:ObjectProperty; rdfs:domain owl:Thing; rdfs:range ti:TimeInterval; rdfs:subPropertyOf ti:hasTemporalEntity |
 | `ti:date` | OntoPA_TI.txt | AGREE | owl:DatatypeProperty; rdfs:domain owl:Thing; rdfs:range unionOf(xsd:date, xsd:dateTime) |
+
+## Terms added for CQp4.4 (2026-12-01)
+
+CPSV-AP_IT (OntoPiA public services, version IRI `https://w3id.org/italia/onto/CPSV/1.1`) is **not in the local snapshot** of the project folder: these terms were verified online only, in `raw.githubusercontent.com/italia/daf-ontologie-vocabolari-controllati/master/Ontologie/CPSV/latest/CPSV-AP_IT.rdf`, downloaded on 2026-12-01 and kept unchanged in `ontology/latest/imports/CPSV.rdf`.
+
+| Term | Local file | Status | Signature (online) |
+|---|---|---|---|
+| `cpsv:Service` | — | ONLINE ONLY | owl:Class; rdfs:subClassOf l0:Object; existential restrictions on cpsv:hasChannel, cpsv:hasAuthenticationMethod, ro:hasRiT |
+| `cpsv:Output` | — | ONLINE ONLY | owl:Class; rdfs:subClassOf l0:Object; l0:name some rdfs:Literal |
+| `cpsv:Channel` | — | ONLINE ONLY | owl:Class; rdfs:subClassOf l0:Object; exactly 1 cpsv:hasChannelType cpsv:ChannelType |
+| `cpsv:producesOutput` | — | ONLINE ONLY | owl:ObjectProperty; rdfs:domain cpsv:Service; rdfs:range cpsv:Output |
+| `cpsv:hasChannel` | — | ONLINE ONLY | owl:ObjectProperty; owl:inverseOf cpsv:isChannelOf; rdfs:domain cpsv:Service; rdfs:range cpsv:Channel |
+| `cpsv:hasChannelType` | — | ONLINE ONLY | owl:ObjectProperty; rdfs:domain cpsv:Channel; rdfs:range cpsv:ChannelType |
+
+Channel types are concepts of the OntoPiA controlled vocabulary `https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel` (file `VocabolariControllati/classifications-for-public-services/channel/channel.rdf`, read 2026-12-01). Used: `011` Non telematico diretto / Direct non-electronic; `0121` Posta / Post; `023` Applicazione Web / Web Application; `025` App mobile / Mobile app (fixture only). Divergence to note: the published vocabulary types its concepts as `skos:Concept` and `cpsv:Channel`, while `cpsv:hasChannelType` has range `cpsv:ChannelType`. The profile references the concepts by IRI without importing the vocabulary, and the SHACL shapes check the channel type by namespace.

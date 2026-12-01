@@ -12,6 +12,7 @@
 @prefix a-cd:    <https://w3id.org/arco/ontology/context-description/> .
 @prefix a-dd:    <https://w3id.org/arco/ontology/denotative-description/> .
 @prefix schema:  <https://schema.org/> .
+@prefix cpsv:    <https://w3id.org/italia/onto/CPSV/> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
@@ -200,6 +201,35 @@ pcsh:AttestationDocumentShape
         sh:path core:hasAgentRole ;
         sh:class core:AgentRole ;
         sh:node pcsh:AgentRoleShape
+    ] .
+
+# --- Channels through which a document is obtained (CQp4.4) ----------
+#  A service that produces an attestation document has at least one
+#  channel; each channel has exactly one type from the OntoPiA channel
+#  vocabulary. The vocabulary is referenced by IRI, not imported (its
+#  concepts are typed cpsv:Channel upstream, not cpsv:ChannelType), so
+#  the type is checked by namespace.
+pcsh:DocumentServiceShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf cpsv:producesOutput ;
+    sh:property [
+        sh:path cpsv:hasChannel ;
+        sh:minCount 1 ;
+        sh:class cpsv:Channel ;
+        sh:node pcsh:ChannelShape ;
+        sh:message "CQp4.4: a service that produces an attestation document needs at least one channel."@en
+    ] .
+
+pcsh:ChannelShape
+    a sh:NodeShape ;
+    sh:targetClass cpsv:Channel ;
+    sh:property [
+        sh:path cpsv:hasChannelType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^https://w3id\\.org/italia/controlled-vocabulary/classifications-for-public-services/channel/" ;
+        sh:message "CQp4.4: a channel needs exactly one type from the OntoPiA channel vocabulary."@en
     ] .
 
 # --- Institutional recognition (CQp6.1-6.4) ---------------------------

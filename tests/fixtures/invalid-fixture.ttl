@@ -1,3 +1,4 @@
+@prefix cpsv:  <https://w3id.org/italia/onto/CPSV/> .
 @prefix ex:    <https://example.org/pcam-test/> .
 @prefix pcam:  <https://w3id.org/pcam/> .
 @prefix aop:   <https://w3id.org/italia/onto/AtlasOfPaths/> .
@@ -10,7 +11,7 @@
 # SYNTHETIC NEGATIVE FIXTURE: must NOT conform to the shapes.
 # Expected violations: no AssignedDesignation (CQp1.1), no pathway,
 # support service without service type (CQp4.3), document without name,
-# agent role on a document with two roles (CQp4.2).
+# agent role on a document with two roles (CQp4.2), channel without type (CQp4.4).
 ex:badPath a aop:Path , cis:CulturalEntity ;
     a-cd:hasDesignationInTime ex:badDesignation ;
     pcam:hasAttestationDocument ex:badDocument .
@@ -21,3 +22,6 @@ ex:badAgentRole a core:AgentRole ;
 ex:badAgent a core:Agent .
 ex:badStage a aop:PathStage ; aop:hasSupportService ex:badService .
 ex:badService a aop:SupportService .
+ex:badDocumentService a cpsv:Service ;
+    cpsv:producesOutput ex:badDocument ; cpsv:hasChannel ex:badChannel .
+ex:badChannel a cpsv:Channel .

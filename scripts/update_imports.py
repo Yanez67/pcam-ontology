@@ -19,7 +19,8 @@ SOURCES = {
         "cultural-event", "clothing-description", "construction-description",
         "musical-instrument", "natural-specimen-description")},
     **{f"{m}.rdf": ONTOPIA.format(m) for m in (
-        "AtlasOfPaths", "Route", "l0", "RO", "TI", "CLV", "POI", "SM", "MU", "AccessCondition")},
+        "AtlasOfPaths", "Route", "l0", "RO", "TI", "CLV", "POI", "SM", "MU", "AccessCondition",
+        "CPSV", "COV", "Language")},
 }
 
 if __name__ == "__main__":
