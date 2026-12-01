@@ -18,6 +18,7 @@ OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns
 | `shapes/pcam-shapes.ttl` | SHACL shapes for the profile constraints. |
 | `instance-data/vmvs/` | Case-study data for the Via Matildica del Volto Santo (verified facts only). |
 | `tests/cq/` | One SPARQL query per competency question and the expected results. |
+| `tests/geosparql/` | Spatial competency questions (CQp7.x, detour and first aid) with their expected results, run with Apache Jena GeoSPARQL (test-only `pom.xml` and `RunGeoSparql.java`). |
 | `tests/fixtures/` | Synthetic test fixtures (example.org IRIs, not case-study data): one that must conform and one that must be rejected. |
 | `docs/` | CQ coverage, eXtreme Design iterations, verification of reused terms, validation notes. |
 | `vocabularies/` | Controlled vocabularies (placeholder). |
@@ -42,9 +43,13 @@ The profile reuses AoP, ArCo and OntoPiA terms by IRI and import. It creates in 
 | `pcam:CulturalRoute` | individual of `a-dd:CulturalPropertyType` | — |
 | `pcam:IssuerRole`, `pcam:DistributorRole`, `pcam:ProducerRole` | individuals of `ro:Role` | CQp4.2, CQp3.2 |
 | `pcam:DocumentIssuanceService` | individual of `aop:ServiceType` | CQp4.3 |
+| `pcam:maxDetourDistance` | datatype property, `aop:PathPlan` → `xsd:decimal` (metres) | CQp7.1, CQp7.2 |
+| `pcam:hasMobileCoverage` | object property, `aop:PathStage` → `l0:Characteristic` | CQp7.3 |
+| `pcam:FirstAidPost` | individual of `poi:PointOfInterestCategory` | CQp7.2, CQp7.3 |
+| `pcam:FullMobileCoverage`, `pcam:PartialMobileCoverage`, `pcam:NoMobileCoverage` | individuals of `l0:Characteristic` | CQp7.3 |
+| `pcam:competencyQuestion` | annotation property linking terms to CQs | — |
 
 CQp4.4 (1.1) adds no `pcam:` term: it reuses CPSV-AP_IT (`cpsv:Service`, `cpsv:hasChannel`, `cpsv:Channel`) with the OntoPiA channel vocabulary.
-| `pcam:competencyQuestion` | annotation property linking terms to CQs | — |
 
 See [docs/cq-coverage.md](docs/cq-coverage.md) for the full mapping and [docs/term-verification.md](docs/term-verification.md) for the verification of every reused term.
 

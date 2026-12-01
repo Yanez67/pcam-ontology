@@ -7,6 +7,8 @@
 @prefix a-cd:    <https://w3id.org/arco/ontology/context-description/> .
 @prefix a-dd:    <https://w3id.org/arco/ontology/denotative-description/> .
 @prefix schema:  <https://schema.org/> .
+@prefix poi:     <https://w3id.org/italia/onto/POI/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
@@ -198,4 +200,69 @@ pcam:DocumentIssuanceService
     rdfs:comment "Type of walker support service that issues or validates an attestation document."@en ,
                  "Tipo di servizio di supporto al camminatore che rilascia o convalida un documento di attestazione."@it ;
     pcam:competencyQuestion "CQp4.3" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+# ---------------------------------------------------------------------
+#  Detour, first aid and mobile coverage (CQp7.1-CQp7.3)
+#  The detour buffer is computed at query time from the geometries
+#  (track: GeoSPARQL geo:hasGeometry/geo:asWKT on aop:Pathway; points:
+#  clv:hasGeometry, serialised with geo:asWKT because clv:lat and clv:long,
+#  both sub-properties of clv:coordinate, cannot take distinct values on a
+#  clv:Geometry limited to one clv:coordinate). Only the distance threshold
+#  per travelling method, the first-aid category and the declared
+#  mobile coverage of a stage are modelled.
+# ---------------------------------------------------------------------
+
+pcam:maxDetourDistance
+    a owl:DatatypeProperty ;
+    rdfs:domain aop:PathPlan ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "maximum detour distance"@en , "distanza massima di deviazione"@it ;
+    rdfs:comment "Maximum distance, in metres, from the track of the path within which points of interest are considered reachable with a detour by whoever follows the path plan. The travelling method of the plan is given by aop:hasTravellingMethod. The distance is a threshold used at query time; the buffer itself is not stored."@en ,
+                 "Distanza massima, in metri, dal tracciato del cammino entro la quale i punti di interesse sono considerati raggiungibili con una deviazione da chi segue il piano di percorrenza. La modalità di percorrenza del piano è data da aop:hasTravellingMethod. La distanza è una soglia usata al momento dell'interrogazione; il buffer non viene memorizzato."@it ;
+    pcam:competencyQuestion "CQp7.1" , "CQp7.2" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:hasMobileCoverage
+    a owl:ObjectProperty ;
+    rdfs:domain aop:PathStage ;
+    rdfs:range l0:Characteristic ;
+    rdfs:label "has mobile coverage"@en , "ha copertura di rete mobile"@it ;
+    rdfs:comment "Relates a path stage to the level of mobile network coverage declared for it by the data provider (pcam:FullMobileCoverage, pcam:PartialMobileCoverage, pcam:NoMobileCoverage). It is a declaration for the whole stage, not a measurement: coverage maps of the operators are external data."@en ,
+                 "Collega una tappa al livello di copertura di rete mobile dichiarato per essa da chi fornisce i dati (pcam:FullMobileCoverage, pcam:PartialMobileCoverage, pcam:NoMobileCoverage). È una dichiarazione per l'intera tappa, non una misura: le mappe di copertura degli operatori sono dati esterni."@it ;
+    pcam:competencyQuestion "CQp7.3" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:FirstAidPost
+    a owl:NamedIndividual , poi:PointOfInterestCategory ;
+    poi:POIcategoryName "First-aid post"@en , "Posto di primo soccorso"@it ;
+    skos:broader <https://w3id.org/italia/controlled-vocabulary/poi-category-classification/cat_8_publicservice> ;
+    rdfs:label "First-aid post"@en , "Posto di primo soccorso"@it ;
+    rdfs:comment "Point of interest category for places where first aid is provided to people who are injured or taken ill. Narrower than the category Other public services of the OntoPiA POI category vocabulary, which has no first-aid category."@en ,
+                 "Categoria di punto di interesse per i luoghi in cui viene prestato primo soccorso a persone ferite o colte da malore. Più specifica della categoria Settore altri servizi pubblici del vocabolario OntoPiA delle categorie POI, che non ha una categoria per il primo soccorso."@it ;
+    pcam:competencyQuestion "CQp7.2" , "CQp7.3" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:FullMobileCoverage
+    a owl:NamedIndividual , l0:Characteristic ;
+    rdfs:label "Full mobile coverage"@en , "Copertura di rete mobile completa"@it ;
+    rdfs:comment "Mobile network coverage level of a stage covered along its whole length."@en ,
+                 "Livello di copertura di rete mobile di una tappa coperta per tutta la sua lunghezza."@it ;
+    pcam:competencyQuestion "CQp7.3" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:PartialMobileCoverage
+    a owl:NamedIndividual , l0:Characteristic ;
+    rdfs:label "Partial mobile coverage"@en , "Copertura di rete mobile parziale"@it ;
+    rdfs:comment "Mobile network coverage level of a stage with one or more sections without coverage."@en ,
+                 "Livello di copertura di rete mobile di una tappa con uno o più tratti privi di copertura."@it ;
+    pcam:competencyQuestion "CQp7.3" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:NoMobileCoverage
+    a owl:NamedIndividual , l0:Characteristic ;
+    rdfs:label "No mobile coverage"@en , "Nessuna copertura di rete mobile"@it ;
+    rdfs:comment "Mobile network coverage level of a stage without coverage along its whole length."@en ,
+                 "Livello di copertura di rete mobile di una tappa priva di copertura per tutta la sua lunghezza."@it ;
+    pcam:competencyQuestion "CQp7.3" ;
     rdfs:isDefinedBy <https://w3id.org/pcam> .

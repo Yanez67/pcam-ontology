@@ -22,6 +22,9 @@ Source: `CQ pcam profile.docx`. Each CQ has a SPARQL test in `tests/cq/<CQ>.rq`;
 | CQp6.2 | recognition | `ti:atTime`, `ti:TimeInterval`, `ti:date` | fixture |
 | CQp6.3 | recognition | `core:hasConcept`, `core:Concept` | fixture |
 | CQp6.4 | recognition | `core:hasClassificationSystem`, `core:ClassificationSystem` | fixture |
+| CQp7.1 | path | `route:hasTripPlan` `aop:PathPlan`, `aop:hasTravellingMethod` (`aop:Walking`, `aop:Cycling`), `pcam:maxDetourDistance`, `route:hasRoute` `aop:Pathway` `geo:hasGeometry`/`geo:asWKT` (external), `poi:hasPOICategory`, `clv:hasGeometry` | fixture (GeoSPARQL) |
+| CQp7.2 | path | as CQp7.1, with `poi:hasPOICategory` `pcam:FirstAidPost` | fixture (GeoSPARQL) |
+| CQp7.3 | stage | `pcam:hasMobileCoverage` `pcam:NoMobileCoverage`, `clv:hasGeometry`/`geo:asWKT`, `pcam:FirstAidPost` | fixture (GeoSPARQL) |
 
 From a path to its stages the profile follows AoP: `aop:Path` `route:hasRoute` `aop:Pathway` `l0:hasMember` `aop:PathStage`.
 
@@ -50,3 +53,16 @@ From a path to its stages the profile follows AoP: `aop:Path` `route:hasRoute` `
 
 - ~~Issuer per document (CQp4.2).~~ Solved in 1.1: issuers and distributors are stated on each `pcam:AttestationDocument` (`docs/xd-iterations.md`, iteration 4.1).
 - **Recurrence and continuity of intangible practices.** Two CQs deferred to a later version (author's decision, 2026-11-30).
+
+## Detour, first aid and mobile coverage (CQp7.1–CQp7.3, version 1.1)
+
+Decided with the author on 2026-12-01. The detour buffer is a spatial computation done at query time, not stored as axioms or as materialised buffers.
+
+- **Modelled.** `pcam:maxDetourDistance` (domain `aop:PathPlan`, `xsd:decimal`, metres): one `aop:PathPlan` per travelling method, linked to the path with `route:hasTripPlan` (`aop:PathPlan` has exactly one `aop:hasTravellingMethod` in AoP). The values used by the author are 2000 m on foot (`aop:Walking`) and 10000 m by bicycle (`aop:Cycling`). `pcam:FirstAidPost` is an individual of `poi:PointOfInterestCategory`, `skos:broader` the OntoPiA category `cat_8_publicservice`, because the OntoPiA POI category vocabulary has only eight top-level categories and none for first aid (checked online on 2026-12-01). `pcam:hasMobileCoverage` (domain `aop:PathStage`, range `l0:Characteristic`) with the individuals `pcam:FullMobileCoverage`, `pcam:PartialMobileCoverage`, `pcam:NoMobileCoverage` is a declaration for the whole stage; operator coverage maps are external data.
+- **Geometries.** The track is on `aop:Pathway` with GeoSPARQL `geo:hasGeometry`/`geo:asWKT` (WGS84 longitude/latitude). Points of interest and stages keep `clv:hasGeometry` (required by `poi:PointOfInterest`, of which `route:Stage` is a subclass via `poi:MultiplePointOfInterest`) and the `clv:Geometry` is serialised with `geo:asWKT`. `clv:lat` and `clv:long` are not used: both are sub-properties of `clv:coordinate`, which `clv:Geometry` limits to one value (`owl:maxCardinality 1`, local snapshot and online release agree), so a geometry with distinct latitude and longitude is inconsistent (HermiT, 2026-12-01). `clv:Geometry` is also not used for the track, since it requires exactly one `clv:lat` and one `clv:long`, which only fits points.
+- **External reuse, not verified.** GeoSPARQL (`geo:hasGeometry`, `geo:asWKT`, `geo:wktLiteral`, `geo:Geometry`) and the OGC unit `uom:metre`: opengis.net is not reachable from the validation environment, so these terms are flagged as external reuse, as `schema:Audience`.
+- **Tests.** `tests/geosparql/cq/*.rq` run with Apache Jena GeoSPARQL 5.6.0 (`tests/geosparql/pom.xml`, `RunGeoSparql.java`), step 7 of `scripts/validate.py`. The distance uses Jena's `spatialF:distance` (great circle), because Jena evaluates the standard `geof:distance` in metres only for projected reference systems; the standard form is given in each query header. The fixture has a line of about 11 km and points at about 1, 1.5, 5, 8 and 12 km.
+- **VMVS.** Track geometries from the official GPX tracks (`instance-data/vmvs/vmvs-tracks.ttl`, see `instance-data/vmvs/README.md`), one path plan per travelling method linked to its pathway with `route:hasRoute` (from `route:TripPlan`, which has some `route:hasRoute` `route:Route`). No VMVS points of interest, first-aid posts or coverage data yet, so CQp7.x return VMVS rows only when those are added.
+- **CQ queries made DISTINCT.** With two pathways sharing the Mantova and Lucca stages, the queries that go from a path to its stages (`route:hasRoute`/`l0:hasMember`) return each stage once.
+
+**Checklist (section 3) on this diff.** A: no new `rdfs:subClassOf`. B: `pcam:maxDetourDistance` `aop:PathPlan` → `xsd:decimal`; `pcam:hasMobileCoverage` `aop:PathStage` → `l0:Characteristic`; both read in the source files. C/D: every plan having a detour distance is a path plan, every stage with a coverage declaration is a path stage, every coverage level is a characteristic; the comments of the coverage individuals hold for any stage. E: same terms in `pcam.ttl`, shapes, fixture, queries and this document. F: GeoSPARQL and `uom:` flagged as not verified.
