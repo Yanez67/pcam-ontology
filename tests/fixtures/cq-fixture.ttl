@@ -106,9 +106,11 @@ ex:testTrack a geo:Geometry ;
 
 ex:testWalkingPlan a aop:PathPlan ;
     aop:hasTravellingMethod aop:Walking ;
+    route:hasRoute ex:testPathway ;
     pcam:maxDetourDistance 2000.0 .
 ex:testCyclingPlan a aop:PathPlan ;
     aop:hasTravellingMethod aop:Cycling ;
+    route:hasRoute ex:testPathway ;
     pcam:maxDetourDistance 10000.0 .
 
 ex:testStageA clv:hasGeometry ex:testStageAPoint ;

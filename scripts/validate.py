@@ -28,7 +28,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "imports"
 ONTOLOGY = ROOT / "ontology" / "latest" / "pcam.ttl"
 SHAPES = ROOT / "shapes" / "pcam-shapes.ttl"
-DATA = [ROOT / "instance-data" / "vmvs" / "vmvs.ttl", ROOT / "tests" / "fixtures" / "cq-fixture.ttl"]
+DATA = [ROOT / "instance-data" / "vmvs" / "vmvs.ttl", ROOT / "instance-data" / "vmvs" / "vmvs-tracks.ttl",
+        ROOT / "tests" / "fixtures" / "cq-fixture.ttl"]
 CQ_DIR = ROOT / "tests" / "cq"
 INVALID = ROOT / "tests" / "fixtures" / "invalid-fixture.ttl"
 EXPECTED_INVALID_VIOLATIONS = 7

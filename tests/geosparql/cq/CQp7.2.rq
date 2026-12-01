@@ -17,10 +17,10 @@ PREFIX spatialF: <http://jena.apache.org/function/spatial#>
 
 SELECT ?path ?method ?post WHERE {
   ?path a aop:Path ;
-        route:hasRoute/geo:hasGeometry/geo:asWKT ?track ;
         route:hasTripPlan ?plan .
   ?plan aop:hasTravellingMethod ?method ;
-        pcam:maxDetourDistance ?max .
+        pcam:maxDetourDistance ?max ;
+        route:hasRoute/geo:hasGeometry/geo:asWKT ?track .
   ?post poi:hasPOICategory pcam:FirstAidPost ;
         clv:hasGeometry/geo:asWKT ?point .
   FILTER(spatialF:distance(?track, ?point, uom:metre) <= ?max)

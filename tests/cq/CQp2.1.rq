@@ -14,7 +14,7 @@ PREFIX a-dd:  <https://w3id.org/arco/ontology/denotative-description/>
 PREFIX schema: <https://schema.org/>
 PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?path ?stage ?entity WHERE {
+SELECT DISTINCT ?path ?stage ?entity WHERE {
   ?path a aop:Path .
   ?path route:hasRoute/l0:hasMember ?stage .
   ?stage pcam:hasRelatedCulturalEntity ?entity .
