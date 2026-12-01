@@ -32,7 +32,7 @@ jobs:
       - name: Build release files
         run: |
           python3 scripts/build.py dist --merged
-          cp shapes/pcam-shapes.ttl instance-data/vmvs/vmvs.ttl instance-data/vmvs/vmvs-tracks.ttl dist/
+          cp shapes/pcam-shapes.ttl instance-data/vmvs/vmvs.ttl instance-data/vmvs/vmvs-tracks.ttl instance-data/disertori/disertori.ttl instance-data/disertori/disertori-track.ttl dist/
           (cd dist && zip -q "pcam-${{ github.event.release.tag_name }}.zip" *)
           ls -l dist
       - name: Attach files to the release

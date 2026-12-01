@@ -119,3 +119,31 @@ Not verified (external, opengis.net unreachable): `geo:hasGeometry`, `geo:asWKT`
 | `l0:hasLastMember` | OntoPA_l0.txt | AGREE | owl:ObjectProperty; rdfs:subPropertyOf l0:hasMember; rdfs:domain l0:Entity; rdfs:range l0:Sequence (domain and range appear inverted upstream: the last stop is inferred to be an `l0:Sequence`; pre-existing in the 1.0 data, consistent under HermiT) |
 
 `route:stageOrdering` is given only for the position on the main pathway: `route:Stage` allows exactly one value, so a stop shared by the main pathway and a variant cannot carry a second position.
+
+## Terms added for CQp8.1–CQp8.7 (verified 2026-12-01)
+
+Local file compared with the current online release (OntoPiA `latest`, ArCo `master`), signature by signature; differences only in blank-node labels are not reported.
+
+| Term | Local file | Status | Signature (online) |
+|---|---|---|---|
+| `aop:hasTheme` | AOP.txt | AGREE | owl:ObjectProperty; rdfs:domain aop:Path; rdfs:range aop:PathTheme; owl:inverseOf aop:isThemeOf |
+| `aop:PathTheme` | AOP.txt | AGREE | owl:Class ⊑ l0:Topic ("naturalistic, archaeological, cultural, historical and religious type") |
+| `aop:Archaeological`, `aop:Cultural`, `aop:Historical`, `aop:Religious`, `aop:Naturalistic` | AOP.txt | AGREE | owl:NamedIndividual, aop:PathTheme |
+| `aop:encountersPath` | AOP.txt | AGREE | owl:ObjectProperty, owl:SymmetricProperty; rdfs:domain/range aop:Path; owl:propertyChainAxiom (route:hasRoute l0:hasMember aop:encountersPathStage l0:isMemberOf inverse(route:hasRoute)) |
+| `aop:encountersPathStage` | AOP.txt | AGREE (not used) | owl:ObjectProperty, owl:SymmetricProperty; rdfs:domain/range aop:PathStage; owl:versionInfo "unstable" |
+| `aop:Path` disjointness | AOP.txt | AGREE | owl:disjointWith aop:TravellingMethod, route:Route, route:TripPlan |
+| `route:crosses` | OntoPA_Route.txt | AGREE | owl:ObjectProperty; rdfs:domain route:Route; rdfs:range clv:SpatialObject; owl:inverseOf route:isCrossedBy |
+| `route:routelLength` | OntoPA_Route.txt | AGREE | owl:DatatypeProperty; rdfs:domain route:Route; rdfs:range rdfs:Literal ("can be expressed in different measurement units") |
+| `route:hasEstimatedDuration` | OntoPA_Route.txt | AGREE | owl:ObjectProperty; rdfs:domain route:TripPlan; rdfs:range ti:Duration |
+| `route:hasLength` | OntoPA_Route.txt | AGREE (not used) | owl:ObjectProperty; rdfs:domain route:Route; rdfs:range mu:Value |
+| `ti:Duration`, `ti:duration` | OntoPA_TI.txt | AGREE | owl:Class ⊑ ti:TemporalEntity; owl:DatatypeProperty, rdfs:domain ti:Duration, rdfs:range xsd:duration |
+| `ti:hasTemporalEntity` | OntoPA_TI.txt | AGREE | owl:ObjectProperty; rdfs:domain owl:Thing; rdfs:range ti:TemporalEntity |
+| `ti:TimeInstant`, `ti:date` | OntoPA_TI.txt | AGREE | owl:Class ⊑ ti:TemporalEntity, exactly 1 ti:date; ti:date rdfs:domain owl:Thing (fixture only) |
+| `core:EventOrSituationInTime` | Arco_core.txt | AGREE | owl:Class ⊑ core:EventOrSituation ⊑ l0:EventOrSituation; some core:involves; some ti:hasTemporalEntity |
+| `core:involves` | Arco_core.txt | AGREE | owl:ObjectProperty; rdfs:domain core:EventOrSituationInTime; rdfs:range owl:Thing; owl:inverseOf core:isInvolvedIn |
+| `a-loc:OldTown` | Arco_location.txt | AGREE | owl:Class ⊑ clv:City (⊑ clv:AdminUnitComponent ⊑ … ⊑ clv:SpatialObject) |
+| `arco:ArchaeologicalProperty` | Arco_arco.txt | AGREE | owl:Class ⊑ arco:TangibleCulturalProperty ⊑ arco:CulturalProperty ⊑ cis:CulturalEntity |
+| `arco:ArchitecturalOrLandscapeHeritage` | Arco_arco.txt | AGREE | owl:Class ⊑ arco:ImmovableCulturalProperty ⊑ arco:TangibleCulturalProperty |
+| `arco:HistoricOrArtisticProperty` | Arco_arco.txt | AGREE | owl:Class ⊑ arco:MovableCulturalProperty |
+
+Searched and not found in ArCo or OntoPiA (local and online): a property relating a place or a route to an event it commemorates ("commemor": no match; `l0:hasTopic` and `a-cd:hasSubject` have range `l0:Topic` and `a-cd:Subject`); a term for "città d'arte"; an OntoPiA unit vocabulary usable with `mu:hasMeasurementUnit` (not verified).

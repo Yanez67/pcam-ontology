@@ -279,6 +279,42 @@ pcam:hasIntangiblePractice a owl:ObjectProperty ;
 
 ---
 
+### Iteration 8 — Thematic routes of any kind (CQp8.1–CQp8.7, version 1.1)
+
+**Story.** The author wants the profile to describe not only devotional walks but also archaeological loops, art-city itineraries and historical routes such as the partisan trails of the Appennino reggiano. A route of this kind is short, often a loop, has a theme, goes through heritage of a given type and through places of historical events.
+
+**CQ (approved by the author, 2026-12-01).**
+- CQp8.1 Quali percorsi incontrano un altro percorso? (revised during testing: the stage was dropped, see below)
+- CQp8.2 Qual è il tema di ciascun percorso?
+- CQp8.3 Quali percorsi sono ad anello, cioè partono e arrivano nella stessa sosta?
+- CQp8.4 Quali percorsi attraversano il centro storico di una città?
+- CQp8.5 Quali beni archeologici, architettonici o storico-artistici si trovano lungo ciascun percorso?
+- CQp8.6 Quali eventi storici si sono svolti nei luoghi attraversati dal percorso, e quando?
+- CQp8.7 Qual è la lunghezza e la durata stimata di ciascun percorso?
+
+**Reused patterns.** AoP theme (`aop:hasTheme`, `aop:PathTheme`) and path encounter (`aop:encountersPath`); Route (`route:crosses`, `route:routelLength`, `route:hasEstimatedDuration`); ArCo time-indexed situation (`core:EventOrSituationInTime`, `core:involves`) with TI; ArCo location (`a-loc:OldTown`) and heritage classes.
+
+**Choice.** No new `pcam:` term. Each thematic route is an `aop:Path` in its own right (author's decision on the alternative `route:hasDeviation` of an existing path, because only a path has a theme). Loops are derived (same first and last stop). Events commemorated but located elsewhere are out of scope (author's decision). Test design: `aop:encountersPathStage` made the data inconsistent through the AoP property chain on `aop:encountersPath` combined with path plans linked by `route:hasRoute` (CQp7.x); the stage was removed from CQp8.1 (`docs/cq-coverage.md`).
+
+**Fragment.**
+
+```turtle
+pcam:SentieroDeiDisertori a aop:Path ;
+    aop:hasTheme aop:Historical ;
+    route:hasRoute pcam:disertoriPathway .
+pcam:disertoriPathway a aop:Pathway ;
+    l0:hasFirstMember pcam:cervarezzaDisertoriStage ;
+    l0:hasLastMember  pcam:cervarezzaDisertoriStage .
+pcam:battagliaDelloSparavalle a core:EventOrSituationInTime ;
+    core:involves pcam:sparavalleDisertoriStage .
+```
+
+**Unit tests.** `CQp8.1.rq`–`CQp8.7.rq`. Disertori data: theme, loop, event, length and duration (`instance-data/disertori/`). Fixture: `ex:testThematicPath` (archaeological loop crossing `ex:testOldTown`, with an archaeological site, a palace and a dated event). SHACL: `pcsh:PathShape` checks `aop:hasTheme` and `aop:encountersPath`; `pcsh:HistoricalEventShape`, `pcsh:TripPlanDurationShape`; the negative fixture adds a path whose theme is not an `aop:PathTheme`.
+
+**Outcome.** Passed (CQp8.1: 2 rows, CQp8.2–8.7: 2, 2, 1, 2, 2, 2 rows).
+
+---
+
 ## Integration and regression
 
 **Integration.** The six modules share only reused external terms and the path–pathway–stage skeleton of iteration 0. They meet in one file, `pcam.ttl`, which imports AoP, ArCo (`arco` module), RO and TI. Integration testing checks the whole of it at once:

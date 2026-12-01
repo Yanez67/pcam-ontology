@@ -1,0 +1,119 @@
+@prefix pcam:    <https://w3id.org/pcam/> .
+@prefix aop:     <https://w3id.org/italia/onto/AtlasOfPaths/> .
+@prefix route:   <https://w3id.org/italia/onto/Route/> .
+@prefix l0:      <https://w3id.org/italia/onto/l0/> .
+@prefix ti:      <https://w3id.org/italia/onto/TI/> .
+@prefix cis:     <http://dati.beniculturali.it/cis/> .
+@prefix core:    <https://w3id.org/arco/ontology/core/> .
+@prefix a-cd:    <https://w3id.org/arco/ontology/context-description/> .
+@prefix a-dd:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# =====================================================================
+#  Case-study data: Sentiero dei disertori (Appennino reggiano)
+#  Second case study of the profile, chosen by the author on 2026-12-01
+#  to test thematic routes that are not devotional walks (CQp8.x).
+#  Sources, read 2026-12-01:
+#    - Istoreco, https://istoreco.re.it/sentieri-partigiani-uscita-sul-sentiero-dei-disertori-il-7-settembre-2025/
+#    - Progetto MEMO (ANPI), https://memo.anpi.it/percorsi/180/sentiero-dei-disertori/
+#      (track and route details under CC BY 4.0, as stated on that page)
+#  Facts and open points: instance-data/disertori/README.md.
+#  Track geometry: disertori-track.ttl (scripts/memo_gpx_to_wkt.py).
+# =====================================================================
+
+<https://w3id.org/pcam/data/disertori>
+    a owl:Ontology ;
+    owl:imports <https://w3id.org/pcam> ;
+    rdfs:label "pcam case-study data: Sentiero dei disertori"@en ;
+    dcterms:source <https://istoreco.re.it/sentieri-partigiani-uscita-sul-sentiero-dei-disertori-il-7-settembre-2025/> ,
+        <https://memo.anpi.it/percorsi/180/sentiero-dei-disertori/> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+pcam:SentieroDeiDisertori
+    a aop:Path , cis:CulturalEntity ;
+    l0:name "Sentiero dei disertori"@it ;
+    l0:description "Sentiero ad anello della rete Sentieri Partigiani di Istoreco nell'Appennino reggiano, fra Cervarezza, Busana e la Sparavalle (comuni di Ventasso e Castelnovo ne' Monti)."@it ;
+    a-dd:hasCulturalPropertyType pcam:CulturalRoute ;
+    a-cd:hasDesignationInTime pcam:disertoriAssignedDesignation ;
+    aop:hasTheme aop:Historical ;
+    route:hasRoute pcam:disertoriPathway ;
+    route:hasTripPlan pcam:disertoriWalkingPlan .
+
+# --- CQp1.1: designation used by Istoreco and MEMO ---------------------
+pcam:disertoriAssignedDesignation
+    a a-cd:DesignationInTime ;
+    l0:name "Sentiero dei disertori"@it ;
+    core:hasType a-cd:AssignedDesignation ;
+    core:current true .
+
+# --- Logistic structure and CQp8.3 (loop) -------------------------------
+# Loop: the same stop is first and last member of the pathway. Direction and
+# start as in the MEMO track (start and end at Cervarezza Terme); MEMO places
+# Busana at km 12.7 of 17.2, Istoreco lists Sparavalle, Cervarezza and Busana
+# in the same cyclic order. route:stageOrdering admits one value per stop, so
+# Cervarezza carries 1. Busana -> Cervarezza is not stated with
+# l0:directlyPrecedes: l0:precedes is transitive, so closing the cycle would
+# make every stop precede itself; the loop is given by first = last member.
+pcam:disertoriPathway
+    a aop:Pathway ;
+    l0:name "Sentiero dei disertori, anello"@it ;
+    route:numberOfStages "3"^^xsd:int ;
+    route:routelLength "17.2 km" ;
+    l0:hasFirstMember pcam:cervarezzaDisertoriStage ;
+    l0:hasLastMember pcam:cervarezzaDisertoriStage ;
+    l0:hasMember pcam:cervarezzaDisertoriStage , pcam:sparavalleDisertoriStage , pcam:busanaDisertoriStage .
+
+pcam:cervarezzaDisertoriStage
+    a aop:PathStage ;
+    l0:name "Cervarezza Terme"@it ;
+    route:stageOrdering "1"^^xsd:int ;
+    l0:directlyPrecedes pcam:sparavalleDisertoriStage ;
+    pcam:hasRelatedCulturalEntity pcam:monumentoCadutiLiberazioneCervarezza .
+
+pcam:sparavalleDisertoriStage
+    a aop:PathStage ;
+    l0:name "Sparavalle"@it ;
+    route:stageOrdering "2"^^xsd:int ;
+    l0:directlyPrecedes pcam:busanaDisertoriStage ;
+    pcam:hasRelatedCulturalEntity pcam:monumentiBattagliaSparavalle .
+
+pcam:busanaDisertoriStage
+    a aop:PathStage ;
+    l0:name "Busana"@it ;
+    route:stageOrdering "3"^^xsd:int .
+
+# --- CQp8.7: length (above) and estimated walking time ------------------
+# MEMO: 17.2 km, 5 h 00 min on foot ("a piedi"), estimated from the track.
+pcam:disertoriWalkingPlan
+    a aop:PathPlan ;
+    aop:hasTravellingMethod aop:Walking ;
+    route:hasRoute pcam:disertoriPathway ;
+    route:hasEstimatedDuration pcam:disertoriWalkingDuration .
+
+pcam:disertoriWalkingDuration
+    a ti:Duration ;
+    ti:duration "PT5H"^^xsd:duration .
+
+# --- CQp2.1, CQp8.5: monuments met on the route (MEMO, "Monumenti") -----
+# Typed cis:CulturalEntity only: no source states a formal recognition, so
+# arco:CulturalProperty is not asserted. The third monument listed by MEMO
+# (Cippo a Ceccardi, Ventasso) is not linked to a stop yet.
+pcam:monumentoCadutiLiberazioneCervarezza
+    a cis:CulturalEntity ;
+    l0:name "Monumento ai Caduti della Liberazione di Cervarezza"@it .
+
+pcam:monumentiBattagliaSparavalle
+    a cis:CulturalEntity ;
+    l0:name "Monumenti alla Battaglia dello Sparavalle"@it .
+
+# --- CQp8.6: historical event at a place of the route -------------------
+# Istoreco (2022 outing on this trail) and MEMO (monuments) name the battle of
+# the Sparavalle. Its date is not stated by these sources: no
+# ti:hasTemporalEntity is asserted.
+pcam:battagliaDelloSparavalle
+    a core:EventOrSituationInTime ;
+    l0:name "Battaglia dello Sparavalle"@it ;
+    core:involves pcam:sparavalleDisertoriStage .
