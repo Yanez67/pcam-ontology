@@ -9,6 +9,8 @@ Steps
      closure plus the case-study data and the test fixture.
   5. SHACL: the profile shapes against VMVS data and the test fixture.
   6. SPARQL: one query per competency question, compared with expected rows.
+  7. GeoSPARQL: the spatial competency questions (CQp7.x), run with Apache Jena
+     GeoSPARQL (tests/geosparql), because rdflib has no spatial functions.
 
 Imports are resolved through ontology/latest/catalog-v001.xml to the official release files on
 GitHub (ICCD-MiBACT/ArCo and italia/daf-ontologie-vocabolari-controllati), kept
@@ -29,7 +31,9 @@ SHAPES = ROOT / "shapes" / "pcam-shapes.ttl"
 DATA = [ROOT / "instance-data" / "vmvs" / "vmvs.ttl", ROOT / "tests" / "fixtures" / "cq-fixture.ttl"]
 CQ_DIR = ROOT / "tests" / "cq"
 INVALID = ROOT / "tests" / "fixtures" / "invalid-fixture.ttl"
-EXPECTED_INVALID_VIOLATIONS = 4
+EXPECTED_INVALID_VIOLATIONS = 7
+GEO_DIR = ROOT / "tests" / "geosparql"
+GEO_LIB = ROOT / ".cache" / "geosparql-lib"
 
 PCAM = Namespace("https://w3id.org/pcam/")
 PCAM_ONTOLOGY = rdflib.URIRef("https://w3id.org/pcam")
@@ -220,6 +224,47 @@ def main():
     if missing:
         fail(f"expected results without a query: {sorted(missing)}")
 
+    # 7. GeoSPARQL competency-question tests ---------------------------
+    step("7. GeoSPARQL competency-question tests (Apache Jena)")
+    run_geosparql(kb)
+
+
+def run_geosparql(kb):
+    """Run tests/geosparql/cq/*.rq with Apache Jena GeoSPARQL on the data files.
+
+    Only the data (VMVS and fixture) are loaded: the spatial queries use asserted
+    types and need no reasoning.
+    """
+    import subprocess
+    if not any(GEO_LIB.glob("jena-geosparql-*.jar")):
+        res = subprocess.run(["mvn", "-q", "-f", str(GEO_DIR / "pom.xml"), "dependency:copy-dependencies",
+                              f"-DoutputDirectory={GEO_LIB}"], capture_output=True, text=True)
+        if res.returncode != 0:
+            fail(f"GeoSPARQL: could not download Apache Jena\n{(res.stdout + res.stderr)[-2000:]}")
+            return
+    expected = json.loads((GEO_DIR / "cq" / "expected.json").read_text())
+    queries = sorted((GEO_DIR / "cq").glob("*.rq"))
+    for rq in queries:
+        cq = rq.stem
+        res = subprocess.run(["java", "-cp", f"{GEO_LIB}/*", str(GEO_DIR / "RunGeoSparql.java"), str(rq),
+                              *[str(d) for d in DATA]], capture_output=True, text=True)
+        try:
+            out = json.loads(res.stdout)
+        except json.JSONDecodeError:
+            fail(f"{cq}: Jena failed\n{res.stderr[-2000:]}")
+            continue
+        names = out["head"]["vars"]
+        got = sorted([[shorten(kb, rdflib.URIRef(b[v]["value"]) if b[v]["type"] == "uri" else rdflib.Literal(b[v]["value"]))
+                       if v in b else None for v in names] for b in out["results"]["bindings"]])
+        exp = sorted(expected.get(cq, []))
+        if got == exp:
+            print(f"  ok   {cq} ({len(got)} rows)")
+        else:
+            fail(f"{cq}: expected {exp}, got {got}")
+    missing = set(expected) - {p.stem for p in queries}
+    if missing:
+        fail(f"expected results without a query: {sorted(missing)}")
+
 
 def shorten(g, v):
     if v is None:
@@ -229,7 +274,8 @@ def shorten(g, v):
     return str(v).replace("https://w3id.org/pcam/", "pcam:").replace(
         "https://example.org/pcam-test/", "ex:").replace(
         "https://w3id.org/arco/ontology/context-description/", "a-cd:").replace(
-        "https://w3id.org/arco/ontology/denotative-description/", "a-dd:")
+        "https://w3id.org/arco/ontology/denotative-description/", "a-dd:").replace(
+        "https://w3id.org/italia/onto/AtlasOfPaths/", "aop:")
 
 
 def run_hermit(tbox, graphs):

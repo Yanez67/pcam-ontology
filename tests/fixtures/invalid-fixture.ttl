@@ -9,11 +9,15 @@
 
 # SYNTHETIC NEGATIVE FIXTURE: must NOT conform to the shapes.
 # Expected violations: no AssignedDesignation (CQp1.1), no pathway,
-# support service without service type (CQp4.3), document without name.
+# support service without service type (CQp4.3), document without name,
+# path plan without travelling method and with a negative detour distance,
+# mobile coverage value outside the coverage vocabulary (CQp7.x).
 ex:badPath a aop:Path , cis:CulturalEntity ;
     a-cd:hasDesignationInTime ex:badDesignation ;
     pcam:hasAttestationDocument ex:badDocument .
 ex:badDesignation a a-cd:DesignationInTime ; l0:name "Bad" ; core:hasType a-cd:CustomaryDesignation .
 ex:badDocument a pcam:AttestationDocument .
-ex:badStage a aop:PathStage ; aop:hasSupportService ex:badService .
+ex:badStage a aop:PathStage ; aop:hasSupportService ex:badService ;
+    pcam:hasMobileCoverage pcam:FirstAidPost .
+ex:badPlan a aop:PathPlan ; pcam:maxDetourDistance -5.0 .
 ex:badService a aop:SupportService .

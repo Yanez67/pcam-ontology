@@ -66,3 +66,27 @@ LodView (dati.beniculturali.it) and w3id.org were not reachable from the validat
 | `ti:TimeInterval` | OntoPA_TI.txt | AGREE | owl:Class; rdfs:subClassOf l0:Characteristic; rdfs:subClassOf ti:TemporalEntity |
 | `ti:atTime` | OntoPA_TI.txt | AGREE | owl:ObjectProperty; rdfs:domain owl:Thing; rdfs:range ti:TimeInterval; rdfs:subPropertyOf ti:hasTemporalEntity |
 | `ti:date` | OntoPA_TI.txt | AGREE | owl:DatatypeProperty; rdfs:domain owl:Thing; rdfs:range unionOf(xsd:date, xsd:dateTime) |
+
+## Terms added for CQp7.1–CQp7.3 (verified 2026-12-01)
+
+Same method: local snapshot compared with the online release files on GitHub. All agree.
+
+| Term | Local file | Status | Signature (online) |
+|---|---|---|---|
+| `aop:PathPlan` | AOP.txt | AGREE | owl:Class; rdfs:subClassOf route:TripPlan; exactly 1 aop:hasTravellingMethod; exactly 1 route:isTripPlanOf aop:Path |
+| `aop:hasTravellingMethod` | AOP.txt | AGREE | owl:ObjectProperty; rdfs:domain aop:PathPlan; rdfs:range aop:TravellingMethod |
+| `aop:TravellingMethod` | AOP.txt | AGREE | owl:Class; rdfs:subClassOf l0:Description |
+| `aop:Walking`, `aop:Cycling` | AOP.txt | AGREE | owl:NamedIndividual; aop:TravellingMethod |
+| `aop:PathStage` | AOP.txt | AGREE | owl:Class; rdfs:subClassOf route:Stage |
+| `route:hasTripPlan` | OntoPA_Route.txt | AGREE | owl:ObjectProperty; owl:inverseOf route:isTripPlanOf; rdfs:domain owl:Thing; rdfs:range route:TripPlan |
+| `poi:PointOfInterest` | OntoPA_POI.txt | AGREE | owl:Class; exactly 1 clv:hasGeometry clv:Geometry; some poi:hasPOICategory |
+| `poi:hasPOICategory` | OntoPA_POI.txt | AGREE | owl:ObjectProperty; rdfs:domain poi:PointOfInterest; rdfs:range poi:PointOfInterestCategory |
+| `poi:PointOfInterestCategory` | OntoPA_POI.txt | AGREE | owl:Class; rdfs:subClassOf l0:Topic; some poi:POIcategoryName |
+| `poi:POIcategoryName` | OntoPA_POI.txt | AGREE | owl:DatatypeProperty; rdfs:domain poi:PointOfInterestCategory; rdfs:range rdfs:Literal |
+| `clv:hasGeometry` | OntoPA_CLV.txt | AGREE | owl:ObjectProperty; rdfs:domain owl:Thing; rdfs:range clv:Geometry |
+| `clv:Geometry` | OntoPA_CLV.txt | AGREE | owl:Class; exactly 1 clv:lat, exactly 1 clv:long, max 1 clv:coordinate |
+| `clv:lat`, `clv:long` | OntoPA_CLV.txt | AGREE | owl:DatatypeProperty, owl:FunctionalProperty; rdfs:subPropertyOf clv:coordinate (not used, see cq-coverage.md) |
+| `l0:Characteristic` | OntoPA_l0.txt | AGREE | owl:Class (online: l0-AP_IT.rdf) |
+| `poicat:cat_8_publicservice` | — | online only | skos:Concept, poi:PointOfInterestCategory in the OntoPiA vocabulary `poi-category-classification` |
+
+Not verified (external, opengis.net unreachable): `geo:hasGeometry`, `geo:asWKT`, `geo:wktLiteral`, `geo:Geometry`, `uom:metre`. `spatialF:distance` is an Apache Jena function used only in the tests.
