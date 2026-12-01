@@ -5,8 +5,8 @@
 OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns reused from ArCo, to describe the cultural heritage of Italian walking routes. Case study: Via Matildica del Volto Santo (Mantova–Lucca).
 
 - Namespace: `https://w3id.org/pcam/` (prefix `pcam:`)
-- Ontology IRI: `https://w3id.org/pcam` — version IRI `https://w3id.org/pcam/1.0`
-- Status: 1.0 (released 2026-12-01). Covers 17 competency questions (CQp1.1–CQp6.4)
+- Ontology IRI: `https://w3id.org/pcam` — version IRI `https://w3id.org/pcam/1.0.1` (prior version `https://w3id.org/pcam/1.0`)
+- Status: 1.0.1 (released 2026-12-01; metadata-only patch of 1.0). Covers 17 competency questions (CQp1.1–CQp6.4)
 - License: [CC BY 4.0](License)
 - DOI (release 1.0.0): [10.5281/zenodo.24713629](https://doi.org/10.5281/zenodo.24713629)
 
