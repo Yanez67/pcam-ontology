@@ -42,6 +42,8 @@ The profile reuses AoP, ArCo and OntoPiA terms by IRI and import. It creates in 
 | `pcam:CulturalRoute` | individual of `a-dd:CulturalPropertyType` | — |
 | `pcam:IssuerRole`, `pcam:DistributorRole`, `pcam:ProducerRole` | individuals of `ro:Role` | CQp4.2, CQp3.2 |
 | `pcam:DocumentIssuanceService` | individual of `aop:ServiceType` | CQp4.3 |
+
+CQp4.4 (1.1) adds no `pcam:` term: it reuses CPSV-AP_IT (`cpsv:Service`, `cpsv:hasChannel`, `cpsv:Channel`) with the OntoPiA channel vocabulary.
 | `pcam:competencyQuestion` | annotation property linking terms to CQs | — |
 
 See [docs/cq-coverage.md](docs/cq-coverage.md) for the full mapping and [docs/term-verification.md](docs/term-verification.md) for the verification of every reused term.

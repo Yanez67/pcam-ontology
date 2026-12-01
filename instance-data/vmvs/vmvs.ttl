@@ -6,6 +6,8 @@
 @prefix core:    <https://w3id.org/arco/ontology/core/> .
 @prefix a-cd:    <https://w3id.org/arco/ontology/context-description/> .
 @prefix a-dd:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix cpsv:    <https://w3id.org/italia/onto/CPSV/> .
+@prefix channel: <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
@@ -68,14 +70,14 @@ pcam:voltoSanto
 #     (read 2026-12-01). The page names where the documents are handed out,
 #     not which body issues them: no issuer is stated here.
 pcam:credenzialeVMVS
-    a pcam:AttestationDocument ;
+    a pcam:AttestationDocument , cpsv:Output ;
     l0:name "Credenziale della Via Matildica del Volto Santo"@it ;
     core:hasAgentRole pcam:credenzialeVMVSDistributorMantova ,
                       pcam:credenzialeVMVSDistributorGuastalla ,
                       pcam:credenzialeVMVSDistributorReggioEmilia .
 
 pcam:testimoniumVMVS
-    a pcam:AttestationDocument ;
+    a pcam:AttestationDocument , cpsv:Output ;
     l0:name "Testimonium"@it ;
     l0:description "Attestato di pellegrinaggio finale rilasciato a Lucca."@it ;
     core:hasAgentRole pcam:testimoniumVMVSDistributorLucca .
@@ -121,6 +123,43 @@ pcam:ospitaleSanMartinoGiacomoLucca
     rdfs:label "Ospitale di San Martino e Giacomo, Lucca"@it .
 
 pcam:luccaTestimoniumService
-    a aop:SupportService ;
+    a aop:SupportService , cpsv:Service ;
     l0:name "Rilascio del Testimonium a Lucca"@it ;
-    aop:hasServiceType pcam:DocumentIssuanceService .
+    aop:hasServiceType pcam:DocumentIssuanceService ;
+    cpsv:producesOutput pcam:testimoniumVMVS ;
+    cpsv:hasChannel pcam:testimoniumVMVSInPersonChannel .
+
+# --- CQp4.4: channels through which the documents are obtained ---------
+#     Source: https://www.viamatildica.it/credenziale/ (read 2026-12-01):
+#     the credential is requested with the form on the site and shipped by
+#     post, or collected in person along the route; the Testimonium is
+#     requested in person in Lucca. Channel types: OntoPiA vocabulary
+#     https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel
+pcam:credenzialeVMVSService
+    a cpsv:Service ;
+    l0:name "Rilascio della credenziale della Via Matildica del Volto Santo"@it ;
+    cpsv:producesOutput pcam:credenzialeVMVS ;
+    cpsv:hasChannel pcam:credenzialeVMVSWebFormChannel ,
+                    pcam:credenzialeVMVSPostChannel ,
+                    pcam:credenzialeVMVSInPersonChannel ;
+    dcterms:source <https://www.viamatildica.it/credenziale/> .
+
+pcam:credenzialeVMVSWebFormChannel
+    a cpsv:Channel ;
+    l0:name "Richiesta con il modulo del sito ufficiale"@it ;
+    cpsv:hasChannelType channel:023 .
+
+pcam:credenzialeVMVSPostChannel
+    a cpsv:Channel ;
+    l0:name "Spedizione postale a domicilio"@it ;
+    cpsv:hasChannelType channel:0121 .
+
+pcam:credenzialeVMVSInPersonChannel
+    a cpsv:Channel ;
+    l0:name "Ritiro di persona nei luoghi designati lungo il percorso"@it ;
+    cpsv:hasChannelType channel:011 .
+
+pcam:testimoniumVMVSInPersonChannel
+    a cpsv:Channel ;
+    l0:name "Richiesta di persona a Lucca"@it ;
+    cpsv:hasChannelType channel:011 .

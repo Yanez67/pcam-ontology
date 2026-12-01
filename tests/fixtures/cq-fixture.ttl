@@ -1,3 +1,5 @@
+@prefix cpsv:  <https://w3id.org/italia/onto/CPSV/> .
+@prefix channel: <https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/> .
 @prefix ex:      <https://example.org/pcam-test/> .
 @prefix pcam:    <https://w3id.org/pcam/> .
 @prefix aop:     <https://w3id.org/italia/onto/AtlasOfPaths/> .
@@ -101,3 +103,12 @@ ex:testRegion a core:Agent ; rdfs:label "Test region" .
 ex:testRecognitionTime a ti:TimeInterval ; ti:date "2020-01-01"^^xsd:date .
 ex:testQualification a core:Concept ; rdfs:label "Test qualification" .
 ex:testFramework a core:ClassificationSystem ; rdfs:label "Test regulatory framework" .
+
+# CQp4.4: one service, two channels (mobile app and post)
+ex:testCredential a cpsv:Output .
+ex:testCredentialService a cpsv:Service ;
+    l0:name "Test credential service" ;
+    cpsv:producesOutput ex:testCredential ;
+    cpsv:hasChannel ex:testAppChannel , ex:testPostChannel .
+ex:testAppChannel a cpsv:Channel ; cpsv:hasChannelType channel:025 .
+ex:testPostChannel a cpsv:Channel ; cpsv:hasChannelType channel:0121 .

@@ -29,7 +29,7 @@ SHAPES = ROOT / "shapes" / "pcam-shapes.ttl"
 DATA = [ROOT / "instance-data" / "vmvs" / "vmvs.ttl", ROOT / "tests" / "fixtures" / "cq-fixture.ttl"]
 CQ_DIR = ROOT / "tests" / "cq"
 INVALID = ROOT / "tests" / "fixtures" / "invalid-fixture.ttl"
-EXPECTED_INVALID_VIOLATIONS = 6
+EXPECTED_INVALID_VIOLATIONS = 7
 
 PCAM = Namespace("https://w3id.org/pcam/")
 PCAM_ONTOLOGY = rdflib.URIRef("https://w3id.org/pcam")
@@ -229,7 +229,8 @@ def shorten(g, v):
     return str(v).replace("https://w3id.org/pcam/", "pcam:").replace(
         "https://example.org/pcam-test/", "ex:").replace(
         "https://w3id.org/arco/ontology/context-description/", "a-cd:").replace(
-        "https://w3id.org/arco/ontology/denotative-description/", "a-dd:")
+        "https://w3id.org/arco/ontology/denotative-description/", "a-dd:").replace(
+        "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/", "channel:")
 
 
 def run_hermit(tbox, graphs):

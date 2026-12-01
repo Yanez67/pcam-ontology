@@ -199,6 +199,39 @@ ex:ar3 core:hasRole pcam:DistributorRole ; core:hasAgent ex:hostel .
 
 ---
 
+### Iteration 4.2 — Channels for obtaining a document (CQp4.4, version 1.1)
+
+**Story.** A walker can obtain the VMVS credential by requesting it with the form on the official site and receiving it by post, or by collecting it in person at designated places along the route; the Testimonium is requested in person in Lucca. Other routes use apps, e-mail or shops. The profile could not say through which channels a document is obtained.
+
+**CQ (approved by the author, 2026-12-01).**
+- CQp4.4 Attraverso quali canali si può ottenere ciascun documento che attesta la partecipazione al cammino?
+- EN: Through which channels can each document attesting participation in the path be obtained?
+
+**Reused pattern.** CPSV-AP_IT, the OntoPiA ontology of public services: `cpsv:Service` `cpsv:producesOutput` `cpsv:Output`; `cpsv:Service` `cpsv:hasChannel` `cpsv:Channel` `cpsv:hasChannelType`, with the type taken from the OntoPiA channel vocabulary. Not in the local snapshot: verified online only (`docs/term-verification.md`). AoP has no channel notion; ArCo and the other imported OntoPiA modules have none either.
+
+**Choice.** No new term in `pcam:`. The service that hands out a document is a `cpsv:Service` producing it; the document is also typed `cpsv:Output` in the data, without any `rdfs:subClassOf` between `pcam:AttestationDocument` and `cpsv:Output` (not every attestation document needs to be described as a service output). A service may have any number of channels, each with exactly one type (CPSV restriction). Where a document has a stage-level support service (CQp4.3), the same individual is typed both `aop:SupportService` and `cpsv:Service`. Discarded: a `pcam:ObtainingMode` vocabulary, because the OntoPiA channel vocabulary already covers web, post, in person, app, e-mail and telephone.
+
+Online registration of the VMVS credential makes it valid; it is not a way to obtain it and is not modelled as a channel.
+
+**Impact.** `pcam.ttl` now imports `https://w3id.org/italia/onto/CPSV`, which brings COV and Language into the closure (local copies and catalog entries added). `cpsv:Service` carries existential restrictions (some channel, some authentication method, some time-indexed role): in OWL they are inferred, not required, so a service without those statements remains consistent.
+
+**Fragment.**
+
+```turtle
+ex:credentialService a cpsv:Service ;
+    cpsv:producesOutput ex:credential ;
+    cpsv:hasChannel ex:web , ex:post , ex:inPerson .
+ex:web      a cpsv:Channel ; cpsv:hasChannelType channel:023 .
+ex:post     a cpsv:Channel ; cpsv:hasChannelType channel:0121 .
+ex:inPerson a cpsv:Channel ; cpsv:hasChannelType channel:011 .
+```
+
+**Unit tests.** `CQp4.4.rq`. VMVS: `pcam:credenzialeVMVSService` (web form, post, in person) and `pcam:luccaTestimoniumService` (in person), source https://www.viamatildica.it/credenziale/. Fixture: `ex:testCredentialService` (mobile app, post). SHACL: `pcsh:DocumentServiceShape`, `pcsh:ChannelShape`; the negative fixture adds a channel without type.
+
+**Outcome.** Passed (CQp4.4: 6 rows, 4 VMVS and 2 fixture).
+
+---
+
 ### Iteration 5 — Intangible practices (CQp5.1–CQp5.3)
 
 **CQs.**
@@ -250,11 +283,11 @@ pcam:hasIntangiblePractice a owl:ObjectProperty ;
 
 **Integration.** The six modules share only reused external terms and the path–pathway–stage skeleton of iteration 0. They meet in one file, `pcam.ttl`, which imports AoP, ArCo (`arco` module), RO and TI. Integration testing checks the whole of it at once:
 - HermiT on the full import closure plus data: consistent. Seven classes are unsatisfiable, all upstream in ArCo, none in `pcam:` or reused by it (`docs/validation-notes.md`).
-- SHACL conformance of the VMVS data and of the fixture, and rejection of a negative fixture with at least 6 violations.
+- SHACL conformance of the VMVS data and of the fixture, and rejection of a negative fixture with at least 7 violations.
 - The namespace policy: no term created outside `pcam:`, no axiom added to an external term.
 - The annotation policy: labels and comments in English and Italian, `rdfs:isDefinedBy`, and a link from each class and property to its CQs through `pcam:competencyQuestion`.
 
-**Regression.** `scripts/validate.py` reruns all 17 CQ tests and all checks on every push and pull request through GitHub Actions. A change that breaks an earlier story's test fails CI. New stories, such as the deferred CQs on recurrence and continuity, are to be added as new iterations: CQ, pattern selection, fragment, test, then integration against the existing suite.
+**Regression.** `scripts/validate.py` reruns all CQ tests (18 in 1.1) and all checks on every push and pull request through GitHub Actions. A change that breaks an earlier story's test fails CI. New stories, such as the deferred CQs on recurrence and continuity, are to be added as new iterations: CQ, pattern selection, fragment, test, then integration against the existing suite.
 
 ## Ontology-level evaluation
 
