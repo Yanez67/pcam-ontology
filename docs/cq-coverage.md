@@ -25,6 +25,13 @@ Source: `CQ pcam profile.docx`. Each CQ has a SPARQL test in `tests/cq/<CQ>.rq`;
 | CQp7.1 | path | `route:hasTripPlan` `aop:PathPlan`, `aop:hasTravellingMethod` (`aop:Walking`, `aop:Cycling`), `pcam:maxDetourDistance`, `route:hasRoute` `aop:Pathway` `geo:hasGeometry`/`geo:asWKT` (external), `poi:hasPOICategory`, `clv:hasGeometry` | fixture (GeoSPARQL) |
 | CQp7.2 | path | as CQp7.1, with `poi:hasPOICategory` `pcam:FirstAidPost` | fixture (GeoSPARQL) |
 | CQp7.3 | stage | `pcam:hasMobileCoverage` `pcam:NoMobileCoverage`, `clv:hasGeometry`/`geo:asWKT`, `pcam:FirstAidPost` | fixture (GeoSPARQL) |
+| CQp8.1 | path | `aop:encountersPath` (symmetric) | fixture |
+| CQp8.2 | path | `aop:hasTheme`, `aop:PathTheme` (`aop:Archaeological`, `aop:Cultural`, `aop:Historical`, `aop:Religious`, `aop:Naturalistic`) | Disertori + fixture |
+| CQp8.3 | pathway | `l0:hasFirstMember` and `l0:hasLastMember` with the same stop | Disertori + fixture |
+| CQp8.4 | pathway | `route:crosses` `a-loc:OldTown` (⊑ `clv:City` ⊑ `clv:SpatialObject`) | fixture |
+| CQp8.5 | stage | `pcam:hasRelatedCulturalEntity`, `arco:ArchaeologicalProperty`, `arco:ArchitecturalOrLandscapeHeritage`, `arco:HistoricOrArtisticProperty` | fixture |
+| CQp8.6 | stage | `core:EventOrSituationInTime`, `core:involves`, `ti:hasTemporalEntity`/`ti:date` | Disertori + fixture |
+| CQp8.7 | pathway, plan | `route:routelLength`; `route:hasTripPlan` `aop:PathPlan` `route:hasEstimatedDuration` `ti:Duration` `ti:duration` | Disertori + fixture |
 
 From a path to its stages the profile follows AoP: `aop:Path` `route:hasRoute` `aop:Pathway` `l0:hasMember` `aop:PathStage`.
 
@@ -66,3 +73,18 @@ Decided with the author on 2026-12-01. The detour buffer is a spatial computatio
 - **CQ queries made DISTINCT.** With two pathways sharing the Mantova and Lucca stages, the queries that go from a path to its stages (`route:hasRoute`/`l0:hasMember`) return each stage once.
 
 **Checklist (section 3) on this diff.** A: no new `rdfs:subClassOf`. B: `pcam:maxDetourDistance` `aop:PathPlan` → `xsd:decimal`; `pcam:hasMobileCoverage` `aop:PathStage` → `l0:Characteristic`; both read in the source files. C/D: every plan having a detour distance is a path plan, every stage with a coverage declaration is a path stage, every coverage level is a characteristic; the comments of the coverage individuals hold for any stage. E: same terms in `pcam.ttl`, shapes, fixture, queries and this document. F: GeoSPARQL and `uom:` flagged as not verified.
+
+## Thematic routes of any kind (CQp8.1–CQp8.7, version 1.1)
+
+Decided with the author on 2026-12-01 (phase 4). The profile describes routes that are not devotional or multi-day walks (archaeological loops, art-city itineraries, historical routes such as the partisan trails) as `aop:Path` individuals in their own right, with the same TBox: every 1.0 CQ already has a generic `aop:Path` as subject. Second case study: the Sentiero dei disertori (Istoreco, Appennino reggiano; `instance-data/disertori/`). No new `pcam:` term.
+
+- **Theme (CQp8.2).** `aop:hasTheme` (domain `aop:Path`, range `aop:PathTheme` ⊑ `l0:Topic`) with the five AoP individuals. There is no art or urban theme: an art-city itinerary is `aop:Cultural` or `aop:Historical`; the urban setting is CQp8.4. A finer theme (e.g. the Resistance) can be an individual of `aop:PathTheme` in the data.
+- **Loop (CQp8.3).** No term: a loop is a pathway whose first and last member are the same stop. `route:stageOrdering` admits one value per `route:Stage`, so the stop carries position 1. The closing step is not stated with `l0:directlyPrecedes`, because `l0:precedes` is transitive and every stop would precede itself.
+- **Old town (CQp8.4).** `route:crosses` (domain `route:Route`, range `clv:SpatialObject`) to an `a-loc:OldTown`. "Città d'arte" has no term in ArCo or OntoPiA and no class is created.
+- **Heritage by type (CQp8.5).** Same property as CQp2.1; the types are ArCo subclasses of `arco:CulturalProperty`, so they imply recognition. Entities with no stated recognition (the Disertori monuments) stay `cis:CulturalEntity` and are answered by CQp2.1.
+- **Events (CQp8.6).** `core:EventOrSituationInTime` `core:involves` the stops where the event took place, `ti:hasTemporalEntity` for the date when a source gives it. Events that a route commemorates but that happened elsewhere (e.g. the armistice of 8 September 1943) are out of scope (author's decision, 2026-12-01): ArCo and OntoPiA have no commemoration property, and `l0:hasTopic`/`a-cd:hasSubject` point to topics, not events.
+- **Length and duration (CQp8.7).** `route:routelLength` (literal with unit; no verified OntoPiA unit vocabulary for `mu:hasMeasurementUnit`, so `route:hasLength` `mu:Value` is not used) and `route:hasEstimatedDuration` on the path plan, so that the duration depends on the travelling method.
+- **Meeting paths (CQp8.1), upstream defect.** AoP derives `aop:encountersPath` with the property chain `route:hasRoute` ∘ `l0:hasMember` ∘ `aop:encountersPathStage` ∘ `l0:isMemberOf` ∘ `route:hasRoute`⁻. Since `route:hasRoute` also links a trip plan to its pathway (the pattern of CQp7.x), the chain reaches the path plan, which gets range `aop:Path` while being a `route:TripPlan`, and `aop:Path` is disjoint with `route:TripPlan`: HermiT reports the data inconsistent (checked 2026-12-01 by removing the plan links, which restores consistency). `aop:encountersPathStage` (marked "unstable" in AoP) is therefore not used; CQp8.1 asks which paths meet, without the stage.
+
+**Checklist (section 3) on this diff.** A: no new `rdfs:subClassOf`. B: all reused domains and ranges read in the local files and confirmed online (`docs/term-verification.md`); arcs: path → theme, pathway → old town, stage → cultural entity, event → stop, plan → duration. C/D: no universal claim added; `arco:ArchaeologicalProperty` is asserted only on fixture entities. E: same terms in shapes, fixture, queries, data and this document. F: none unverified; `xsd:duration` is outside the OWL 2 datatype map and ignored by HermiT, as `xsd:date`.
+

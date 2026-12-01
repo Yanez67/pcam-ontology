@@ -76,6 +76,13 @@ pcsh:PathShape
         sh:path core:hasClassificationInTime ;
         sh:class core:ClassificationInTime ;
         sh:node pcsh:RecognitionShape
+    ] , [
+        sh:path aop:hasTheme ;
+        sh:class aop:PathTheme ;
+        sh:message "CQp8.2: the theme of a path is an individual of aop:PathTheme."@en
+    ] , [
+        sh:path aop:encountersPath ;
+        sh:class aop:Path
     ] .
 
 pcsh:DesignationShape
@@ -323,4 +330,32 @@ pcsh:TrackShape
         sh:path ( geo:hasGeometry geo:asWKT ) ;
         sh:minCount 1 ;
         sh:datatype geo:wktLiteral
+    ] .
+
+# --- Thematic routes (CQp8.1-CQp8.7) ----------------------------------
+pcsh:HistoricalEventShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf core:involves ;
+    rdfs:comment "An event that took place at stops of a path (CQp8.6) is a core:EventOrSituationInTime with a name; its date, when known, is a ti:TemporalEntity."@en ;
+    sh:class core:EventOrSituationInTime ;
+    sh:property [
+        sh:path l0:name ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "CQp8.6: an event should have a name."@en
+    ] , [
+        sh:path ti:hasTemporalEntity ;
+        sh:class ti:TemporalEntity
+    ] .
+
+pcsh:TripPlanDurationShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf route:hasEstimatedDuration ;
+    rdfs:comment "An estimated duration (CQp8.7) is a ti:Duration with one xsd:duration value."@en ;
+    sh:class ti:Duration ;
+    sh:property [
+        sh:path ti:duration ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:duration
     ] .

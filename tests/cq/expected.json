@@ -5,6 +5,14 @@
    "Test path"
   ],
   [
+   "ex:testThematicPath",
+   "Test archaeological loop"
+  ],
+  [
+   "pcam:SentieroDeiDisertori",
+   "Sentiero dei disertori"
+  ],
+  [
    "pcam:ViaMatildicaDelVoltoSanto",
    "Via Matildica del Volto Santo"
   ]
@@ -26,6 +34,26 @@
    "ex:testPath",
    "ex:testStageA",
    "ex:testChurch"
+  ],
+  [
+   "ex:testThematicPath",
+   "ex:testLoopStageA",
+   "ex:testArchaeologicalSite"
+  ],
+  [
+   "ex:testThematicPath",
+   "ex:testLoopStageA",
+   "ex:testPalace"
+  ],
+  [
+   "pcam:SentieroDeiDisertori",
+   "pcam:cervarezzaDisertoriStage",
+   "pcam:monumentoCadutiLiberazioneCervarezza"
+  ],
+  [
+   "pcam:SentieroDeiDisertori",
+   "pcam:sparavalleDisertoriStage",
+   "pcam:monumentiBattagliaSparavalle"
   ],
   [
    "pcam:ViaMatildicaDelVoltoSanto",
@@ -226,6 +254,86 @@
   [
    "ex:testPath",
    "ex:testFramework"
+  ]
+ ],
+ "CQp8.1": [
+  [
+   "ex:testPath",
+   "ex:testThematicPath"
+  ],
+  [
+   "ex:testThematicPath",
+   "ex:testPath"
+  ]
+ ],
+ "CQp8.2": [
+  [
+   "ex:testThematicPath",
+   "aop:Archaeological"
+  ],
+  [
+   "pcam:SentieroDeiDisertori",
+   "aop:Historical"
+  ]
+ ],
+ "CQp8.3": [
+  [
+   "ex:testThematicPath",
+   "ex:testLoopPathway",
+   "ex:testLoopStageA"
+  ],
+  [
+   "pcam:SentieroDeiDisertori",
+   "pcam:disertoriPathway",
+   "pcam:cervarezzaDisertoriStage"
+  ]
+ ],
+ "CQp8.4": [
+  [
+   "ex:testThematicPath",
+   "ex:testOldTown"
+  ]
+ ],
+ "CQp8.5": [
+  [
+   "ex:testThematicPath",
+   "ex:testArchaeologicalSite",
+   "arco:ArchaeologicalProperty"
+  ],
+  [
+   "ex:testThematicPath",
+   "ex:testPalace",
+   "arco:ArchitecturalOrLandscapeHeritage"
+  ]
+ ],
+ "CQp8.6": [
+  [
+   "ex:testThematicPath",
+   "ex:testLoopStageB",
+   "ex:testBattle",
+   "1944-07-01"
+  ],
+  [
+   "pcam:SentieroDeiDisertori",
+   "pcam:sparavalleDisertoriStage",
+   "pcam:battagliaDelloSparavalle",
+   null
+  ]
+ ],
+ "CQp8.7": [
+  [
+   "ex:testThematicPath",
+   "ex:testLoopPathway",
+   "4 km",
+   "aop:Walking",
+   "PT2H"
+  ],
+  [
+   "pcam:SentieroDeiDisertori",
+   "pcam:disertoriPathway",
+   "17.2 km",
+   "aop:Walking",
+   "PT5H"
   ]
  ]
 }

@@ -12,6 +12,7 @@
 @prefix arco:    <https://w3id.org/arco/ontology/arco/> .
 @prefix a-cd:    <https://w3id.org/arco/ontology/context-description/> .
 @prefix a-dd:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix a-loc:   <https://w3id.org/arco/ontology/location/> .
 @prefix schema:  <https://schema.org/> .
 @prefix poi:     <https://w3id.org/italia/onto/POI/> .
 @prefix clv:     <https://w3id.org/italia/onto/CLV/> .
@@ -169,3 +170,41 @@ ex:testFirstAidFar a poi:PointOfInterest ; poi:POIofficialName "Test first-aid p
     poi:hasPOICategory pcam:FirstAidPost ; clv:hasGeometry ex:testFirstAidFarPoint .
 ex:testFirstAidFarPoint a clv:Geometry ;
     geo:asWKT "POINT(10.0999 44.0)"^^geo:wktLiteral .
+
+# CQp8.1-CQp8.7 (version 1.1, phase 4): a thematic route of another kind,
+# described as an aop:Path in its own right. Loop pathway (same first and
+# last stop), crosses an old town, meets ex:testPath (aop:encountersPath).
+# aop:encountersPathStage is not used: with the AoP property chain that
+# derives aop:encountersPath from it, it makes the data inconsistent when a
+# path plan is linked to its pathway with route:hasRoute (docs/cq-coverage.md).
+ex:testThematicPath
+    a aop:Path , cis:CulturalEntity ;
+    l0:name "Test archaeological loop"@en ;
+    a-dd:hasCulturalPropertyType pcam:CulturalRoute ;
+    a-cd:hasDesignationInTime ex:testThematicDesignation ;
+    aop:hasTheme aop:Archaeological ;
+    aop:encountersPath ex:testPath ;
+    route:hasRoute ex:testLoopPathway ;
+    route:hasTripPlan ex:testLoopPlan .
+ex:testThematicDesignation a a-cd:DesignationInTime ;
+    l0:name "Test archaeological loop" ; core:hasType a-cd:AssignedDesignation ; core:current true .
+ex:testLoopPathway a aop:Pathway ;
+    route:routelLength "4 km" ;
+    route:crosses ex:testOldTown ;
+    l0:hasFirstMember ex:testLoopStageA ; l0:hasLastMember ex:testLoopStageA ;
+    l0:hasMember ex:testLoopStageA , ex:testLoopStageB .
+ex:testLoopStageA a aop:PathStage ; l0:name "Test loop stage A" ;
+    pcam:hasRelatedCulturalEntity ex:testArchaeologicalSite , ex:testPalace .
+ex:testLoopStageB a aop:PathStage ; l0:name "Test loop stage B" .
+ex:testOldTown a a-loc:OldTown ; l0:name "Test old town" .
+ex:testArchaeologicalSite a arco:ArchaeologicalProperty ; rdfs:label "Test archaeological site" .
+ex:testPalace a arco:ArchitecturalOrLandscapeHeritage ; rdfs:label "Test palace" .
+ex:testBattle a core:EventOrSituationInTime ; l0:name "Test battle" ;
+    core:involves ex:testLoopStageB ;
+    ti:hasTemporalEntity ex:testBattleDate .
+ex:testBattleDate a ti:TimeInstant ; ti:date "1944-07-01"^^xsd:date .
+ex:testLoopPlan a aop:PathPlan ;
+    aop:hasTravellingMethod aop:Walking ;
+    route:hasRoute ex:testLoopPathway ;
+    route:hasEstimatedDuration ex:testLoopDuration .
+ex:testLoopDuration a ti:Duration ; ti:duration "PT2H"^^xsd:duration .

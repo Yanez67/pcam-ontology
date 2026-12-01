@@ -29,10 +29,11 @@ CACHE = ROOT / ".cache" / "imports"
 ONTOLOGY = ROOT / "ontology" / "latest" / "pcam.ttl"
 SHAPES = ROOT / "shapes" / "pcam-shapes.ttl"
 DATA = [ROOT / "instance-data" / "vmvs" / "vmvs.ttl", ROOT / "instance-data" / "vmvs" / "vmvs-tracks.ttl",
+        ROOT / "instance-data" / "disertori" / "disertori.ttl", ROOT / "instance-data" / "disertori" / "disertori-track.ttl",
         ROOT / "tests" / "fixtures" / "cq-fixture.ttl"]
 CQ_DIR = ROOT / "tests" / "cq"
 INVALID = ROOT / "tests" / "fixtures" / "invalid-fixture.ttl"
-EXPECTED_INVALID_VIOLATIONS = 12
+EXPECTED_INVALID_VIOLATIONS = 13
 GEO_DIR = ROOT / "tests" / "geosparql"
 GEO_LIB = ROOT / ".cache" / "geosparql-lib"
 
@@ -277,7 +278,8 @@ def shorten(g, v):
         "https://w3id.org/arco/ontology/context-description/", "a-cd:").replace(
         "https://w3id.org/arco/ontology/denotative-description/", "a-dd:").replace(
         "https://w3id.org/italia/controlled-vocabulary/classifications-for-public-services/channel/", "channel:").replace(
-        "https://w3id.org/italia/onto/AtlasOfPaths/", "aop:")
+        "https://w3id.org/italia/onto/AtlasOfPaths/", "aop:").replace(
+        "https://w3id.org/arco/ontology/arco/", "arco:")
 
 
 def run_hermit(tbox, graphs):

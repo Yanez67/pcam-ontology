@@ -29,3 +29,13 @@ ex:badService a aop:SupportService .
 ex:badDocumentService a cpsv:Service ;
     cpsv:producesOutput ex:badDocument ; cpsv:hasChannel ex:badChannel .
 ex:badChannel a cpsv:Channel .
+
+# CQp8.2: the theme of a path is taken from aop:PathTheme.
+ex:badThemedPath a aop:Path , cis:CulturalEntity ;
+    a-cd:hasDesignationInTime ex:badThemedDesignation ;
+    route:hasRoute ex:badThemedPathway ;
+    aop:hasTheme ex:notATheme .
+ex:badThemedDesignation a a-cd:DesignationInTime ; l0:name "Bad theme" ; core:hasType a-cd:AssignedDesignation .
+ex:badThemedPathway a aop:Pathway ; l0:hasMember ex:badThemedStage .
+ex:badThemedStage a aop:PathStage .
+ex:notATheme a l0:Topic .
