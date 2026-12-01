@@ -105,3 +105,17 @@ Same method: local snapshot compared with the online release files on GitHub. Al
 | `poicat:cat_8_publicservice` | — | online only | skos:Concept, poi:PointOfInterestCategory in the OntoPiA vocabulary `poi-category-classification` |
 
 Not verified (external, opengis.net unreachable): `geo:hasGeometry`, `geo:asWKT`, `geo:wktLiteral`, `geo:Geometry`, `uom:metre`. `spatialF:distance` is an Apache Jena function used only in the tests.
+
+## Terms added for the VMVS stops and variants (verified 2026-12-01)
+
+| Term | Local file | Status | Signature (online) |
+|---|---|---|---|
+| `route:Stage` | OntoPA_Route.txt | AGREE | owl:Class ("a stop during a trip or excursion"); exactly 1 route:stageOrdering xsd:int |
+| `route:stageOrdering` | OntoPA_Route.txt | AGREE | owl:DatatypeProperty; rdfs:domain route:Stage; rdfs:range xsd:int; rdfs:subPropertyOf l0:positionInSequence |
+| `route:numberOfStages` | OntoPA_Route.txt | AGREE | owl:DatatypeProperty; rdfs:domain route:Route; rdfs:range xsd:int ("total number of stages that form the route") |
+| `route:hasAltRoute` | OntoPA_Route.txt | AGREE | owl:ObjectProperty; rdfs:subPropertyOf route:hasRoute; owl:inverseOf route:isAltRouteOf; rdfs:domain owl:Thing; rdfs:range route:Route |
+| `l0:directlyPrecedes` | OntoPA_l0.txt | AGREE | owl:ObjectProperty; rdfs:subPropertyOf l0:precedes (transitive); rdfs:domain/range l0:Entity |
+| `l0:hasFirstMember` | OntoPA_l0.txt | AGREE | owl:ObjectProperty; rdfs:subPropertyOf l0:hasMember; rdfs:domain l0:Sequence; rdfs:range l0:Entity |
+| `l0:hasLastMember` | OntoPA_l0.txt | AGREE | owl:ObjectProperty; rdfs:subPropertyOf l0:hasMember; rdfs:domain l0:Entity; rdfs:range l0:Sequence (domain and range appear inverted upstream: the last stop is inferred to be an `l0:Sequence`; pre-existing in the 1.0 data, consistent under HermiT) |
+
+`route:stageOrdering` is given only for the position on the main pathway: `route:Stage` allows exactly one value, so a stop shared by the main pathway and a variant cannot carry a second position.
