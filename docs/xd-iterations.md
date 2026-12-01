@@ -133,7 +133,7 @@ pcam:ProducerRole a owl:NamedIndividual , ro:Role ; l0:name "Producer"@en , "Pro
 
 **CQs.**
 - CQp4.1 Quali documenti attestano la partecipazione progressiva al cammino?
-- CQp4.2 Da quale ente sono emessi i documenti che attestano la partecipazione progressiva al cammino?
+- CQp4.2 Da quale ente sono emessi i documenti che attestano la partecipazione progressiva al cammino? (1.0 wording; revised in iteration 4.1)
 - CQp4.3 In quali tappe del cammino è disponibile il servizio che rilascia o convalida il documento di attestazione?
 
 **Reused pattern.**
@@ -159,6 +159,43 @@ pcam:DocumentIssuanceService a owl:NamedIndividual , aop:ServiceType .
 **Unit tests.** `CQp4.1.rq`, `CQp4.2.rq`, `CQp4.3.rq`. VMVS: `pcam:credenzialeVMVS`, `pcam:testimoniumVMVS`, and `pcam:luccaTestimoniumService` at `pcam:luccaStage`. Fixture: `ex:testCredential`, `ex:testIssuerAgentRole`, `ex:testIssuanceService`. SHACL: `pcsh:AttestationDocumentShape`, `pcsh:SupportServiceShape`. The negative fixture has a document without a name and a service without a type, and is rejected.
 
 **Outcome.** Passed (CQp4.1: 3 rows; CQp4.2: 1 row, fixture only; CQp4.3: 2 rows). The issuing body of the VMVS documents is still to be verified.
+
+---
+
+### Iteration 4.1 — Issuing and distributing agents per document (CQp4.2, version 1.1)
+
+**Story.** On a walking route the attestation documents are usually issued by one body and handed out by many: hostels, bars, stage information points. In 1.0 the issuer role hung on the path, so with several documents and agents the profile could not say who issues or distributes what.
+
+**CQ (revised with the author, 2026-12-01).**
+- CQp4.2 Quali enti emettono, e quali distribuiscono, ciascun documento che attesta la partecipazione al cammino?
+- EN: Which agents issue, and which distribute, each document attesting participation in the path?
+
+"Progressiva" is dropped: the final document (Testimonium) attests completion, not progress.
+
+**Reused pattern.** ArCo AgentRole, as in iteration 3 (CQp3.2), with the document as subject. Verified on 2026-12-01 in `Arco_core.txt` and in the current ArCo release (`core.owl`, master), which agree: `core:hasAgentRole` domain `owl:Thing`, range `core:AgentRole`; `core:hasRole` domain `core:AgentRole`, range `ro:Role`; `core:hasAgent` domain `core:AgentRole`, range `core:Agent`. AoP (`AOP.txt` and current `AtlasOfPaths-AP_IT.rdf`) has no property relating a support service or a document to a provider, and no role individuals; ArCo and OntoPiA declare no issuer or distributor role.
+
+**Choice.** No new class or property. One new controlled-vocabulary individual, `pcam:DistributorRole` (`ro:Role`); `pcam:IssuerRole` is kept and its comment now refers to a single document. A reuser states n agents with one `core:AgentRole` per agent–role pair; the same agent may hold both roles through two agent roles. Discarded: two new object properties (`pcam:issuedBy`, `pcam:distributedBy`), because the AgentRole pattern already covers the relation and keeps the profile uniform with CQp3.2.
+
+The single-issuer case observed by the author is a typical situation, not a universal one (checklist C, D): neither OWL nor SHACL restricts the number of issuers or distributors per document. SHACL requires exactly one `core:hasRole` per `core:AgentRole`, so that each agent–role pair is explicit.
+
+**Compatibility.** `pcam:hasAttestationDocument` is unchanged (Section 8 decision untouched); no term is deprecated. 1.0 data with the issuer on the path stay consistent (`core:hasAgentRole` has domain `owl:Thing`) but are no longer answered by CQp4.2; `pcsh:PathShape` raises a warning on them.
+
+**Fragment.**
+
+```turtle
+pcam:DistributorRole a owl:NamedIndividual , ro:Role .
+ex:credential a pcam:AttestationDocument ;
+    core:hasAgentRole ex:ar1 , ex:ar2 , ex:ar3 .
+ex:ar1 core:hasRole pcam:IssuerRole ;      core:hasAgent ex:association .
+ex:ar2 core:hasRole pcam:DistributorRole ; core:hasAgent ex:association .
+ex:ar3 core:hasRole pcam:DistributorRole ; core:hasAgent ex:hostel .
+```
+
+**Unit tests.** `CQp4.2.rq` now returns path, document, role and agent. Fixture: `ex:testCredential` (issuer `ex:testAssociation`; distributors `ex:testAssociation`, `ex:testHostel`) and `ex:testCertificate` (issuer `ex:testDiocese`). SHACL: `pcsh:AttestationDocumentShape` validates the agent roles of a document; `pcsh:AgentRoleShape` has `sh:maxCount 1` on `core:hasRole`. The negative fixture adds an agent role with two roles and is rejected with 6 violations (the validation script requires at least 6).
+
+**VMVS data.** From the official page https://www.viamatildica.it/credenziale/ (read 2026-12-01): the credential is handed out at the Mantova infopoint and at the tourist information offices of Guastalla and Reggio Emilia; the Testimonium is requested at the ospitale di San Martino e Giacomo in Lucca. These are encoded as distributor roles. The page does not name the issuing body, so no issuer is stated for VMVS.
+
+**Outcome.** Passed (CQp4.2: 8 rows, 4 VMVS and 4 fixture).
 
 ---
 
@@ -213,7 +250,7 @@ pcam:hasIntangiblePractice a owl:ObjectProperty ;
 
 **Integration.** The six modules share only reused external terms and the path–pathway–stage skeleton of iteration 0. They meet in one file, `pcam.ttl`, which imports AoP, ArCo (`arco` module), RO and TI. Integration testing checks the whole of it at once:
 - HermiT on the full import closure plus data: consistent. Seven classes are unsatisfiable, all upstream in ArCo, none in `pcam:` or reused by it (`docs/validation-notes.md`).
-- SHACL conformance of the VMVS data and of the fixture, and rejection of a negative fixture with 4 violations.
+- SHACL conformance of the VMVS data and of the fixture, and rejection of a negative fixture with at least 6 violations.
 - The namespace policy: no term created outside `pcam:`, no axiom added to an external term.
 - The annotation policy: labels and comments in English and Italian, `rdfs:isDefinedBy`, and a link from each class and property to its CQs through `pcam:competencyQuestion`.
 

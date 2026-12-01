@@ -40,7 +40,7 @@ The profile reuses AoP, ArCo and OntoPiA terms by IRI and import. It creates in 
 | `pcam:hasIntangiblePractice` | object property, `aop:PathStage` → `arco:IntangibleCulturalProperty` | CQp5.1–CQp5.3 |
 | `pcam:Acronym` | individual of `a-cd:DesignationType` | CQp1.2 |
 | `pcam:CulturalRoute` | individual of `a-dd:CulturalPropertyType` | — |
-| `pcam:IssuerRole`, `pcam:ProducerRole` | individuals of `ro:Role` | CQp4.2, CQp3.2 |
+| `pcam:IssuerRole`, `pcam:DistributorRole`, `pcam:ProducerRole` | individuals of `ro:Role` | CQp4.2, CQp3.2 |
 | `pcam:DocumentIssuanceService` | individual of `aop:ServiceType` | CQp4.3 |
 | `pcam:competencyQuestion` | annotation property linking terms to CQs | — |
 

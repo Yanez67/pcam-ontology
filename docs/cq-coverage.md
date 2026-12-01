@@ -1,4 +1,4 @@
-# Competency questions and their encoding (profile 1.0)
+# Competency questions and their encoding (profile 1.1)
 
 Source: `CQ pcam profile.docx`. Each CQ has a SPARQL test in `tests/cq/<CQ>.rq`; expected rows are in `tests/cq/expected.json`. The question text (Italian and English) is in the header of each query.
 
@@ -12,7 +12,7 @@ Source: `CQ pcam profile.docx`. Each CQ has a SPARQL test in `tests/cq/<CQ>.rq`;
 | CQp3.2 | path | `core:hasAgentRole`, `core:AgentRole`, `core:hasRole` `pcam:ProducerRole`, `core:hasAgent` | fixture |
 | CQp3.3 | path | `pcam:hasTargetAudience`, `schema:Audience` (external) | fixture |
 | CQp4.1 | path | `pcam:hasAttestationDocument`, `pcam:AttestationDocument` | VMVS + fixture |
-| CQp4.2 | path | `core:hasAgentRole`, `core:AgentRole`, `core:hasRole` `pcam:IssuerRole`, `core:hasAgent` | fixture |
+| CQp4.2 | document | `pcam:hasAttestationDocument`, `core:hasAgentRole`, `core:AgentRole`, `core:hasRole` `pcam:IssuerRole` / `pcam:DistributorRole`, `core:hasAgent` (any number per document) | VMVS (distributors) + fixture |
 | CQp4.3 | stage | `aop:hasSupportService`, `aop:SupportService`, `aop:hasServiceType` `pcam:DocumentIssuanceService` | VMVS + fixture |
 | CQp5.1 | stage | `pcam:hasIntangiblePractice`, `arco:IntangibleCulturalProperty` | fixture |
 | CQp5.2 | stage | `a-dd:hasCommunicationMedium`, `a-dd:CommunicationMedium`, `core:hasType`, `a-dd:CommunicationMediumType` | fixture |
@@ -47,5 +47,5 @@ From a path to its stages the profile follows AoP: `aop:Path` `route:hasRoute` `
 
 ## Known limitations and backlog for 1.1
 
-- **Issuer per document (CQp4.2).** The issuer role (`core:hasAgentRole` with `pcam:IssuerRole`) is attached to the path, as in the CQ document, not to each `pcam:AttestationDocument`. When a path has several documents issued by different bodies, the profile cannot say which body issues which document. Deferred to version 1.1 (author's decision, 2026-11-30).
+- ~~Issuer per document (CQp4.2).~~ Solved in 1.1: issuers and distributors are stated on each `pcam:AttestationDocument` (`docs/xd-iterations.md`, iteration 4.1).
 - **Recurrence and continuity of intangible practices.** Two CQs deferred to a later version (author's decision, 2026-11-30).

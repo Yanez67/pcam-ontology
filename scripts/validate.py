@@ -29,7 +29,7 @@ SHAPES = ROOT / "shapes" / "pcam-shapes.ttl"
 DATA = [ROOT / "instance-data" / "vmvs" / "vmvs.ttl", ROOT / "tests" / "fixtures" / "cq-fixture.ttl"]
 CQ_DIR = ROOT / "tests" / "cq"
 INVALID = ROOT / "tests" / "fixtures" / "invalid-fixture.ttl"
-EXPECTED_INVALID_VIOLATIONS = 4
+EXPECTED_INVALID_VIOLATIONS = 6
 
 PCAM = Namespace("https://w3id.org/pcam/")
 PCAM_ONTOLOGY = rdflib.URIRef("https://w3id.org/pcam")

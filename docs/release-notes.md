@@ -1,3 +1,13 @@
+# pcam 1.1.0 (in preparation)
+
+Minor release. Not tagged yet.
+
+- **CQp4.2 revised**: "Quali enti emettono, e quali distribuiscono, ciascun documento che attesta la partecipazione al cammino?" Issuing and distributing agents are stated on each `pcam:AttestationDocument` through `core:hasAgentRole`, any number per document, instead of on the path.
+- New individual `pcam:DistributorRole` (`ro:Role`). `pcam:IssuerRole` comment updated. No new class or property; `pcam:hasAttestationDocument` unchanged; nothing deprecated.
+- SHACL: agent roles of a document are validated; each `core:AgentRole` holds exactly one `core:hasRole`; a warning flags issuer or distributor roles still stated on a path.
+- Migration from 1.0: move each `core:hasAgentRole` with `pcam:IssuerRole` from the `aop:Path` to the `pcam:AttestationDocument` it concerns.
+- Version IRI `https://w3id.org/pcam/1.1.0`, prior version `https://w3id.org/pcam/1.0.1`.
+
 # pcam 1.0.1
 
 Patch release: ontology metadata only. No class, property, individual or axiom changes from 1.0, so data and queries written for 1.0 are unaffected.
