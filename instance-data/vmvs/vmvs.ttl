@@ -63,15 +63,62 @@ pcam:voltoSanto
     a cis:CulturalEntity ;
     rdfs:label "Volto Santo"@it .
 
-# --- CQp4.1 / CQp4.3: attestation documents and issuance service -------
+# --- CQp4.1 / CQp4.2 / CQp4.3: attestation documents, their agents and
+#     issuance service. CQp4.2 source: https://www.viamatildica.it/credenziale/
+#     (read 2026-12-01). The page names where the documents are handed out,
+#     not which body issues them: no issuer is stated here.
 pcam:credenzialeVMVS
     a pcam:AttestationDocument ;
-    l0:name "Credenziale della Via Matildica del Volto Santo"@it .
+    l0:name "Credenziale della Via Matildica del Volto Santo"@it ;
+    core:hasAgentRole pcam:credenzialeVMVSDistributorMantova ,
+                      pcam:credenzialeVMVSDistributorGuastalla ,
+                      pcam:credenzialeVMVSDistributorReggioEmilia .
 
 pcam:testimoniumVMVS
     a pcam:AttestationDocument ;
     l0:name "Testimonium"@it ;
-    l0:description "Attestato di pellegrinaggio finale rilasciato a Lucca."@it .
+    l0:description "Attestato di pellegrinaggio finale rilasciato a Lucca."@it ;
+    core:hasAgentRole pcam:testimoniumVMVSDistributorLucca .
+
+pcam:credenzialeVMVSDistributorMantova
+    a core:AgentRole ;
+    core:hasRole pcam:DistributorRole ;
+    core:hasAgent pcam:infopointMantova ;
+    dcterms:source <https://www.viamatildica.it/credenziale/> .
+
+pcam:credenzialeVMVSDistributorGuastalla
+    a core:AgentRole ;
+    core:hasRole pcam:DistributorRole ;
+    core:hasAgent pcam:ufficioTuristicoGuastalla ;
+    dcterms:source <https://www.viamatildica.it/credenziale/> .
+
+pcam:credenzialeVMVSDistributorReggioEmilia
+    a core:AgentRole ;
+    core:hasRole pcam:DistributorRole ;
+    core:hasAgent pcam:ufficioTuristicoReggioEmilia ;
+    dcterms:source <https://www.viamatildica.it/credenziale/> .
+
+pcam:testimoniumVMVSDistributorLucca
+    a core:AgentRole ;
+    core:hasRole pcam:DistributorRole ;
+    core:hasAgent pcam:ospitaleSanMartinoGiacomoLucca ;
+    dcterms:source <https://www.viamatildica.it/credenziale/> .
+
+pcam:infopointMantova
+    a core:Agent ;
+    rdfs:label "Infopoint di Mantova"@it .
+
+pcam:ufficioTuristicoGuastalla
+    a core:Agent ;
+    rdfs:label "Ufficio informazione e accoglienza turistica di Guastalla"@it .
+
+pcam:ufficioTuristicoReggioEmilia
+    a core:Agent ;
+    rdfs:label "Ufficio informazione e accoglienza turistica di Reggio Emilia"@it .
+
+pcam:ospitaleSanMartinoGiacomoLucca
+    a core:Agent ;
+    rdfs:label "Ospitale di San Martino e Giacomo, Lucca"@it .
 
 pcam:luccaTestimoniumService
     a aop:SupportService ;
