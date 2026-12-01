@@ -25,6 +25,9 @@ OUT = ROOT / "instance-data" / "vmvs" / "vmvs-tracks.ttl"
 TOLERANCE = 0.0001
 DECIMALS = 5
 BASE = "https://www.viamatildica.it/wp-content/uploads/gpx/"
+RIGHTS = ("Derived from the GPX tracks of the Associazione Via Matildica del Volto Santo "
+          "(www.viamatildica.it), used under CC BY as confirmed by the profile author on 2026-12-01; "
+          "the source site states no licence.")
 
 # Main walking pathway, stages 1-11, as linked from https://www.viamatildica.it/tappa/<nn>/
 WALKING = [
@@ -94,6 +97,7 @@ pcam:vmvsMainPathwayTrack
     rdfs:comment "Main walking pathway, stages 1-11, one line per stage. Simplified from the official GPX tracks (Douglas-Peucker, tolerance {TOLERANCE} degrees)."@en ;
     dcterms:source {sources(WALKING)} ;
     dcterms:rightsHolder "Associazione Via Matildica del Volto Santo" ;
+    dcterms:rights "{RIGHTS}"@en ;
     geo:asWKT "{walking}"^^geo:wktLiteral .
 
 pcam:vmvsCyclingPathway geo:hasGeometry pcam:vmvsCyclingPathwayTrack .
@@ -103,6 +107,7 @@ pcam:vmvsCyclingPathwayTrack
     rdfs:comment "Cycle-touring route (Cicloturismo). Simplified from the official GPX track (Douglas-Peucker, tolerance {TOLERANCE} degrees)."@en ;
     dcterms:source {sources(CYCLING)} ;
     dcterms:rightsHolder "Associazione Via Matildica del Volto Santo" ;
+    dcterms:rights "{RIGHTS}"@en ;
     geo:asWKT "{cycling}"^^geo:wktLiteral .
 ''', encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size} bytes)")
