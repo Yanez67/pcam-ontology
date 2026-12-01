@@ -1,0 +1,178 @@
+@prefix pcam:    <https://w3id.org/pcam/> .
+@prefix aop:     <https://w3id.org/italia/onto/AtlasOfPaths/> .
+@prefix l0:      <https://w3id.org/italia/onto/l0/> .
+@prefix ro:      <https://w3id.org/italia/onto/RO/> .
+@prefix cis:     <http://dati.beniculturali.it/cis/> .
+@prefix arco:    <https://w3id.org/arco/ontology/arco/> .
+@prefix a-cd:    <https://w3id.org/arco/ontology/context-description/> .
+@prefix a-dd:    <https://w3id.org/arco/ontology/denotative-description/> .
+@prefix schema:  <https://schema.org/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+
+# =====================================================================
+#  pcam: application profile for the cultural heritage of walking routes
+#  Source of truth. RDF/XML and JSON-LD are derived by tooling.
+# =====================================================================
+
+<https://w3id.org/pcam>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/pcam/1.0> ;
+    owl:versionInfo "1.0-draft" ;
+    owl:imports <https://w3id.org/italia/onto/AtlasOfPaths> ,
+                <https://w3id.org/arco/ontology/arco> ,
+                <https://w3id.org/italia/onto/RO> ,
+                <https://w3id.org/italia/onto/TI> ;
+    rdfs:label "pcam: application profile for the cultural heritage of walking routes"@en ,
+               "pcam: profilo applicativo per il patrimonio culturale dei cammini"@it ;
+    rdfs:comment "Application profile that extends the Atlas of Paths ontology (OntoPiA) with patterns reused from ArCo, so that a walking route can be described as a cultural entity: its designations, the cultural entities and intangible practices met at its stages, its mediation devices, its attestation documents and its institutional recognition. Version 1.0 answers the 17 competency questions CQp1.1-CQp6.4."@en ,
+                 "Profilo applicativo che estende l'ontologia Atlas of Paths (OntoPiA) con pattern riusati da ArCo, così che un cammino possa essere descritto come entità culturale: denominazioni, entità culturali e pratiche immateriali incontrate nelle tappe, dispositivi di mediazione, documenti di attestazione e riconoscimento istituzionale. La versione 1.0 risponde alle 17 competency question CQp1.1-CQp6.4."@it ;
+    dcterms:creator "Andrea Viani" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    vann:preferredNamespacePrefix "pcam" ;
+    vann:preferredNamespaceUri "https://w3id.org/pcam/" .
+
+# ---------------------------------------------------------------------
+#  Annotation property
+# ---------------------------------------------------------------------
+
+pcam:competencyQuestion
+    a owl:AnnotationProperty ;
+    rdfs:label "competency question"@en , "competency question"@it ;
+    rdfs:comment "Identifier of the competency question of the profile that the annotated term contributes to answer (e.g. \"CQp4.1\")."@en ,
+                 "Identificativo della competency question del profilo alla cui risposta il termine annotato contribuisce (es. \"CQp4.1\")."@it ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+# ---------------------------------------------------------------------
+#  Declaration of the external class used as range (OWL 2 DL typing
+#  only; no axiom of schema.org is copied or redefined)
+# ---------------------------------------------------------------------
+
+schema:Audience a owl:Class .
+
+# ---------------------------------------------------------------------
+#  Classes
+# ---------------------------------------------------------------------
+
+pcam:AttestationDocument
+    a owl:Class ;
+    rdfs:subClassOf l0:Object ;
+    rdfs:label "Attestation document"@en , "Documento di attestazione"@it ;
+    rdfs:comment "A document issued to a walker that attests their progressive or completed participation in a walking route, such as a pilgrim credential stamped along the stages or a final certificate of completion."@en ,
+                 "Documento rilasciato al camminatore che attesta la sua partecipazione progressiva o completa a un cammino, come una credenziale timbrata lungo le tappe o un attestato finale di percorrenza."@it ;
+    pcam:competencyQuestion "CQp4.1" , "CQp4.2" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:MediationDevice
+    a owl:Class ;
+    rdfs:subClassOf l0:Object ;
+    rdfs:label "Mediation device"@en , "Dispositivo di mediazione"@it ;
+    rdfs:comment "An editorial product, dedicated application, audiovisual production or other durable artefact through which the cultural content of a walking route is interpreted and communicated to a public."@en ,
+                 "Prodotto editoriale, applicazione dedicata, produzione audiovisiva o altro manufatto durevole attraverso cui il contenuto culturale di un cammino viene interpretato e comunicato a un pubblico."@it ;
+    pcam:competencyQuestion "CQp3.1" , "CQp3.2" , "CQp3.3" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+# ---------------------------------------------------------------------
+#  Object properties
+# ---------------------------------------------------------------------
+
+pcam:hasAttestationDocument
+    a owl:ObjectProperty ;
+    rdfs:domain aop:Path ;
+    rdfs:range pcam:AttestationDocument ;
+    rdfs:label "has attestation document"@en , "ha documento di attestazione"@it ;
+    rdfs:comment "Relates a path to a document that attests a walker's participation in it."@en ,
+                 "Collega un cammino a un documento che attesta la partecipazione del camminatore al cammino."@it ;
+    pcam:competencyQuestion "CQp4.1" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:hasMediationDevice
+    a owl:ObjectProperty ;
+    rdfs:domain aop:Path ;
+    rdfs:range pcam:MediationDevice ;
+    rdfs:label "has mediation device"@en , "ha dispositivo di mediazione"@it ;
+    rdfs:comment "Relates a path to a device that mediates its cultural content. Introduced because a-dd:hasCommunicationMedium has domain cis:CulturalEntity and describes how an intangible property is transmitted, not how a path is interpreted for its publics."@en ,
+                 "Collega un cammino a un dispositivo che ne media il contenuto culturale. Introdotta perché a-dd:hasCommunicationMedium ha dominio cis:CulturalEntity e descrive la modalità di trasmissione di un bene immateriale, non l'interpretazione di un cammino per i suoi pubblici."@it ;
+    pcam:competencyQuestion "CQp3.1" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:hasTargetAudience
+    a owl:ObjectProperty ;
+    rdfs:domain pcam:MediationDevice ;
+    rdfs:range schema:Audience ;
+    rdfs:label "has target audience"@en , "ha pubblico destinatario"@it ;
+    rdfs:comment "Relates a mediation device to the audience it is intended for. The range reuses schema:Audience from the external schema.org vocabulary."@en ,
+                 "Collega un dispositivo di mediazione al pubblico a cui è destinato. Il range riusa schema:Audience dal vocabolario esterno schema.org."@it ;
+    pcam:competencyQuestion "CQp3.3" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:hasRelatedCulturalEntity
+    a owl:ObjectProperty ;
+    rdfs:domain aop:PathStage ;
+    rdfs:range cis:CulturalEntity ;
+    rdfs:label "has related cultural entity"@en , "ha entità culturale correlata"@it ;
+    rdfs:comment "Relates a path stage to a cultural entity associated with it. Unlike aop:hasNearbyPointOfInterest, whose range poi:PointOfInterest carries no heritage semantics, the range cis:CulturalEntity gives access to ArCo descriptions such as protective measures."@en ,
+                 "Collega una tappa a un'entità culturale a essa associata. A differenza di aop:hasNearbyPointOfInterest, il cui range poi:PointOfInterest è privo di semantica patrimoniale, il range cis:CulturalEntity dà accesso alle descrizioni ArCo, come i provvedimenti di tutela."@it ;
+    pcam:competencyQuestion "CQp2.1" , "CQp2.2" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:hasIntangiblePractice
+    a owl:ObjectProperty ;
+    rdfs:domain aop:PathStage ;
+    rdfs:range arco:IntangibleCulturalProperty ;
+    rdfs:label "has intangible practice"@en , "ha pratica immateriale"@it ;
+    rdfs:comment "Relates a path stage to an intangible cultural heritage practice localised there."@en ,
+                 "Collega una tappa a una pratica di patrimonio immateriale localizzata presso di essa."@it ;
+    pcam:competencyQuestion "CQp5.1" , "CQp5.2" , "CQp5.3" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+# ---------------------------------------------------------------------
+#  Controlled-vocabulary individuals (reusable for any route)
+# ---------------------------------------------------------------------
+
+pcam:Acronym
+    a owl:NamedIndividual , a-cd:DesignationType ;
+    rdfs:label "Acronym"@en , "Acronimo"@it ;
+    rdfs:comment "Designation type for a designation formed from the initial letters of the words of another designation."@en ,
+                 "Tipo di denominazione formata dalle iniziali delle parole di un'altra denominazione."@it ;
+    pcam:competencyQuestion "CQp1.2" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:CulturalRoute
+    a owl:NamedIndividual , a-dd:CulturalPropertyType ;
+    rdfs:label "Cultural route"@en , "Cammino culturale"@it ;
+    rdfs:comment "Type of cultural entity for a walking route described as a unitary cultural entity, independently of its legal recognition status."@en ,
+                 "Tipo di entità culturale per un cammino descritto come entità culturale unitaria, indipendentemente dal suo stato di riconoscimento giuridico."@it ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:IssuerRole
+    a owl:NamedIndividual , ro:Role ;
+    l0:name "Issuer"@en , "Ente emittente"@it ;
+    rdfs:label "Issuer"@en , "Ente emittente"@it ;
+    rdfs:comment "Role held by an agent that issues the attestation documents of a walking route."@en ,
+                 "Ruolo dell'agente che emette i documenti di attestazione di un cammino."@it ;
+    pcam:competencyQuestion "CQp4.2" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:ProducerRole
+    a owl:NamedIndividual , ro:Role ;
+    l0:name "Producer"@en , "Produttore"@it ;
+    rdfs:label "Producer"@en , "Produttore"@it ;
+    rdfs:comment "Role held by an agent that produces a mediation device."@en ,
+                 "Ruolo dell'agente che produce un dispositivo di mediazione."@it ;
+    pcam:competencyQuestion "CQp3.2" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .
+
+pcam:DocumentIssuanceService
+    a owl:NamedIndividual , aop:ServiceType ;
+    rdfs:label "Document issuance service"@en , "Servizio di rilascio documenti"@it ;
+    rdfs:comment "Type of walker support service that issues or validates an attestation document."@en ,
+                 "Tipo di servizio di supporto al camminatore che rilascia o convalida un documento di attestazione."@it ;
+    pcam:competencyQuestion "CQp4.3" ;
+    rdfs:isDefinedBy <https://w3id.org/pcam> .

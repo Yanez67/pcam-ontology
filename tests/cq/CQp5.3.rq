@@ -1,0 +1,25 @@
+# CQp5.3
+# IT: A quale tipo di occasione sono legate le pratiche di patrimonio immateriale localizzate lungo le tappe?
+# EN: Which type of occasion are the intangible heritage practices localised along the stages linked to?
+PREFIX pcam:  <https://w3id.org/pcam/>
+PREFIX aop:   <https://w3id.org/italia/onto/AtlasOfPaths/>
+PREFIX route: <https://w3id.org/italia/onto/Route/>
+PREFIX l0:    <https://w3id.org/italia/onto/l0/>
+PREFIX ti:    <https://w3id.org/italia/onto/TI/>
+PREFIX cis:   <http://dati.beniculturali.it/cis/>
+PREFIX core:  <https://w3id.org/arco/ontology/core/>
+PREFIX arco:  <https://w3id.org/arco/ontology/arco/>
+PREFIX a-cd:  <https://w3id.org/arco/ontology/context-description/>
+PREFIX a-dd:  <https://w3id.org/arco/ontology/denotative-description/>
+PREFIX schema: <https://schema.org/>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?path ?practice ?occasionClass ?occasionType WHERE {
+  ?path a aop:Path .
+  ?path route:hasRoute/l0:hasMember ?stage .
+  ?stage pcam:hasIntangiblePractice ?practice .
+  ?practice a-cd:hasCircumstance ?occasion .
+  ?occasion a ?occasionClass .
+  ?occasionClass rdfs:subClassOf a-cd:Circumstance .
+  OPTIONAL { ?occasion core:hasType ?occasionType }
+}

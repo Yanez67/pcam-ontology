@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Maps owl:imports IRIs to local files so that Protégé and the validation script
+     load the import closure without w3id.org. Older version IRIs (e.g. CLV/1.0, context-description/1.3)
+     that some modules still declare are mapped to the current official release. -->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:1.0:catalog">
+    <group id="Folder Repository, directory=, recursive=false, Auto-Update=false, version=2" prefer="public" xml:base="">
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/arco" uri="imports/arco-arco.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/arco/2.0" uri="imports/arco-arco.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/core" uri="imports/arco-core.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/core/2.0" uri="imports/arco-core.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/catalogue" uri="imports/arco-catalogue.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/catalogue/2.0" uri="imports/arco-catalogue.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/context-description" uri="imports/arco-context-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/context-description/2.0" uri="imports/arco-context-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/context-description/1.3" uri="imports/arco-context-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/denotative-description" uri="imports/arco-denotative-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/denotative-description/2.0" uri="imports/arco-denotative-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/denotative-description/1.3" uri="imports/arco-denotative-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/location" uri="imports/arco-location.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/location/2.0" uri="imports/arco-location.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/cultural-event" uri="imports/arco-cultural-event.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/cultural-event/2.0" uri="imports/arco-cultural-event.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/clothing-description" uri="imports/arco-clothing-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/clothing-description/0.1" uri="imports/arco-clothing-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/construction-description" uri="imports/arco-construction-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/construction-description/1.0" uri="imports/arco-construction-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/musical-instrument" uri="imports/arco-musical-instrument.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/musical-instrument/1.0" uri="imports/arco-musical-instrument.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/natural-specimen-description" uri="imports/arco-natural-specimen-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/arco/ontology/natural-specimen-description/1.0" uri="imports/arco-natural-specimen-description.owl"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/AtlasOfPaths" uri="imports/AtlasOfPaths.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/AtlasOfPaths/0.3" uri="imports/AtlasOfPaths.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/Route" uri="imports/Route.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/Route/0.2" uri="imports/Route.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/l0" uri="imports/l0.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/l0/0.8" uri="imports/l0.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/RO" uri="imports/RO.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/RO/0.3" uri="imports/RO.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/TI" uri="imports/TI.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/TI/0.8" uri="imports/TI.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/CLV" uri="imports/CLV.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/CLV/2.0" uri="imports/CLV.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/CLV/1.0" uri="imports/CLV.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/POI" uri="imports/POI.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/POI/0.3" uri="imports/POI.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/SM" uri="imports/SM.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/SM/0.7" uri="imports/SM.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/MU" uri="imports/MU.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/MU/0.4" uri="imports/MU.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/AccessCondition" uri="imports/AccessCondition.rdf"/>
+        <uri id="pcam import" name="https://w3id.org/italia/onto/AccessCondition/0.1" uri="imports/AccessCondition.rdf"/>
+    </group>
+</catalog>
