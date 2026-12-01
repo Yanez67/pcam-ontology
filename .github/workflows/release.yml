@@ -1,12 +1,13 @@
 name: release
 
-# On a version tag (v1.0.0, ...), validates the profile and creates a GitHub
-# release with every serialisation, the merged file, the shapes and the
-# case-study data.
+# When a release is published on GitHub (e.g. v1.0.0, created from the web
+# interface), validates the profile at that tag and attaches every
+# serialisation, the merged file, the shapes and the case-study data. If the
+# release description is empty, it is filled from docs/release-notes.md.
 
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -32,11 +33,14 @@ jobs:
         run: |
           python3 scripts/build.py dist --merged
           cp shapes/pcam-shapes.ttl instance-data/vmvs/vmvs.ttl dist/
-          (cd dist && zip -q "pcam-${GITHUB_REF_NAME}.zip" *)
+          (cd dist && zip -q "pcam-${{ github.event.release.tag_name }}.zip" *)
           ls -l dist
-      - name: Create release
+      - name: Attach files to the release
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          BODY: ${{ github.event.release.body }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/* \
-            --title "pcam $GITHUB_REF_NAME" \
-            --notes-file docs/release-notes.md \
-            --verify-tag
+          gh release upload "$TAG" dist/* --clobber
+          if [ -z "$BODY" ]; then
+            gh release edit "$TAG" --notes-file docs/release-notes.md
+          fi
