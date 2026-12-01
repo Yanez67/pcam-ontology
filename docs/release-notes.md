@@ -1,14 +1,37 @@
-# pcam 1.1.0 (in preparation)
+# pcam 1.1.0
 
-Minor release. Not tagged yet.
+Minor release (2026-12-01). Adds 11 competency questions (28 in total) and a second case study. Data and queries written for 1.0 keep working, except for the CQp4.2 migration below. Nothing is deprecated.
 
-- **CQp4.2 revised**: "Quali enti emettono, e quali distribuiscono, ciascun documento che attesta la partecipazione al cammino?" Issuing and distributing agents are stated on each `pcam:AttestationDocument` through `core:hasAgentRole`, any number per document, instead of on the path.
-- New individual `pcam:DistributorRole` (`ro:Role`). `pcam:IssuerRole` comment updated. No new class or property; `pcam:hasAttestationDocument` unchanged; nothing deprecated.
-- SHACL: agent roles of a document are validated; each `core:AgentRole` holds exactly one `core:hasRole`; a warning flags issuer or distributor roles still stated on a path.
-- Migration from 1.0: move each `core:hasAgentRole` with `pcam:IssuerRole` from the `aop:Path` to the `pcam:AttestationDocument` it concerns.
-- **New CQp4.4**: "Attraverso quali canali si può ottenere ciascun documento che attesta la partecipazione al cammino?" Reuses CPSV-AP_IT (`cpsv:Service`, `cpsv:producesOutput`, `cpsv:hasChannel`, `cpsv:Channel`, `cpsv:hasChannelType`) and the OntoPiA channel vocabulary. New import: `https://w3id.org/italia/onto/CPSV` (with COV and Language). No new `pcam:` term.
-- **New CQp8.1–CQp8.7** (thematic routes of any kind: meeting paths, theme, loops, old towns, heritage by type, historical events, length and duration). No new `pcam:` term; reuse of `aop:hasTheme`, `aop:encountersPath`, `route:crosses`, `route:routelLength`, `route:hasEstimatedDuration`, `core:EventOrSituationInTime`, `core:involves`, `a-loc:OldTown` and ArCo heritage classes. Second case study: Sentiero dei disertori (Istoreco; track from Progetto MEMO, CC BY 4.0). `aop:encountersPathStage` is not used because of an AoP property-chain defect (`docs/cq-coverage.md`).
-- Version IRI `https://w3id.org/pcam/1.1.0`, prior version `https://w3id.org/pcam/1.0.1`.
+**Scope.** The profile now describes routes of any kind (devotional, historical, archaeological, artistic) as `aop:Path` individuals with the same TBox. The Via Matildica del Volto Santo remains the primary case study; the Sentiero dei disertori (Istoreco "Sentieri Partigiani" network, Appennino reggiano) is the second.
+
+**New `pcam:` terms** (no new class):
+
+- `pcam:DistributorRole` (individual of `ro:Role`), CQp4.2.
+- `pcam:maxDetourDistance` (datatype property, `aop:PathPlan` → `xsd:decimal`, metres), CQp7.1, CQp7.2.
+- `pcam:hasMobileCoverage` (object property, `aop:PathStage` → `l0:Characteristic`) with the individuals `pcam:FullMobileCoverage`, `pcam:PartialMobileCoverage`, `pcam:NoMobileCoverage`, CQp7.3.
+- `pcam:FirstAidPost` (individual of `poi:PointOfInterestCategory`, `skos:broader` the OntoPiA category `cat_8_publicservice`), CQp7.2, CQp7.3.
+
+**Competency questions.**
+
+- **CQp4.2 revised**: "Quali enti emettono, e quali distribuiscono, ciascun documento che attesta la partecipazione al cammino?" Issuing and distributing agents are stated on each `pcam:AttestationDocument` through `core:hasAgentRole`, any number per document. `pcam:IssuerRole` comment updated; `pcam:hasAttestationDocument` unchanged.
+- **New CQp4.4**: channels through which a document is obtained. Reuses CPSV-AP_IT (`cpsv:Service`, `cpsv:producesOutput`, `cpsv:hasChannel`, `cpsv:Channel`, `cpsv:hasChannelType`) and the OntoPiA channel vocabulary. New import `https://w3id.org/italia/onto/CPSV` (with COV and Language).
+- **New CQp7.1–CQp7.3**: points of interest within a detour distance of the track per travelling method, first-aid posts, mobile coverage per stage. The buffer is computed at query time with GeoSPARQL (external reuse: `geo:hasGeometry`, `geo:asWKT` on `aop:Pathway` and on `clv:Geometry`); tests run with Apache Jena GeoSPARQL.
+- **New CQp8.1–CQp8.7**: thematic routes (meeting paths, theme, loops, old towns, heritage by type, historical events at the route's places, length and duration). Reuse of `aop:hasTheme`, `aop:encountersPath`, `route:crosses`, `route:routelLength`, `route:hasEstimatedDuration`, `core:EventOrSituationInTime`, `core:involves`, `a-loc:OldTown` and ArCo heritage classes.
+
+**Case-study data.**
+
+- VMVS: twelve stops (`route:numberOfStages` 12), walking variants 4B–5B, 7B, 8B (`route:hasAltRoute`), cycling pathway, track geometries simplified from the official GPX tracks (CC BY, confirmed by the author).
+- Sentiero dei disertori: `instance-data/disertori/`, loop track from Progetto MEMO (ANPI), CC BY 4.0.
+
+**SHACL.** New shapes for agent roles on documents (with a warning for issuer or distributor roles still on a path), channels, path plans, point and track geometries, events and durations.
+
+**Migration from 1.0.** Move each `core:hasAgentRole` with `pcam:IssuerRole` from the `aop:Path` to the `pcam:AttestationDocument` it concerns.
+
+**Metadata.** Version IRI `https://w3id.org/pcam/1.1.0`, prior version `https://w3id.org/pcam/1.0.1`. `bibo:doi` and `dcterms:bibliographicCitation` now give the Zenodo concept DOI 10.5281/zenodo.24713628, which resolves to the latest version, instead of the DOI of release 1.0.0. New `CITATION.cff` (author, license, concept DOI) for GitHub and Zenodo.
+
+**Known upstream issues, not blocking** (`docs/validation-notes.md`): seven unsatisfiable ArCo classes (unchanged from 1.0); `clv:Geometry` coordinate cardinality; `l0:hasLastMember` domain and range inverted; property chain of `aop:encountersPath` (so `aop:encountersPathStage` is not used); `l0:name` declared as annotation property in the OntoPiA Language module, new in the import closure through CPSV.
+
+Validation, checklist of section 3 on the diff from 1.0.0 and OOPS! scan: `docs/validation-notes.md`.
 
 # pcam 1.0.1
 
