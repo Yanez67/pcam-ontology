@@ -1,11 +1,14 @@
 # pcam-ontology
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24713629.svg)](https://doi.org/10.5281/zenodo.24713629)
+
 OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns reused from ArCo, to describe the cultural heritage of Italian walking routes. Case study: Via Matildica del Volto Santo (Mantova–Lucca).
 
 - Namespace: `https://w3id.org/pcam/` (prefix `pcam:`)
 - Ontology IRI: `https://w3id.org/pcam` — version IRI `https://w3id.org/pcam/1.0`
 - Status: 1.0 (released 2026-12-01). Covers 17 competency questions (CQp1.1–CQp6.4)
 - License: [CC BY 4.0](License)
+- DOI (release 1.0.0): [10.5281/zenodo.24713629](https://doi.org/10.5281/zenodo.24713629)
 
 ## Repository layout
 
@@ -61,3 +64,7 @@ python3 scripts/validate.py
 ```
 
 The script checks Turtle well-formedness, the annotation and namespace policies, consistency with HermiT on the full import closure, SHACL conformance of the VMVS data and of the test fixture, and runs the CQ SPARQL tests. The same script runs in GitHub Actions on every push and pull request. Seven ArCo classes are unsatisfiable upstream; see [docs/validation-notes.md](docs/validation-notes.md).
+
+## How to cite
+
+Viani, A. (2026). *pcam: application profile for the cultural heritage of walking routes* (Version 1.0.0) [Ontology]. Zenodo. https://doi.org/10.5281/zenodo.24713629
