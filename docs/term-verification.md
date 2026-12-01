@@ -147,3 +147,16 @@ Local file compared with the current online release (OntoPiA `latest`, ArCo `mas
 | `arco:HistoricOrArtisticProperty` | Arco_arco.txt | AGREE | owl:Class ⊑ arco:MovableCulturalProperty |
 
 Searched and not found in ArCo or OntoPiA (local and online): a property relating a place or a route to an event it commemorates ("commemor": no match; `l0:hasTopic` and `a-cd:hasSubject` have range `l0:Topic` and `a-cd:Subject`); a term for "città d'arte"; an OntoPiA unit vocabulary usable with `mu:hasMeasurementUnit` (not verified).
+
+## Release 1.1.0 re-verification (2026-12-01)
+
+Before tagging 1.1.0 the whole set was checked again mechanically (`docs/validation-notes.md`, release 1.1.0): the 24 import files are byte-identical to the current online releases; all 108 ArCo, OntoPiA and `cis:` IRIs used in the repository are declared in the import closure and none is deprecated; their signatures agree with the local snapshot, except that the CPSV terms are online only (above) and `l0:name` is also declared `owl:AnnotationProperty` in the OntoPiA Language module (upstream defect, new in the closure through CPSV). The eight controlled-vocabulary IRIs exist in the current vocabulary files.
+
+| Term | Source | Status | Signature |
+|---|---|---|---|
+| `geo:hasGeometry` | OGC GeoSPARQL 1.0 vocabulary, copy bundled in jena-geosparql 5.6.0 | external reuse, verified in that file | owl:ObjectProperty; rdfs:domain geo:Feature; rdfs:range geo:Geometry |
+| `geo:asWKT` | same | as above | owl:DatatypeProperty; rdfs:subPropertyOf geo:hasSerialization; rdfs:domain geo:Geometry; rdfs:range geo:wktLiteral |
+| `geo:Geometry` | same | as above | owl:Class; rdfs:subClassOf geo:SpatialObject; owl:disjointWith geo:Feature |
+| `geo:wktLiteral` | same | as above | rdfs:Datatype |
+
+opengis.net itself is still not reachable from the validation environment; `uom:metre` is not verified against an OGC file (it is resolved by Jena's unit registry in the tests).

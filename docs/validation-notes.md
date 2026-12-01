@@ -74,3 +74,63 @@ Run by the author on `https://w3id.org/pcam` (release 1.0), overall score 74%. P
 `dcterms:issued` was not in the 1.0 header at all: it was left out when the header was written, not misread by FOOPS!. The `bibo:` terms were checked in the BIBO release file (`bibo.owl`, structureddynamics/Bibliographic-Ontology-BIBO): `bibo:doi` is a datatype property, `bibo:status` an object property with range `bibo:DocumentStatus`, and `bibo:status/published` an individual of that class. In pcam they are used only as ontology annotations; no axiom about them is added.
 
 The version IRI is `https://w3id.org/pcam/1.0.1`, not 1.1, because the change is a metadata-only patch and 1.1 is reserved for the backlog in `docs/cq-coverage.md`. The w3id.org rules of release 1.0 accepted only major.minor version IRIs, so `w3id/pcam/.htaccess` now also accepts major.minor.patch; until that update is merged on perma-id/w3id.org, `https://w3id.org/pcam/1.0.1` does not resolve.
+
+## Release 1.1.0 (2026-12-01)
+
+Validation of the release candidate (branch for 1.1.0, from `main` after pull request 11), required by section 11 of the project instructions before tagging.
+
+**`scripts/validate.py`: all checks passed.**
+
+| Step | Result |
+| --- | --- |
+| 1. Turtle well-formedness | every `.ttl` file parses |
+| 2. Annotation policy | every `pcam:` term has `rdfs:label` and `rdfs:comment` (en, it) and `rdfs:isDefinedBy`; every class and property is linked to a CQ |
+| 3. Namespace policy | no term created or axiomatised outside `pcam:` |
+| 4. HermiT | ontology + import closure (24 modules, CPSV, COV and Language included) + VMVS and Disertori data + fixture: consistent; 7 unsatisfiable classes, all ArCo, the same as in 1.0; 0 in `pcam:` |
+| 5. SHACL | `vmvs.ttl`, `vmvs-tracks.ttl`, `disertori.ttl`, `disertori-track.ttl`, `cq-fixture.ttl` conform; `invalid-fixture.ttl` rejected with the expected 13 violations |
+| 6. SPARQL | 25 CQ tests pass (CQp1.1–CQp6.4, CQp4.4, CQp8.1–CQp8.7) |
+| 7. GeoSPARQL | 3 CQ tests pass (CQp7.1–CQp7.3, Apache Jena GeoSPARQL 5.6.0) |
+
+**Imports equal to the online releases.** The 24 files in `ontology/latest/imports/` were compared byte by byte with the files downloaded on 2026-12-01 from the URLs in `scripts/update_imports.py` (ArCo `master`, OntoPiA `latest`): all identical. The reasoner, SHACL and CQ results therefore hold for the current online versions.
+
+**Reused terms.** All 108 ArCo, OntoPiA and `cis:` IRIs used in `pcam.ttl`, the shapes, the case-study data and fixtures, and the CQ queries are declared in the import closure, and none is `owl:deprecated`. Their logical signature (`rdf:type`, `rdfs:subClassOf`, `rdfs:domain`, `rdfs:range`, `rdfs:subPropertyOf`, `owl:inverseOf`, `owl:disjointWith`, `owl:equivalentClass`, `owl:deprecated`; blank nodes excluded) agrees with the local snapshot in the project folder for every term the snapshot contains. Two differences:
+
+- The seven CPSV terms (CQp4.4) are not in the snapshot; they were verified online only (`docs/term-verification.md`).
+- `l0:name` is a datatype property in the snapshot and in `l0.rdf`, but `Language.rdf` (OntoPiA Language module, imported by CPSV, new in 1.1) also declares it `owl:AnnotationProperty`. A property cannot be both a data property and an annotation property in OWL 2 DL, so the import closure is outside OWL 2 DL on this point. This is an upstream defect: HermiT reports the closure consistent, and the profile uses `l0:name` only as in 1.0 (with literals on individuals). Not blocking; to be reported to OntoPiA together with the other defects below.
+
+The eight OntoPiA controlled-vocabulary IRIs used (channel `011`, `0121`, `023`, `025`; POI categories `cat_3_food`, `cat_6_travel`, `cat_7_geographical`, `cat_8_publicservice`) exist in the current vocabulary files on GitHub (`channel.rdf`, `poi-category-classification.ttl`), read 2026-12-01.
+
+**GeoSPARQL.** opengis.net is not reachable from the validation environment. The terms were checked in the OGC GeoSPARQL 1.0 vocabulary file bundled with Apache Jena GeoSPARQL 5.6.0 (`schema/geosparql_vocab_all_v1_0_1_updated.rdf`): `geo:hasGeometry` (object property, domain `geo:Feature`, range `geo:Geometry`), `geo:asWKT` (datatype property, domain `geo:Geometry`, range `geo:wktLiteral`), `geo:Geometry` (class ⊑ `geo:SpatialObject`, disjoint with `geo:Feature`), `geo:wktLiteral` (datatype). Consequence of the domain: every `aop:Pathway` with a track is a `geo:Feature`, and every `clv:Geometry` with `geo:asWKT` is a `geo:Geometry`. HermiT run on the same closure plus this vocabulary: consistent, the same 7 unsatisfiable ArCo classes, so no individual is both a feature and a geometry. GeoSPARQL remains external reuse and is not imported. `uom:metre` is resolved by Jena's unit registry in the CQp7.x tests.
+
+**Known upstream defects, annotated and not blocking:** the seven unsatisfiable ArCo classes above; `clv:Geometry` coordinate cardinality (`docs/cq-coverage.md`, CQp7.x); `l0:hasLastMember` with domain and range inverted (`docs/term-verification.md`); the property chain of `aop:encountersPath` (`docs/cq-coverage.md`, CQp8.x); `l0:name` as annotation property in `Language.rdf`.
+
+### OOPS! scan of `pcam.ttl` (1.1.0)
+
+Run on 2026-12-01 through the OOPS! REST service (`https://oops.linkeddata.es/rest`) on an RDF/XML serialisation of `ontology/latest/pcam.ttl` 1.1.0 with the `owl:imports` statements removed (with the imports, the web form did not return a result within ten minutes). This is the scan of the profile itself that the 1.0 notes left to be run. No critical pitfall.
+
+| Pitfall | Cases | Level | Assessment |
+| --- | --- | --- | --- |
+| P08 Missing annotations | 2 | Minor | `l0:Object` and `schema:Audience`: external classes that `pcam.ttl` only references or types (`schema:Audience` as `owl:Class`, by design). Their annotations are in OntoPiA and on schema.org. No `pcam:` term. |
+| P10 Missing disjointness | ontology-wide | Important | Not applied, for the reason given in the 1.0 scan above (an artefact can be both an attestation document and a mediation device). |
+| P13 Inverse relationships not explicitly declared | 6 | Minor | `pcam:hasMediationDevice`, `pcam:hasRelatedCulturalEntity`, `pcam:hasIntangiblePractice`, `pcam:hasMobileCoverage`, `pcam:hasTargetAudience`, `pcam:hasAttestationDocument`. Not added: no CQ needs the inverse direction (SPARQL traverses a property in both directions), and section 5 of the project instructions allows a new `pcam:` property only when necessary. |
+| P34 Untyped class | 12 | Important | `aop:Path`, `aop:PathStage`, `aop:PathPlan`, `aop:ServiceType`, `cis:CulturalEntity`, `a-dd:CulturalPropertyType`, `a-cd:DesignationType`, `arco:IntangibleCulturalProperty`, `poi:PointOfInterestCategory`, `l0:Object`, `l0:Characteristic`, `ro:Role`. All are declared `owl:Class` in the imported modules; they appear untyped only because the scanned file had no imports. `pcam.ttl` does not redeclare external classes (namespace policy, step 3 of `scripts/validate.py`). |
+
+No IRI under `https://w3id.org/pcam/` is flagged except in P13.
+
+### Checklist of section 3 on the diff 1.0.0..1.1.0
+
+Scope: `pcam.ttl`, `pcam-shapes.ttl`, the case-study data, the fixtures and the CQ queries changed since tag `v1.0.0`. The checklists recorded per change in `docs/cq-coverage.md` and `docs/xd-iterations.md` were re-run on the whole diff.
+
+**A — Subclass direction.** No `rdfs:subClassOf` axiom was added to `pcam.ttl`. New typings of `pcam:` individuals: `pcam:DistributorRole` a `ro:Role`; `pcam:FirstAidPost` a `poi:PointOfInterestCategory` (`skos:broader` `cat_8_publicservice`, whose vocabulary concepts have the same typing); `pcam:FullMobileCoverage`, `pcam:PartialMobileCoverage`, `pcam:NoMobileCoverage` a `l0:Characteristic`. Each holds for the individual without exceptions.
+
+**B — Domain and range.** `pcam:maxDetourDistance`: `aop:PathPlan` → `xsd:decimal`; `pcam:hasMobileCoverage`: `aop:PathStage` → `l0:Characteristic`. Arc direction plan → distance and stage → level; both classes read in `AOP.txt` and `OntoPA_l0.txt` and in the online releases. Reused properties are used in their declared direction: `core:hasAgentRole` from the document (domain `owl:Thing`), `cpsv:producesOutput` and `cpsv:hasChannel` from the service, `aop:hasTheme` from the path, `route:crosses` from the route (`aop:Pathway`, not `aop:Path`, which is disjoint with `route:Route`), `route:hasEstimatedDuration` from a `route:TripPlan`, `core:involves` from the event.
+
+**C — Universal quantifiers.** "A document may have any number of issuers/distributors": no cardinality on `core:hasAgentRole` in the shapes. "A stage declares at most one coverage level": `sh:maxCount 1`, a profile constraint, defensible for any stage since the levels are defined for the whole stage. "An agent role holds exactly one role": `sh:maxCount 1` on `core:hasRole` for every `core:AgentRole` in the data; it constrains data published with the profile, not ArCo, and an agent with two roles is stated with two agent roles.
+
+**D — Universal assertions in OWL.** The only new OWL axioms are the two domains and two ranges in B. Every subject of `pcam:maxDetourDistance` is inferred to be an `aop:PathPlan`, every subject of `pcam:hasMobileCoverage` an `aop:PathStage`: both properties are defined for those classes only. The GeoSPARQL domain `geo:Feature` (not asserted by `pcam:`) was checked with HermiT as above.
+
+**E — Consistency across occurrences.** Version `1.1.0` and version IRI `https://w3id.org/pcam/1.1.0` agree in `pcam.ttl`, `README.md`, `CITATION.cff` and `docs/release-notes.md`; the 28 CQs in the ontology comment match the queries in `tests/` and `docs/cq-coverage.md`. The `pcam:` terms in the README table match `pcam.ttl`. The concept DOI is the same in the ontology header, README and `CITATION.cff`.
+
+**F — Unverified terms.** None among ArCo and OntoPiA terms. External reuse, flagged as such: `schema:Audience` (1.0), GeoSPARQL (checked in the OGC file bundled with Jena, not on opengis.net), `uom:metre`.
+
+Result: no uncertain item. The release can be tagged.
