@@ -119,7 +119,7 @@ pcsh:PathStageShape
         sh:class cis:CulturalEntity
     ] , [
         sh:path pcam:hasIntangiblePractice ;
-        sh:class arco:IntangibleCulturalProperty ;
+        sh:class cis:CulturalEntity ;
         sh:node pcsh:IntangiblePracticeShape
     ] , [
         sh:path aop:hasSupportService ;

@@ -141,10 +141,10 @@ pcam:hasRelatedCulturalEntity
 pcam:hasIntangiblePractice
     a owl:ObjectProperty ;
     rdfs:domain aop:PathStage ;
-    rdfs:range arco:IntangibleCulturalProperty ;
+    rdfs:range cis:CulturalEntity ;
     rdfs:label "has intangible practice"@en , "ha pratica immateriale"@it ;
-    rdfs:comment "Relates a path stage to an intangible cultural heritage practice localised there."@en ,
-                 "Collega una tappa a una pratica di patrimonio immateriale localizzata presso di essa."@it ;
+    rdfs:comment "Relates a path stage to an intangible cultural heritage practice localised there. The range cis:CulturalEntity does not entail recognition as part of the national cultural heritage: a practice formally recognised as such can also be typed arco:IntangibleCulturalProperty, which is a subclass of arco:CulturalProperty and therefore of cis:CulturalEntity."@en ,
+                 "Collega una tappa a una pratica di patrimonio immateriale localizzata presso di essa. Il range cis:CulturalEntity non comporta il riconoscimento come parte del patrimonio culturale nazionale: una pratica riconosciuta formalmente come tale può essere tipizzata anche arco:IntangibleCulturalProperty, sottoclasse di arco:CulturalProperty e quindi di cis:CulturalEntity."@it ;
     pcam:competencyQuestion "CQp5.1" , "CQp5.2" , "CQp5.3" ;
     rdfs:isDefinedBy <https://w3id.org/pcam> .
 

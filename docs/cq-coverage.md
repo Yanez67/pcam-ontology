@@ -15,7 +15,7 @@ Source: `CQ pcam profile.docx`. Each CQ has a SPARQL test in `tests/cq/<CQ>.rq`;
 | CQp4.2 | document | `pcam:hasAttestationDocument`, `core:hasAgentRole`, `core:AgentRole`, `core:hasRole` `pcam:IssuerRole` / `pcam:DistributorRole`, `core:hasAgent` (any number per document) | VMVS (distributors) + fixture |
 | CQp4.3 | stage | `aop:hasSupportService`, `aop:SupportService`, `aop:hasServiceType` `pcam:DocumentIssuanceService` | VMVS + fixture |
 | CQp4.4 | document | `cpsv:producesOutput`, `cpsv:Service`, `cpsv:hasChannel`, `cpsv:Channel`, `cpsv:hasChannelType` (OntoPiA channel vocabulary) | VMVS + fixture |
-| CQp5.1 | stage | `pcam:hasIntangiblePractice`, `arco:IntangibleCulturalProperty` | fixture |
+| CQp5.1 | stage | `pcam:hasIntangiblePractice`, `cis:CulturalEntity` (optionally `arco:IntangibleCulturalProperty` for recognised practices) | fixture |
 | CQp5.2 | stage | `a-dd:hasCommunicationMedium`, `a-dd:CommunicationMedium`, `core:hasType`, `a-dd:CommunicationMediumType` | fixture |
 | CQp5.3 | stage | `a-cd:hasCircumstance`, subclasses of `a-cd:Circumstance`, `core:hasType` `a-cd:CircumstanceType` | fixture |
 | CQp6.1 | recognition | `core:hasClassificationInTime`, `core:ClassificationInTime`, `core:involvesAgent` | fixture |
@@ -43,7 +43,7 @@ From a path to its stages the profile follows AoP: `aop:Path` `route:hasRoute` `
 
 **C — Universal quantifiers.** Comments avoid universal claims beyond the axioms. `pcam:CulturalRoute` is stated "independently of legal recognition status".
 
-**D — Universal assertions in OWL.** `pcam:hasIntangiblePractice` has range `arco:IntangibleCulturalProperty ⊑ arco:CulturalProperty`, whose definition is a heritage *recognised* as part of national heritage. Every practice linked by this property is therefore inferred to be a recognised cultural property. This follows the anchoring in the CQ document; see open question 1. No `rdfs:subClassOf` is asserted between external classes; `aop:Path` is not made a subclass of `cis:CulturalEntity` (the VMVS individual is typed explicitly, and `a-dd:hasCulturalPropertyType` has domain `cis:CulturalEntity`).
+**D — Universal assertions in OWL.** `pcam:hasIntangiblePractice` has range `cis:CulturalEntity` (since 1.2; in 1.0 and 1.1 the range was `arco:IntangibleCulturalProperty ⊑ arco:CulturalProperty`, whose definition is a heritage *recognised* as part of national heritage, so every linked practice was inferred to be a recognised cultural property). Every practice linked by this property is inferred to be a `cis:CulturalEntity`, the same class the profile uses for the route independently of legal recognition; the inference was already entailed by CQp5.2, since `a-dd:hasCommunicationMedium` has domain `cis:CulturalEntity`. Recognised practices can be typed `arco:IntangibleCulturalProperty` explicitly. No `rdfs:subClassOf` is asserted between external classes; `aop:Path` is not made a subclass of `cis:CulturalEntity` (the VMVS individual is typed explicitly, and `a-dd:hasCulturalPropertyType` has domain `cis:CulturalEntity`).
 
 **E — Consistency across occurrences.** The same domains and ranges are used in `pcam.ttl`, the SHACL shapes, the SPARQL tests, the README and this document.
 
@@ -52,12 +52,13 @@ From a path to its stages the profile follows AoP: `aop:Path` `route:hasRoute` `
 ## Decisions taken with the author (2026-11-30)
 
 1. **Number of CQs.** The CQ document lists 17 CQs (CQp1.1–CQp6.4). The two CQs on recurrence and continuity of intangible practices (`pcam:hasRecurrencePattern`, `pcam:continuityStatus`, still "da confermare") are deferred to a later version. Profile 1.0 covers 17 CQp; 1.1.0 adds CQp4.4, CQp7.1–CQp7.3 and CQp8.1–CQp8.7 and revises CQp4.2, for 28 CQp in total (2026-12-01).
-2. **Intangible practices.** CQp5.1 is anchored on `arco:IntangibleCulturalProperty`, as in the CQ document. `pcam:IntangiblePractice`, `pcam:IntangiblePracticeType`, `pcam:CraftPractice`, `pcam:RitualPractice` and `pcam:PerformativePractice` are not created.
+2. **Intangible practices.** CQp5.1 was anchored on `arco:IntangibleCulturalProperty`, as in the CQ document; since 1.2 the range of `pcam:hasIntangiblePractice` is `cis:CulturalEntity` (author's decision, 2026-12-02, see `docs/xd-iterations.md`, iteration 5). `pcam:IntangiblePractice`, `pcam:IntangiblePracticeType`, `pcam:CraftPractice`, `pcam:RitualPractice` and `pcam:PerformativePractice` are not created.
 3. **Mediation devices.** `pcam:MediationDevice ⊑ l0:Object` is kept: event-like mediation (e.g. guided walks) is out of scope.
 4. **Roles and relationship types.** `pcam:ProducerRole` (individual of `ro:Role`) is added for CQp3.2. The `a-cd:RelationshipType` individuals (`pcam:PhysicalProximity`, `pcam:HistoricalContinuity`, `pcam:DevotionalFunction`, `pcam:CommunityMemory`) are left out of 1.0, since no CQ uses them.
 
 ## Known limitations and backlog after 1.1
 
+- ~~Range of `pcam:hasIntangiblePractice` entails recognised heritage status.~~ Solved in 1.2: range `cis:CulturalEntity`.
 - ~~Issuer per document (CQp4.2).~~ Solved in 1.1: issuers and distributors are stated on each `pcam:AttestationDocument` (`docs/xd-iterations.md`, iteration 4.1).
 - **Recurrence and continuity of intangible practices.** Two CQs deferred to a later version (author's decision, 2026-11-30).
 

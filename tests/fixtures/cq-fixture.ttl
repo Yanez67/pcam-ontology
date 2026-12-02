@@ -55,7 +55,8 @@ ex:testStageA a aop:PathStage ; l0:name "Test stage A" ;
     pcam:hasRelatedCulturalEntity ex:testChurch ;
     pcam:hasIntangiblePractice ex:testFestival .
 ex:testStageB a aop:PathStage ; l0:name "Test stage B" ;
-    aop:hasSupportService ex:testIssuanceService .
+    aop:hasSupportService ex:testIssuanceService ;
+    pcam:hasIntangiblePractice ex:testCommemoration .
 
 # CQp2.1 / CQp2.2
 ex:testChurch a cis:CulturalEntity ; rdfs:label "Test church" ;
@@ -98,6 +99,9 @@ ex:testFestival a arco:IntangibleCulturalProperty ; rdfs:label "Test festival" ;
     a-cd:hasCircumstance ex:testFestivalOccasion .
 ex:testFestivalMedium a a-dd:CommunicationMedium ; core:hasType a-dd:SingingCommunication .
 ex:testFestivalOccasion a a-cd:YearCycleCircumstance ; core:hasType a-cd:ReligiousCircumstance .
+#  A practice not formally recognised as heritage: typed only cis:CulturalEntity
+#  (range of pcam:hasIntangiblePractice since 1.2), never inferred arco:CulturalProperty.
+ex:testCommemoration a cis:CulturalEntity ; rdfs:label "Test local commemoration" .
 
 # CQp6.1 - CQp6.4
 ex:testRecognition a core:ClassificationInTime ;
