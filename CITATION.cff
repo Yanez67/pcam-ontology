@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this ontology, please cite it as below."
+title: "pcam: application profile for the cultural heritage of walking routes"
+abstract: >-
+  OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with
+  patterns reused from ArCo, to describe the cultural heritage of Italian
+  walking routes of any kind (devotional, historical, archaeological,
+  artistic).
+authors:
+  - family-names: Viani
+    given-names: Andrea
+type: dataset
+license: CC-BY-4.0
+doi: 10.5281/zenodo.24713628
+url: "https://w3id.org/pcam"
+repository-code: "https://github.com/a-viani/pcam-ontology"
+version: 1.1.0
+date-released: 2026-12-01
+keywords:
+  - ontology
+  - OWL
+  - application profile
+  - Linked Open Data
+  - cultural heritage
+  - cultural routes
+  - Atlas of Paths
+  - ArCo
+  - OntoPiA

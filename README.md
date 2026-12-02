@@ -1,14 +1,14 @@
 # pcam-ontology
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24713629.svg)](https://doi.org/10.5281/zenodo.24713629)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24713628.svg)](https://doi.org/10.5281/zenodo.24713628)
 
-OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns reused from ArCo, to describe the cultural heritage of Italian walking routes. Case study: Via Matildica del Volto Santo (Mantova–Lucca).
+OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns reused from ArCo, to describe the cultural heritage of Italian walking routes of any kind (devotional, historical, archaeological, artistic). Case studies: Via Matildica del Volto Santo (Mantova–Lucca, primary) and Sentiero dei disertori (Istoreco partisan trail, Appennino reggiano).
 
 - Namespace: `https://w3id.org/pcam/` (prefix `pcam:`)
-- Ontology IRI: `https://w3id.org/pcam` — version IRI `https://w3id.org/pcam/1.0.1` (prior version `https://w3id.org/pcam/1.0`)
-- Status: 1.0.1 (released 2026-12-01; metadata-only patch of 1.0). Covers 17 competency questions (CQp1.1–CQp6.4)
+- Ontology IRI: `https://w3id.org/pcam` — version IRI `https://w3id.org/pcam/1.1.0` (prior version `https://w3id.org/pcam/1.0.1`)
+- Status: 1.1.0 (released 2026-12-01). Covers 28 competency questions (CQp1.1–CQp6.4, CQp4.4, CQp7.1–CQp7.3, CQp8.1–CQp8.7); see [docs/release-notes.md](docs/release-notes.md)
 - License: [CC BY 4.0](License)
-- DOI (release 1.0.0): [10.5281/zenodo.24713629](https://doi.org/10.5281/zenodo.24713629)
+- DOI (all versions): [10.5281/zenodo.24713628](https://doi.org/10.5281/zenodo.24713628). Release 1.0.0: [10.5281/zenodo.24713629](https://doi.org/10.5281/zenodo.24713629); release 1.0.1: [10.5281/zenodo.24717311](https://doi.org/10.5281/zenodo.24717311)
 
 ## Repository layout
 
@@ -75,4 +75,6 @@ The script checks Turtle well-formedness, the annotation and namespace policies,
 
 ## How to cite
 
-Viani, A. (2026). *pcam: application profile for the cultural heritage of walking routes* (Version 1.0.0) [Ontology]. Zenodo. https://doi.org/10.5281/zenodo.24713629
+Viani, A. (2026). *pcam: application profile for the cultural heritage of walking routes* (Version 1.1.0) [Ontology]. Zenodo. https://doi.org/10.5281/zenodo.24713628
+
+The DOI above always resolves to the latest version; each release also has its own DOI on Zenodo. Citation metadata for GitHub and Zenodo are in [CITATION.cff](CITATION.cff).
