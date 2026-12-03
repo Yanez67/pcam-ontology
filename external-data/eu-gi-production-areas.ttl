@@ -14,9 +14,10 @@
 #  External data, not part of the pcam: profile (CQp9.x).
 # =====================================================================
 
-# Selection of PDO/PGI food products whose production area includes
+# Selection of PDO/PGI food and wine products whose production area includes
 # municipalities crossed by the case-study pathways. Area read in the
-# single document published in the Official Journal (dcterms:source);
+# single document published in the Official Journal or, where none is
+# published, in the production specification (dcterms:source);
 # a whole-province area is expanded to the municipalities of 1 January 2026.
 
 pcam:EuGeographicalIndications
@@ -30,7 +31,7 @@ pcam:giErbazzoneReggiano
     skos:prefLabel "Erbazzone Reggiano"@it ;
     skos:notation "EUGI00000020316" ;
     dcterms:identifier "PGI-IT-03258" ;
-    dcterms:type "PGI" ;
+    dcterms:type "PGI" , "FOOD" ;
     dcterms:source <http://data.europa.eu/eli/C/2025/5627/oj> ;
     rdfs:comment "Production area: whole territory of the province of Reggio Emilia (OJ C/2025/5627, single document, section 5; registered by Implementing Regulation (EU) 2026/736)."@en ;
     clv:hasSpatialCoverage <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035001-(1948-01-01)> ,
@@ -82,7 +83,7 @@ pcam:giParmigianoReggiano
     skos:prefLabel "Parmigiano Reggiano"@it ;
     skos:notation "EUGI00000012998" ;
     dcterms:identifier "PDO-IT-0016" ;
-    dcterms:type "PDO" ;
+    dcterms:type "PDO" , "FOOD" ;
     dcterms:source <https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=uriserv:OJ.C_.2023.202.01.0053.01.ITA> ;
     rdfs:comment "Production area: provinces of Parma, Reggio nell'Emilia and Modena, plus Bologna left of the Reno and Mantova right of the Po (OJ C 202, 9.6.2023); the Bologna and Mantova parts are not encoded because they cover only part of a province."@en ;
     clv:hasSpatialCoverage <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/034001-(1948-01-01)> ,
@@ -225,7 +226,7 @@ pcam:giLucca
     skos:prefLabel "Lucca"@it ;
     skos:notation "EUGI00000013510" ;
     dcterms:identifier "PDO-IT-0199" ;
-    dcterms:type "PDO" ;
+    dcterms:type "PDO" , "FOOD" ;
     dcterms:source <http://data.europa.eu/eli/C/2026/1694/oj> ;
     rdfs:comment "Production area: listed municipalities (OJ C/2026/1694, approved standard amendment PDO-IT-0199-AM01, section 5)."@en ;
     clv:hasSpatialCoverage <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046001-(1948-01-01)> ,
@@ -254,7 +255,7 @@ pcam:giFarinaDiNeccioDellaGarfagnana
     skos:prefLabel "Farina di Neccio della Garfagnana"@it ;
     skos:notation "EUGI00000013507" ;
     dcterms:identifier "PDO-IT-0196" ;
-    dcterms:type "PDO" ;
+    dcterms:type "PDO" , "FOOD" ;
     dcterms:source <http://data.europa.eu/eli/C/2026/2430/oj> ;
     rdfs:comment "Production area: listed municipalities of the province of Lucca (OJ C/2026/2430, approved standard amendment PDO-IT-0196-AM02, section 5)."@en ;
     clv:hasSpatialCoverage <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046002-(1948-01-01)> ,
@@ -276,3 +277,100 @@ pcam:giFarinaDiNeccioDellaGarfagnana
         <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046035-(1948-01-01)> ,
         <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046036-(2014-01-01)> ,
         <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046037-(2015-01-01)> .
+
+pcam:giReggiano
+    a skos:Concept ;
+    skos:inScheme pcam:EuGeographicalIndications ;
+    skos:prefLabel "Reggiano"@it ;
+    skos:notation "EUGI00000004503" ;
+    dcterms:identifier "PDO-IT-A0351" ;
+    dcterms:type "PDO" , "WINE" ;
+    dcterms:source <http://data.europa.eu/eli/C/2025/2734/oj> ;
+    rdfs:comment "Production area: DOC; whole territory of the 35 municipalities listed for the Lambrusco type, which corresponds to the whole denomination area (OJ C/2025/2734, single document, section 6)."@en ;
+    clv:hasSpatialCoverage <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035001-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035002-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035003-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035004-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035005-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035006-(1992-01-30)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035008-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035009-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035010-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035011-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035012-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035014-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035015-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035017-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035018-(1991-06-18)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035020-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035021-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035022-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035023-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035024-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035027-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035028-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035029-(1992-01-30)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035030-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035032-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035033-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035034-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035035-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035036-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035037-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035038-(1955-09-28)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035039-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035040-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035043-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035044-(1948-01-01)> .
+
+pcam:giColliDiScandianoEDiCanossa
+    a skos:Concept ;
+    skos:inScheme pcam:EuGeographicalIndications ;
+    skos:prefLabel "Colli di Scandiano e di Canossa"@it ;
+    skos:notation "EUGI00000004361" ;
+    dcterms:identifier "PDO-IT-A0305" ;
+    dcterms:type "PDO" , "WINE" ;
+    dcterms:source <http://data.europa.eu/eli/C/2025/2422/oj> ;
+    rdfs:comment "Production area: DOC; whole territory of Albinea, Quattro Castella, Bibbiano, Montecchio, San Polo d'Enza, Canossa, Vezzano sul Crostolo, Viano, Scandiano, Castellarano, Casalgrande; part of Reggio nell'Emilia, Casina, Sant'Ilario d'Enza, Cavriago (OJ C/2025/2422, single document, section 6)."@en ;
+    clv:hasSpatialCoverage <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035001-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035004-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035012-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035013-(1956-11-10)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035014-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035017-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035018-(1991-06-18)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035027-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035030-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035033-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035038-(1955-09-28)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035039-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035040-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035043-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/035044-(1948-01-01)> .
+
+pcam:giCollineLucchesi
+    a skos:Concept ;
+    skos:inScheme pcam:EuGeographicalIndications ;
+    skos:prefLabel "Colline Lucchesi"@it ;
+    skos:notation "EUGI00000006447" ;
+    dcterms:identifier "PDO-IT-A1387" ;
+    dcterms:type "PDO" , "WINE" ;
+    dcterms:source <https://aisitalia.it/Disciplinari/Toscana/DOC/Colline%20Lucchesi.pdf> ;
+    rdfs:comment "Production area: DOC; the area extends over (part of) the territories of Lucca, Capannori and Porcari, delimited by a boundary line (production specification, article 3, as amended by DM 7.3.2014; copy published by AIS, the official MASAF file is a 7z archive not read; the eAmbrosia record has no OJ publication)."@en ;
+    clv:hasSpatialCoverage <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046007-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046017-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046026-(1948-01-01)> .
+
+pcam:giMontecarlo
+    a skos:Concept ;
+    skos:inScheme pcam:EuGeographicalIndications ;
+    skos:prefLabel "Montecarlo"@it ;
+    skos:notation "EUGI00000006003" ;
+    dcterms:identifier "PDO-IT-A1421" ;
+    dcterms:type "PDO" , "WINE" ;
+    dcterms:source <https://aisitalia.it/Disciplinari/Toscana/DOC/Montecarlo.pdf> ;
+    rdfs:comment "Production area: DOC; part of the territories of Montecarlo, Altopascio, Capannori and Porcari (production specification, article 3, as amended by DM 7.3.2014; copy published by AIS, the official MASAF file is a 7z archive not read; the eAmbrosia record has no OJ publication)."@en ;
+    clv:hasSpatialCoverage <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046001-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046007-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046021-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046026-(1948-01-01)> .

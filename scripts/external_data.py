@@ -116,9 +116,10 @@ def products(iris, geojson):
         by_prov.setdefault(p["prov_istat_code"], []).append(p["com_istat_code"])
     rows = list(csv.DictReader(open(CSV / "eu-gi-production-areas.csv", encoding="utf-8")))
     out = header("Production areas of EU geographical indications (eAmbrosia, EUR-Lex)",
-                 "# Selection of PDO/PGI food products whose production area includes\n"
+                 "# Selection of PDO/PGI food and wine products whose production area includes\n"
                  "# municipalities crossed by the case-study pathways. Area read in the\n"
-                 "# single document published in the Official Journal (dcterms:source);\n"
+                 "# single document published in the Official Journal or, where none is\n"
+                 "# published, in the production specification (dcterms:source);\n"
                  "# a whole-province area is expanded to the municipalities of 1 January 2026.")
     out += ["pcam:EuGeographicalIndications", "    a skos:ConceptScheme ;",
             '    rdfs:label "EU geographical indications (selection)"@en , "Indicazioni geografiche UE (selezione)"@it ;',
@@ -134,7 +135,7 @@ def products(iris, geojson):
         local = "gi" + "".join(w.capitalize() for w in r["name"].replace("'", " ").split())
         out += [f"pcam:{local}", "    a skos:Concept ;", "    skos:inScheme pcam:EuGeographicalIndications ;",
                 f"    skos:prefLabel {lit(r['name'])}@it ;", f'    skos:notation "{r["giIdentifier"]}" ;',
-                f'    dcterms:identifier "{r["fileNumber"]}" ;', f'    dcterms:type "{r["giType"]}" ;',
+                f'    dcterms:identifier "{r["fileNumber"]}" ;', f'    dcterms:type "{r["giType"]}" , "{r["productType"]}" ;',
                 f"    dcterms:source <{r['source_uri']}> ;",
                 f"    rdfs:comment {lit('Production area: ' + r['area_note'] + '.')}@en ;",
                 "    clv:hasSpatialCoverage " + " ,\n        ".join(f"<{iris[c]}>" for c in sorted(set(codes))) + " .", ""]
