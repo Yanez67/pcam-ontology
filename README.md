@@ -39,7 +39,7 @@ The profile reuses AoP, ArCo and OntoPiA terms by IRI and import. It creates in 
 | `pcam:hasMediationDevice` | object property, `aop:Path` → `pcam:MediationDevice` | CQp3.1 |
 | `pcam:hasTargetAudience` | object property, `pcam:MediationDevice` → `schema:Audience` (external) | CQp3.3 |
 | `pcam:hasRelatedCulturalEntity` | object property, `aop:PathStage` → `cis:CulturalEntity` | CQp2.1, CQp2.2 |
-| `pcam:hasIntangiblePractice` | object property, `aop:PathStage` → `arco:IntangibleCulturalProperty` | CQp5.1–CQp5.3 |
+| `pcam:hasIntangiblePractice` | object property, `aop:PathStage` → `cis:CulturalEntity` | CQp5.1–CQp5.3 |
 | `pcam:Acronym` | individual of `a-cd:DesignationType` | CQp1.2 |
 | `pcam:CulturalRoute` | individual of `a-dd:CulturalPropertyType` | — |
 | `pcam:IssuerRole`, `pcam:DistributorRole`, `pcam:ProducerRole` | individuals of `ro:Role` | CQp4.2, CQp3.2 |

@@ -215,6 +215,11 @@
    "ex:testPath",
    "ex:testStageA",
    "ex:testFestival"
+  ],
+  [
+   "ex:testPath",
+   "ex:testStageB",
+   "ex:testCommemoration"
   ]
  ],
  "CQp5.2": [

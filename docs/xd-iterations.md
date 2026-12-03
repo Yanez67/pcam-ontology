@@ -240,22 +240,24 @@ ex:inPerson a cpsv:Channel ; cpsv:hasChannelType channel:011 .
 - CQp5.3 A quale tipo di occasione sono legate le pratiche di patrimonio immateriale localizzate lungo le tappe?
 
 **Reused pattern.**
-- `arco:IntangibleCulturalProperty`.
+- `cis:CulturalEntity` as range (since 1.2; `arco:IntangibleCulturalProperty` in 1.0 and 1.1, still usable as explicit type for recognised practices).
 - `a-dd:hasCommunicationMedium` → `a-dd:CommunicationMedium`, typed with `core:hasType` and `a-dd:CommunicationMediumType`. The denotative-description module declares Classification and Description-and-Situation ODPs as templates.
 - `a-cd:hasCircumstance` (⊑ `core:hasEventOrSituationInTime`, so Time-Indexed Situation) → `a-cd:Circumstance`, its eight disjoint subclasses, and `a-cd:CircumstanceType`.
 
 **Choice.** `aop:PathTheme` (individuals `Religious`, `Cultural`) labels the path as a whole and cannot model specific practices. Discarded on 2026-11-30 by the author: the `pcam:IntangiblePractice` / `pcam:IntangiblePracticeType` vocabulary, in favour of reuse. Consequence (checklist D): the range `arco:IntangibleCulturalProperty` makes every linked practice a cultural property in ArCo's sense. Recurrence and continuity of practices are deferred to a later version.
 
+**Revision 1.2 (2026-12-02, author's decision).** The range becomes `cis:CulturalEntity`. Reason: checklist D. With `arco:IntangibleCulturalProperty` every practice linked to a stage, including commemorations or customs never formally recognised (e.g. along the Sentiero dei disertori), was inferred to be an `arco:CulturalProperty`, contradicting the choice of `cis:CulturalEntity` for the route. Alternative discarded: no range plus a SHACL constraint, because CQp5.2 already entails `cis:CulturalEntity` through the domain of `a-dd:hasCommunicationMedium`, so removing the range would not avoid the inference and would only make the axiom less explicit. Data valid under 1.1 stay valid (`arco:IntangibleCulturalProperty ⊑ arco:CulturalProperty ⊑ cis:CulturalEntity`). The fixture adds `ex:testCommemoration`, typed only `cis:CulturalEntity`; HermiT does not infer `arco:CulturalProperty` for it.
+
 **Fragment.**
 
 ```turtle
 pcam:hasIntangiblePractice a owl:ObjectProperty ;
-    rdfs:domain aop:PathStage ; rdfs:range arco:IntangibleCulturalProperty .
+    rdfs:domain aop:PathStage ; rdfs:range cis:CulturalEntity .
 ```
 
-**Unit tests.** `CQp5.1.rq`, `CQp5.2.rq`, `CQp5.3.rq`. Fixture: `ex:testFestival` with `a-dd:SingingCommunication` and an `a-cd:YearCycleCircumstance` of type `a-cd:ReligiousCircumstance`. SHACL: `pcsh:IntangiblePracticeShape`, `pcsh:CommunicationMediumShape`.
+**Unit tests.** `CQp5.1.rq`, `CQp5.2.rq`, `CQp5.3.rq`. Fixture: `ex:testFestival`, typed `arco:IntangibleCulturalProperty`, with `a-dd:SingingCommunication` and an `a-cd:YearCycleCircumstance` of type `a-cd:ReligiousCircumstance`; since 1.2 also `ex:testCommemoration`, typed only `cis:CulturalEntity` (CQp5.1). SHACL: `pcsh:IntangiblePracticeShape`, `pcsh:CommunicationMediumShape`.
 
-**Outcome.** Passed (1 row each, fixture only). Practices at VMVS stages are not encoded until the stage is confirmed on the route.
+**Outcome.** Passed (fixture only; CQp5.1 two rows since 1.2, CQp5.2 and CQp5.3 one row each). Practices at VMVS stages are not encoded until the stage is confirmed on the route.
 
 ---
 
