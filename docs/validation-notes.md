@@ -134,3 +134,45 @@ Scope: `pcam.ttl`, `pcam-shapes.ttl`, the case-study data, the fixtures and the 
 **F — Unverified terms.** None among ArCo and OntoPiA terms. External reuse, flagged as such: `schema:Audience` (1.0), GeoSPARQL (checked in the OGC file bundled with Jena, not on opengis.net), `uom:metre`.
 
 Result: no uncertain item. The release can be tagged.
+
+## Release 1.2.0 (2026-12-03)
+
+Validation of the release candidate (branch for 1.2.0, from `main` after pull requests 13 and 14), required by section 11 of the project instructions before tagging.
+
+**`scripts/validate.py`: all checks passed.**
+
+| Step | Result |
+| --- | --- |
+| 1. Turtle well-formedness | every `.ttl` file parses |
+| 2. Annotation policy | 20 `pcam:` terms checked: `rdfs:label` and `rdfs:comment` (en, it), `rdfs:isDefinedBy`, CQ links |
+| 3. Namespace policy | no term created or axiomatised outside `pcam:` |
+| 4. HermiT | ontology + import closure (24 modules) + VMVS and Disertori data + fixture: consistent; the same 7 unsatisfiable ArCo classes as in 1.1.0; 0 in `pcam:` |
+| 5. SHACL | `vmvs.ttl`, `vmvs-tracks.ttl`, `disertori.ttl`, `disertori-track.ttl`, `cq-fixture.ttl` conform; `invalid-fixture.ttl` rejected with the expected 13 violations |
+| 6. SPARQL | 25 CQ tests pass; CQp5.1 returns two rows (`ex:testFestival`, `ex:testCommemoration`) |
+| 7. GeoSPARQL | 3 CQ tests pass (CQp7.1–CQp7.3) |
+
+**Inference check for the changed range.** HermiT on the same closure, with one probe class per fixture practice (`owl:oneOf`), asked for all superclasses: `ex:testCommemoration` (typed only `cis:CulturalEntity`) → `cis:CulturalEntity`, `l0:Entity`, `owl:Thing`, no `arco:CulturalProperty`; `ex:testFestival` (typed `arco:IntangibleCulturalProperty`) → also `arco:CulturalProperty`. The range no longer entails recognised heritage status.
+
+**Imports equal to the online releases.** The 24 files in `ontology/latest/imports/` were compared byte by byte with the files downloaded on 2026-12-03 from the URLs in `scripts/update_imports.py`: all identical.
+
+**Reused terms.** No new external term. `cis:CulturalEntity` and `arco:IntangibleCulturalProperty`: signature and annotations identical in the local snapshot (`Arco_core.txt`, `Arco_arco.txt`) and in the online `core.owl` and `arco.owl` (2026-12-02). The official comment of `cis:CulturalEntity` states that the class "will never be directly instantiated"; this is an annotation, not an axiom, and the profile already instantiated the class directly for the route since 1.0.
+
+**OOPS!** Not re-run: oops.linkeddata.es is not reachable from the validation environment on 2026-12-03. The diff adds no term and no class; the only axiom change is a range to a class already used as range by `pcam:hasRelatedCulturalEntity`, so the 1.1.0 scan above applies, with `arco:IntangibleCulturalProperty` no longer referenced as a range in P34.
+
+### Checklist of section 3 on the diff 1.1.0..1.2.0
+
+Scope: `git diff 1.1.0` on `pcam.ttl`, `pcam-shapes.ttl`, the fixtures, the CQ expectations and the documentation.
+
+**A — Subclass direction.** No `rdfs:subClassOf` axiom added or changed. The fixture relies on `arco:IntangibleCulturalProperty ⊑ arco:CulturalProperty ⊑ cis:CulturalEntity` (verified locally and online), read as "every intangible cultural property is a cultural property, every cultural property is a cultural entity": holds by the ArCo axioms.
+
+**B — Domain and range.** `pcam:hasIntangiblePractice`: domain `aop:PathStage` (unchanged), range `cis:CulturalEntity`. Arc direction stage → practice. Range class read in `Arco_core.txt` and online `core.owl`.
+
+**C — Universal quantifiers.** The new comments say "does not entail recognition" and "a practice formally recognised … can also be typed": no universal claim beyond the axioms.
+
+**D — Universal assertions in OWL.** Every object of `pcam:hasIntangiblePractice` is inferred to be a `cis:CulturalEntity`, a generalisation of cultural heritage objects with no legal-recognition condition. The same inference already followed from the domain of `a-dd:hasCommunicationMedium` in CQp5.2. Defensible for any practice, recognised or not; checked with HermiT as above.
+
+**E — Consistency across occurrences.** Range `cis:CulturalEntity` in `pcam.ttl`, `pcam-shapes.ttl` (`sh:class`), `README.md`, `docs/cq-coverage.md`, `docs/xd-iterations.md` and `docs/release-notes.md`; remaining mentions of `arco:IntangibleCulturalProperty` are the optional explicit type (comments, fixture) and the history of 1.0–1.1. Version `1.2.0` and version IRI `https://w3id.org/pcam/1.2.0` agree in `pcam.ttl`, `README.md`, `CITATION.cff` and `docs/release-notes.md`; `dcterms:description` and `rdfs:comment` of the header do not contradict each other.
+
+**F — Unverified terms.** None added. External reuse unchanged (`schema:Audience`, GeoSPARQL, `uom:metre`).
+
+Result: no uncertain item. The release can be tagged once CI is green on the release pull request.

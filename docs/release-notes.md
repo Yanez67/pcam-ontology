@@ -1,3 +1,17 @@
+# pcam 1.2.0
+
+Minor release (2026-12-03). One change to an existing axiom; no term added or deprecated. Data written for 1.1 remain valid.
+
+**Changed.** Range of `pcam:hasIntangiblePractice`: `arco:IntangibleCulturalProperty` → `cis:CulturalEntity` (domain `aop:PathStage` unchanged). `arco:IntangibleCulturalProperty` is a subclass of `arco:CulturalProperty`, defined as a testimony recognised as part of the national cultural heritage; as a range it made every practice linked to a stage a recognised cultural property, including practices never formally recognised. The new range is the class the profile already uses for the route independently of legal recognition. Practices that are formally recognised can still be typed `arco:IntangibleCulturalProperty` explicitly (`arco:IntangibleCulturalProperty ⊑ arco:CulturalProperty ⊑ cis:CulturalEntity`). Labels unchanged; comments (en, it) updated. Rationale: `docs/xd-iterations.md`, iteration 5.
+
+**SHACL.** `pcsh:PathStageShape`: `sh:class cis:CulturalEntity` on `pcam:hasIntangiblePractice`.
+
+**Tests.** The fixture adds `ex:testCommemoration`, typed only `cis:CulturalEntity`; CQp5.1 now returns two rows. HermiT does not infer `arco:CulturalProperty` for it.
+
+**Metadata.** New `dcterms:description` (en, it) in the ontology header, for LOV. Version IRI `https://w3id.org/pcam/1.2.0`, prior version `https://w3id.org/pcam/1.1.0`, `dcterms:modified` 2026-12-03. README lists the DOI of release 1.1.0 (10.5281/zenodo.24748819).
+
+**Migration from 1.1.** None required.
+
 # pcam 1.1.0
 
 Minor release (2026-12-01). Adds 11 competency questions (28 in total) and a second case study. Data and queries written for 1.0 keep working, except for the CQp4.2 migration below. Nothing is deprecated.
