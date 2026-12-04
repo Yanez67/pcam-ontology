@@ -50,6 +50,10 @@ INNER = ("D", "E", "F")
 ISTAT_AI = "https://www.istat.it/it/archivio/273176"
 ISTAT_POP = "https://esploradati.istat.it/SDMXWS/rest/dataflow/IT1/22_289/latest"
 CC_BY = "<https://creativecommons.org/licenses/by/4.0/>"
+# AGROVOC (FAO) concept "designation of origin" (alt. labels include protected
+# designation of origin, DOP, DOC). No AGROVOC concept for protected
+# geographical indication was found, so PGI stays a literal.
+AGROVOC_TYPE = {"PDO": "<http://aims.fao.org/aos/agrovoc/c_34241>"}
 
 
 def lit(s):
@@ -135,7 +139,7 @@ def products(iris, geojson):
         local = "gi" + "".join(w.capitalize() for w in r["name"].replace("'", " ").split())
         out += [f"pcam:{local}", "    a skos:Concept ;", "    skos:inScheme pcam:EuGeographicalIndications ;",
                 f"    skos:prefLabel {lit(r['name'])}@it ;", f'    skos:notation "{r["giIdentifier"]}" ;',
-                f'    dcterms:identifier "{r["fileNumber"]}" ;', f'    dcterms:type "{r["giType"]}" , "{r["productType"]}" ;',
+                f'    dcterms:identifier "{r["fileNumber"]}" ;', f'    dcterms:type {AGROVOC_TYPE.get(r["giType"], lit(r["giType"]))} , "{r["productType"]}" ;',
                 f"    dcterms:source <{r['source_uri']}> ;",
                 f"    rdfs:comment {lit('Production area: ' + r['area_note'] + '.')}@en ;",
                 "    clv:hasSpatialCoverage " + " ,\n        ".join(f"<{iris[c]}>" for c in sorted(set(codes))) + " .", ""]

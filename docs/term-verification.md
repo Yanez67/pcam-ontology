@@ -178,3 +178,5 @@ OntoPiA terms: local file and current online release (raw.githubusercontent.com,
 | `qb:dataSet` | — | external reuse, verified | owl:ObjectProperty; rdfs:domain qb:Observation; rdfs:range qb:DataSet |
 | `sdmx-dimension:refArea`, `sdmx-dimension:refPeriod` | — | external reuse, verified | qb:DimensionProperty; no domain; rdfs:range rdfs:Resource |
 | `sdmx-measure:obsValue` | — | external reuse, verified | qb:MeasureProperty; no domain or range |
+| `dcterms:type` | — | external reuse, verified 2026-12-04 | rdf:Property, subproperty of dc:type; no range on the current DCMI term page; recommended practice is a controlled vocabulary |
+| AGROVOC `c_34241` | — | external reuse by IRI, verified 2026-12-04 | skos:Concept "designation of origin"@en, "Denominazione di origine"@it; alt. labels include protected designation of origin, DOP, DOC; used as `dcterms:type` of PDO concepts |
