@@ -374,3 +374,16 @@ pcam:giMontecarlo
         <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046007-(1948-01-01)> ,
         <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046021-(1948-01-01)> ,
         <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/046026-(1948-01-01)> .
+
+pcam:giLambruscoMantovano
+    a skos:Concept ;
+    skos:inScheme pcam:EuGeographicalIndications ;
+    skos:prefLabel "Lambrusco Mantovano"@it ;
+    skos:notation "EUGI00000005003" ;
+    dcterms:identifier "PDO-IT-A1073" ;
+    dcterms:type "PDO" , "WINE" ;
+    dcterms:source <https://aisitalia.it/Disciplinari/Lombardia/DOC/Lambrusco%20Mantovano.pdf> ;
+    rdfs:comment "Production area: DOC; partial coverage: the area has two sub-zones, Viadanese-Sabbionetano and Oltre Po Mantovano, delimited by roads, canals and the Po levee rather than by municipalities, and excludes unsuitable soils (production specification, article 3, as amended by DM 7.3.2014; copy published by AIS). Only the crossed municipalities of the Oltre Po Mantovano are linked, each for part of its territory (Motteggiana, San Benedetto Po, Suzzara); their inclusion is read from the boundary description, not from a list of municipalities."@en ;
+    clv:hasSpatialCoverage <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/020037-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/020055-(1948-01-01)> ,
+        <https://w3id.org/italia/controlled-vocabulary/territorial-classifications/cities/020065-(1948-01-01)> .
