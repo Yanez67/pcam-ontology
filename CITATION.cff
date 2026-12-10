@@ -14,8 +14,8 @@ license: CC-BY-4.0
 doi: 10.5281/zenodo.24713628
 url: "https://w3id.org/pcam"
 repository-code: "https://github.com/a-viani/pcam-ontology"
-version: 1.2.0
-date-released: 2026-12-03
+version: 1.3.0
+date-released: 2026-12-10
 keywords:
   - ontology
   - OWL

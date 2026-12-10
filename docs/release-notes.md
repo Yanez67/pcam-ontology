@@ -1,6 +1,6 @@
-# pcam 1.3.0 (unreleased)
+# pcam 1.3.0
 
-Minor release in preparation. Three competency questions withdrawn, four added, six terms deprecated, nothing added in `pcam:`. Data written for 1.2 that do not use the deprecated terms remain valid.
+Minor release (2026-12-10). Three competency questions withdrawn, four added, six terms deprecated, nothing added in `pcam:`. Data written for 1.2 that do not use the deprecated terms remain valid.
 
 **Withdrawn competency questions.** CQp7.1 (points of interest within the detour distance of the track, per travelling method), CQp7.2 (first-aid posts within that distance) and CQp7.3 (stages without mobile coverage and nearest first-aid post). They describe the logistics of a path, not its cultural heritage, and fit Atlas of Paths, whose scope is the logistic structure of a path (author's decision, 2026-12-03). They are proposed as extensions of Atlas of Paths, together with the gaps of AoP recorded in the competency-question document: [docs/aop-extension-proposal.md](aop-extension-proposal.md). The profile answers 29 competency questions (CQp1.1–CQp6.4, CQp4.4, CQp8.1–CQp8.7, CQp9.1–CQp9.4).
 
@@ -17,6 +17,8 @@ Minor release in preparation. Three competency questions withdrawn, four added, 
 **Imports.** Unchanged. No import served only CQp7.x: POI and CLV come in through AoP. GeoSPARQL was never imported; it remains only in the case-study track geometries and in `pcsh:TrackShape`, as external reuse.
 
 **Migration from 1.2.** Data using the deprecated terms remain consistent with 1.3 (the terms still exist) but are no longer covered by the profile's shapes or tests.
+
+**Metadata.** Version IRI `https://w3id.org/pcam/1.3.0`, prior version `https://w3id.org/pcam/1.2.0`, `dcterms:modified` 2026-12-10. The header comment (en, it) lists the 29 competency questions. README lists the DOI of release 1.2.0 (10.5281/zenodo.24773193). Validation report and section 3 checklist on the diff 1.2.0..1.3.0: [docs/validation-notes.md](validation-notes.md).
 
 # pcam 1.2.0
 
