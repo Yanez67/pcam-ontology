@@ -163,7 +163,7 @@ Before tagging 1.1.0 the whole set was checked again mechanically (`docs/validat
 
 opengis.net itself is still not reachable from the validation environment; `uom:metre` is not verified against an OGC file (it is resolved by Jena's unit registry in the tests).
 
-## Terms used for CQp9.1–CQp9.3 (verified 2026-12-03)
+## Terms used for CQp9.1–CQp9.4 (verified 2026-12-03; CQp9.4 uses the same terms as CQp9.3)
 
 OntoPiA terms: local file and current online release (raw.githubusercontent.com, italia/daf-ontologie-vocabolari-controllati, `Ontologie/<name>/latest`) agree. SKOS: W3C namespace document `https://www.w3.org/2009/08/skos-reference/skos.rdf`, read 2026-12-03. Data Cube and SDMX-RDF: source files of the W3C Recommendation in UKGovLD/publishing-statistical-data (`specs/src/main/vocab/cube.ttl`, `sdmx-dimension.ttl`, `sdmx-measure.ttl`); `https://www.w3.org/ns/qb.ttl` did not resolve on 2026-12-03.
 

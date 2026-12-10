@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the external data graphs used by CQp9.1-CQp9.3 from the CSV extracts.
+"""Build the external data graphs used by CQp9.1-CQp9.4 from the CSV extracts.
 
 Writes external-data/*.ttl from external-data/csv/*.csv. The graphs are not
 part of the pcam: profile: they describe municipalities and products, not
