@@ -24,9 +24,9 @@
 
 <https://w3id.org/pcam>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/pcam/1.2.0> ;
-    owl:versionInfo "1.2.0" ;
-    owl:priorVersion <https://w3id.org/pcam/1.1.0> ;
+    owl:versionIRI <https://w3id.org/pcam/1.3.0> ;
+    owl:versionInfo "1.3.0" ;
+    owl:priorVersion <https://w3id.org/pcam/1.2.0> ;
     owl:imports <https://w3id.org/italia/onto/AtlasOfPaths> ,
                 <https://w3id.org/arco/ontology/arco> ,
                 <https://w3id.org/italia/onto/RO> ,
@@ -45,11 +45,11 @@
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:created "2026-11-30"^^xsd:date ;
     dcterms:issued "2026-12-01"^^xsd:date ;
-    dcterms:modified "2026-12-03"^^xsd:date ;
+    dcterms:modified "2026-12-10"^^xsd:date ;
     dcterms:source <https://w3id.org/italia/onto/AtlasOfPaths> ,
                    <https://w3id.org/arco/ontology/arco> ,
                    <https://w3id.org/italia/onto/CPSV> ;
-    dcterms:bibliographicCitation "Viani, A. (2026). pcam: application profile for the cultural heritage of walking routes (Version 1.2.0). Zenodo. https://doi.org/10.5281/zenodo.24713628" ;
+    dcterms:bibliographicCitation "Viani, A. (2026). pcam: application profile for the cultural heritage of walking routes (Version 1.3.0). Zenodo. https://doi.org/10.5281/zenodo.24713628" ;
     bibo:doi "10.5281/zenodo.24713628" ;
     bibo:status <http://purl.org/ontology/bibo/status/published> ;
     vann:preferredNamespacePrefix "pcam" ;

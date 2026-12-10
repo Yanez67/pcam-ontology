@@ -190,3 +190,42 @@ Scope: `git diff 1.1.0` on `pcam.ttl`, `pcam-shapes.ttl`, the fixtures, the CQ e
 **F — Unverified terms.** None added. External reuse unchanged (`schema:Audience`, GeoSPARQL, `uom:metre`).
 
 Result: no uncertain item. The release can be tagged once CI is green on the release pull request.
+
+## Release 1.3.0 (2026-12-10)
+
+Validation of the release candidate (branch for 1.3.0, from `main` after pull requests 18 and 19), required by section 11 of the project instructions before tagging.
+
+**`scripts/validate.py`: all checks passed.**
+
+| Step | Result |
+| --- | --- |
+| 1. Turtle well-formedness | every `.ttl` file parses, including `instance-data/*/*-municipalities.ttl` and `external-data/*.ttl` |
+| 2. Annotation policy | 20 `pcam:` terms checked: `rdfs:label` and `rdfs:comment` (en, it), `rdfs:isDefinedBy`, CQ links; the six deprecated terms carry `owl:deprecated` and `rdfs:seeAlso`, and no case-study data or fixture uses them |
+| 3. Namespace policy | no term created or axiomatised outside `pcam:` |
+| 4. HermiT | ontology + import closure (24 modules) + case-study data, municipalities, external data and fixture: consistent; the same 7 unsatisfiable ArCo classes as in 1.2.0; 0 in `pcam:` |
+| 5. SHACL | the case-study data, the municipality files, the three external-data files and `cq-fixture.ttl` conform; `invalid-fixture.ttl` rejected with the expected 11 violations (13 in 1.2.0, minus the two CQp7.x violations) |
+| 6. SPARQL | 29 CQ tests pass (CQp1.1–CQp6.4, CQp4.4, CQp8.1–CQp8.7, CQp9.1–CQp9.4) |
+
+The GeoSPARQL step of 1.1.0–1.2.0 no longer exists: CQp7.1–CQp7.3 are withdrawn.
+
+**Imports equal to the online releases.** The 24 files in `ontology/latest/imports/` were compared byte by byte with the files downloaded on 2026-12-10 from the URLs in `scripts/update_imports.py`: all identical.
+
+**OOPS!** Not re-run: oops.linkeddata.es is not reachable from the validation environment on 2026-12-10. The diff adds no `pcam:` term and no axiom; it deprecates six terms without changing their signature, so the 1.1.0 scan applies.
+
+### Checklist of section 3 on the diff 1.2.0..1.3.0
+
+Scope: `git diff 1.2.0` on `pcam.ttl`, `pcam-shapes.ttl`, the case-study data, the external data, the fixtures, the CQ queries and expectations and the documentation.
+
+**A — Subclass direction.** No `rdfs:subClassOf` axiom added or changed in `pcam:`. The new data rely on `aop:Pathway ⊑ route:Route` and `clv:City ⊑ clv:AdminUnitComponent ⊑ clv:AddressComponent ⊑ clv:Feature ⊑ clv:SpatialObject` (local files and online OntoPiA, `docs/term-verification.md`), read as "every pathway is a route", "every municipality is a feature and a spatial object": both hold by the OntoPiA axioms.
+
+**B — Domain and range.** `route:crosses` (domain `route:Route`, range `clv:SpatialObject`): arc pathway → municipality. `clv:hasSpatialCoverage` (domain `owl:Thing`, range `clv:Feature`): arc product → municipality. `skos:member` (domain `skos:Collection`, range `skos:Concept` ∪ `skos:Collection`): arc inner-area class → municipality, and `pcam:Snai2021InnerAreas` → class. `qb:dataSet` (domain `qb:Observation`, range `qb:DataSet`); `sdmx-dimension:refArea`, `refPeriod`, `sdmx-measure:obsValue` have no domain. `dcterms:type` has no range. All read in the primary sources listed in `docs/term-verification.md`. Domains and ranges of the six deprecated terms unchanged.
+
+**C — Universal quantifiers.** "No DOCG covers the crossed municipalities" (`docs/cq-coverage.md`) is the result of the search made when the wines were added (2026-12-03) and is limited to the crossed municipalities, not to the regions. CQp9.3 and CQp9.4 use a strict comparison; a municipality with equal population answers neither, as documented. The deprecation comments say the terms "will be removed in version 2.0": a plan, not an axiom.
+
+**D — Universal assertions in OWL.** `route:crosses` makes every crossed municipality a `clv:SpatialObject` and every pathway a `route:Route`: already true by the vocabulary. `clv:hasSpatialCoverage` makes every object a `clv:Feature`: true for every OntoPiA municipality. `skos:member` makes each SNAI class a `skos:Collection`: asserted explicitly. Partial coverage: for Lambrusco Mantovano and for the municipalities marked as partial in the wine areas, `clv:hasSpatialCoverage` links a municipality only part of which lies in the production area; the axiom entails nothing about the extent, and the `rdfs:comment` of each product states it (author's decision, 2026-12-04). External data stay outside `pcam.ttl`, so no profile axiom is asserted about products, inner areas or population.
+
+**E — Consistency across occurrences.** 29 CQs in `pcam.ttl` (en, it), `README.md`, `docs/release-notes.md`, `docs/cq-coverage.md` and the queries in `tests/cq/`; earlier counts in this file belong to earlier releases. Version `1.3.0` and version IRI `https://w3id.org/pcam/1.3.0` agree in `pcam.ttl`, `README.md`, `CITATION.cff` and `docs/release-notes.md`. Deprecation stated identically in `pcam.ttl` (comments en/it, `owl:deprecated`, `rdfs:seeAlso`), the release notes and `docs/aop-extension-proposal.md`.
+
+**F — Unverified terms.** None among AoP, ArCo and OntoPiA terms. External reuse, verified and flagged as such: SKOS, Data Cube, SDMX-RDF, `dcterms:type`, AGROVOC `c_34241` (2026-12-04). Not verified, and not used: an AGROVOC concept for protected geographical indication (search unavailable on 2026-12-04; PGI stays a literal). Inferred, not read: which crossed municipalities fall inside the Lambrusco Mantovano boundary (road and levee description, stated in its comment).
+
+Result: no uncertain item that blocks the release. The release can be tagged once CI is green on the release pull request.
