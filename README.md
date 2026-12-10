@@ -6,7 +6,7 @@ OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns
 
 - Namespace: `https://w3id.org/pcam/` (prefix `pcam:`)
 - Ontology IRI: `https://w3id.org/pcam` — version IRI `https://w3id.org/pcam/1.2.0` (prior version `https://w3id.org/pcam/1.1.0`)
-- Status: 1.2.0 (released 2026-12-03). The `main` branch prepares 1.3.0: 25 competency questions (CQp1.1–CQp6.4, CQp4.4, CQp8.1–CQp8.7); the logistic CQp7.1–CQp7.3 are withdrawn and proposed as extensions of Atlas of Paths ([docs/aop-extension-proposal.md](docs/aop-extension-proposal.md)), and their six terms are deprecated. See [docs/release-notes.md](docs/release-notes.md)
+- Status: 1.2.0 (released 2026-12-03). The `main` branch prepares 1.3.0: 29 competency questions (CQp1.1–CQp6.4, CQp4.4, CQp8.1–CQp8.7, CQp9.1–CQp9.4); the logistic CQp7.1–CQp7.3 are withdrawn and proposed as extensions of Atlas of Paths ([docs/aop-extension-proposal.md](docs/aop-extension-proposal.md)), and their six terms are deprecated. See [docs/release-notes.md](docs/release-notes.md)
 - License: [CC BY 4.0](License)
 - DOI (all versions): [10.5281/zenodo.24713628](https://doi.org/10.5281/zenodo.24713628). Release 1.0.0: [10.5281/zenodo.24713629](https://doi.org/10.5281/zenodo.24713629); release 1.0.1: [10.5281/zenodo.24717311](https://doi.org/10.5281/zenodo.24717311); release 1.1.0: [10.5281/zenodo.24748819](https://doi.org/10.5281/zenodo.24748819); release 1.2.0: [10.5281/zenodo.24773193](https://doi.org/10.5281/zenodo.24773193)
 
@@ -18,6 +18,7 @@ OWL application profile that extends Atlas of Paths (AoP, OntoPiA) with patterns
 | `shapes/pcam-shapes.ttl` | SHACL shapes for the profile constraints. |
 | `instance-data/vmvs/` | Case-study data for the Via Matildica del Volto Santo (verified facts only). |
 | `instance-data/disertori/` | Second case study: the Sentiero dei disertori (Istoreco partisan trail, Appennino reggiano), for the thematic-route CQs (CQp8.x). Track from Progetto MEMO (ANPI), CC BY 4.0. |
+| `external-data/` | Data that describe municipalities and products, not routes, loaded with the case studies only to answer CQp9.x: ISTAT inner-area classes (SNAI 2021–2027) and resident population, production areas of EU geographical indications. Generated from `external-data/csv/` by `scripts/external_data.py`. ISTAT data CC BY 4.0. |
 | `tests/cq/` | One SPARQL query per competency question and the expected results. |
 | `tests/fixtures/` | Synthetic test fixtures (example.org IRIs, not case-study data): one that must conform and one that must be rejected. |
 | `docs/` | CQ coverage, eXtreme Design iterations, verification of reused terms, validation notes, proposed extensions for Atlas of Paths. |
